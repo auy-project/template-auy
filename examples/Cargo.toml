@@ -1,0 +1,14 @@
+# Workspace próprio do ambiente de prova: não entra no workspace da biblioteca.
+[workspace]
+
+[package]
+name = "template-auy-examples"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+template-auy = { path = "../crates/template-auy" }
+html-auy = { path = "../../html-auy/crates/html-auy" }
+css-auy = { path = "../../css-auy/crates/css-auy", features = ["macros"] }
+sha2 = "0.10"

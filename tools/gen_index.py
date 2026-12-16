@@ -34,6 +34,18 @@ def parse(text: str) -> dict:
             key, value = line.split(":", 1)
             current = key.strip()
             fields[current] = [value.strip()] if value.strip() else []
+    context_token = ""
+    for item in fields.get("context", []):
+        if item.startswith("token:"):
+            context_token = item[6:].strip()
+    roles: dict[str, list[str]] = {}
+    role = None
+    for item in fields.get("roles", []):
+        if item.endswith(":") and not item.startswith("- "):
+            role = item[:-1]
+            roles[role] = []
+        elif item.startswith("- ") and role:
+            roles[role].append(item[2:].strip())
     commands = {}
     for item in fields.get("commands", []):
         if ":" in item:
@@ -61,6 +73,8 @@ def parse(text: str) -> dict:
         "commands": commands,
         "publicContracts": contracts,
         "invariants": invariants,
+        "context": {"token": context_token},
+        "roles": roles,
     }
 
 

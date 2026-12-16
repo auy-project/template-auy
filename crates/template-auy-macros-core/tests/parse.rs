@@ -216,3 +216,17 @@ fn props_without_children_is_valid() {
     assert_eq!(component.props.len(), 1);
     assert_eq!(component.children, []);
 }
+
+#[test]
+fn else_binds_to_if_inside_an_element() {
+    let program =
+        parse_source("button { @if true { Text::new(\"a\") } @else { Text::new(\"b\") } }");
+    let Node::Fragment(Fragment { children }) = &program.ast else {
+        panic!("raiz deve ser fragmento");
+    };
+    let Some(Node::Element(element)) = children.first() else {
+        panic!("filho deve ser elemento");
+    };
+    assert_eq!(element.children.len(), 1);
+    assert!(matches!(element.children[0], Node::Block(_)));
+}

@@ -54,3 +54,14 @@ fn block_heads_keep_verbatim_tokens() {
     };
     assert_eq!(match_view.as_str(), "<p>algum</p>");
 }
+
+#[test]
+fn aria_and_data_attributes_are_normalized() {
+    let view = view! {
+        section aria_labelledby=(AttrVal::new("titulo")) data_demo=(AttrVal::new("valor")) {
+            h2 id=(html_auy::Id::new("titulo")) { Text::new("título") }
+        }
+    };
+    assert!(view.as_str().contains("aria-labelledby=\"titulo\""));
+    assert!(view.as_str().contains("data-demo=\"valor\""));
+}

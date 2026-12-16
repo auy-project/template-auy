@@ -1,6 +1,6 @@
 {
   "format": "index/1",
-  "manifestsHash": "sha256:a991354bd6e1c922bf01c06829b33812684f7ebc7a1d0edeea814faef3f97ce2",
+  "manifestsHash": "sha256:d62f3dcca8635606d730cd0a1b28781900680dee605db1942f0e9276348e23ea",
   "modules": [
     {
       "commands": {
@@ -8,6 +8,9 @@
         "generate": "repo gen --check",
         "test": "cargo test --workspace --all-features",
         "verify": "repo verify module=template-auy --strict"
+      },
+      "context": {
+        "token": "template-auy.view"
       },
       "id": "template-auy",
       "invariants": [
@@ -29,7 +32,6 @@
       "publicContracts": [
         "view!",
         "View",
-        "Props",
         "Partial",
         "PartialId",
         "Operation",
@@ -44,9 +46,25 @@
         "SeoData",
         "ExternalFrame",
         "TrustedMarkup",
-        "JsonForScript",
-        "TemplateDiag"
+        "JsonForScript"
       ],
+      "roles": {
+        "contract": [
+          "crates/template-auy/src/lib.rs"
+        ],
+        "proof": [
+          "crates/template-auy/tests",
+          "crates/template-auy-macros-core/tests"
+        ],
+        "use_case": [
+          "crates/template-auy-macros-core/src/parse.rs",
+          "crates/template-auy-macros-core/src/validate.rs",
+          "crates/template-auy-macros-core/src/codegen.rs"
+        ],
+        "world": [
+          "crates/template-auy-macros/src/lib.rs"
+        ]
+      },
       "token": "view"
     }
   ]

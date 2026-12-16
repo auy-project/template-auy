@@ -1,4 +1,4 @@
-//! Página real composta: componente com props e filhos, slots, campo, semântica e fluxo.
+//! Página real composta: componente com props e filhos, tabela, campo, semântica e fluxo.
 
 use html_auy::{LUrl, SemanticNature, SemanticNodeInput};
 use template_auy::prelude::*;

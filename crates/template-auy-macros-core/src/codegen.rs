@@ -216,7 +216,7 @@ impl<'a> CodegenProjector<'a> {
     }
 
     fn attr_tokens(&self, attr: &Attr) -> TokenStream {
-        let name = Ident::new(attr.name.text(), Span::mixed_site());
+        let name = Ident::new(&attr.name.text().replace('-', "_"), Span::mixed_site());
         match &attr.value {
             AttrValue::Literal(literal) => {
                 let value = PmLiteral::string(literal.text());

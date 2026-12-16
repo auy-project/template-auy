@@ -1,6 +1,6 @@
 //! Ordem canônica das listas da AST.
 //!
-//! Atributos seguem a ordem da spec injetada, não a ordem de escrita; assets e slots são
+//! Atributos seguem a ordem da spec injetada, não a ordem de escrita; assets são
 //! deduplicados pela chave, preservando a primeira ocorrência. Sem `HashMap`.
 
 use alloc::vec::Vec;

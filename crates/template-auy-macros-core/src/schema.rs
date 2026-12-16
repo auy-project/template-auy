@@ -132,6 +132,17 @@ impl Schema {
             .iter()
             .chain(self.globals.iter())
             .find(|spec| spec.name == name)
+            .or_else(|| {
+                element
+                    .attrs
+                    .iter()
+                    .chain(self.globals.iter())
+                    .find(|spec| {
+                        spec.name
+                            .strip_suffix('*')
+                            .is_some_and(|prefix| name.starts_with(prefix))
+                    })
+            })
             .copied()
     }
 

@@ -12,7 +12,7 @@ use std::string::String;
 use std::sync::LazyLock;
 use std::vec::Vec;
 
-use html_auy::spec::{ELEMENTS, Element as SpecElement, GLOBALS, ValueKind};
+use html_auy::spec::{ARIA_VALUES, ELEMENTS, Element as SpecElement, GLOBALS, ValueKind};
 use template_auy_macros_core::ast::{Position, SpanCoord, Version};
 use template_auy_macros_core::codegen::CodegenProjector;
 use template_auy_macros_core::diag::TemplateDiag;
@@ -207,6 +207,9 @@ fn build_schema() -> Schema {
         for global in GLOBALS {
             push_attr(&mut attrs, element.name, global.name);
         }
+        for aria in ARIA_VALUES {
+            push_attr(&mut attrs, element.name, aria.name);
+        }
         elements.push(ElementSpec {
             name: element.name,
             category: category(element),
@@ -232,22 +235,24 @@ fn build_schema() -> Schema {
 }
 
 fn push_attr(attrs: &mut Vec<AttrSpec>, element: &str, name: &'static str) {
-    if name.contains('*') || attrs.iter().any(|attr| attr.name == name) {
+    if attrs.iter().any(|attr| attr.name == name) {
         return;
     }
-    let values = html_auy::spec::attr_values(element, name);
-    let global = GLOBALS
-        .iter()
-        .find(|global| global.name == name)
-        .filter(|_| values.is_none());
-    let enum_literal = values.is_some_and(|entry| matches!(entry.kind, ValueKind::Enum))
-        || global.is_some_and(|global| matches!(global.kind, ValueKind::Enum));
-    let accepted: &'static [&'static str] = values.map_or(&[], |entry| entry.values);
-    let accepted = if values.is_none() {
-        let none: &'static [&'static str] = &[];
-        global.map_or(none, |global| global.values)
-    } else {
-        accepted
+    if name.contains('*') {
+        if name == "data-*" {
+            attrs.push(AttrSpec {
+                name,
+                position: Position::Attr,
+                enum_literal: false,
+                values: &[],
+            });
+        }
+        return;
+    }
+    let empty: &'static [&'static str] = &[];
+    let (enum_literal, accepted) = match value_spec(element, name) {
+        Some((kind, values)) => (matches!(kind, ValueKind::Enum), values),
+        None => (false, empty),
     };
     attrs.push(AttrSpec {
         name,
@@ -255,6 +260,20 @@ fn push_attr(attrs: &mut Vec<AttrSpec>, element: &str, name: &'static str) {
         enum_literal,
         values: accepted,
     });
+}
+
+/// Tipo e valores de um atributo: ARIA, depois tabela do elemento, depois global.
+fn value_spec(element: &str, name: &str) -> Option<(ValueKind, &'static [&'static str])> {
+    if let Some(aria) = ARIA_VALUES.iter().find(|aria| aria.name == name) {
+        return Some((aria.kind, aria.values));
+    }
+    if let Some(entry) = html_auy::spec::attr_values(element, name) {
+        return Some((entry.kind, entry.values));
+    }
+    GLOBALS
+        .iter()
+        .find(|global| global.name == name)
+        .map(|global| (global.kind, global.values))
 }
 
 fn position(name: &str) -> Position {

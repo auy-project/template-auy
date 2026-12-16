@@ -274,7 +274,7 @@ impl Parser<'_> {
         spec: Option<&'static crate::schema::ElementSpec>,
     ) -> Attr {
         let span = self.coord(ident.span());
-        let name = AttrName::owned(ident.to_string());
+        let name = AttrName::owned(ident.to_string().replace('_', "-"));
         let position = spec
             .and_then(|spec| self.schema.attr(spec, name.text()))
             .map_or(Position::Attr, |attr| attr.position);

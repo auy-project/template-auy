@@ -3,12 +3,25 @@ id: template-auy
 token: view
 name: Composição SSR compilada
 owner: st-all-one
+context:
+  token: template-auy.view
 summary: Descrição declarativa validada em compilação, saída HTML canônica e metadados determinísticos para o adaptador HTTP.
+roles:
+  contract:
+    - crates/template-auy/src/lib.rs
+  use_case:
+    - crates/template-auy-macros-core/src/parse.rs
+    - crates/template-auy-macros-core/src/validate.rs
+    - crates/template-auy-macros-core/src/codegen.rs
+  world:
+    - crates/template-auy-macros/src/lib.rs
+  proof:
+    - crates/template-auy/tests
+    - crates/template-auy-macros-core/tests
 public:
   contracts:
     - view!
     - View
-    - Props
     - Partial
     - PartialId
     - Operation
@@ -24,7 +37,6 @@ public:
     - ExternalFrame
     - TrustedMarkup
     - JsonForScript
-    - TemplateDiag
   events: []
 data:
   tables: []
