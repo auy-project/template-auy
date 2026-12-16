@@ -13,16 +13,16 @@ diff, erro ou custo. Caso contrário, a peça específica sai; a tese não é ad
 
 | # | Critério | Comando/evidência | Resultado |
 |---|---|---|---|
-| 1 | Rigor verde duas vezes | `fmt`, `clippy -D warnings`, `test`, `deny`, `msrv`, `docs` | verde 2× |
-| 2 | Workspace com três crates, nenhum quarto | `Cargo.toml` + `MODULE.md` | consistente |
-| 3 | Caso de uso de F3 compila e gera golden | `cargo test -p template-auy --test composition` | verde 2× |
-| 4 | Erros estruturados com span e `reproduce` | `cargo test -p template-auy-macros --test ui` | 1 caso por código sintático; demais códigos nas fases seguintes |
-| 5 | AST/golden/código/bytes estáveis | `cargo test -p template-auy-macros-core` e `cargo test -p template-auy --test canonical` | byte-idêntico 2× |
-| 6 | ETag/304 estáveis por contexto fechado | `cargo test -p template-auy --test cache` | verde 2× |
-| 7 | Documento e partial equivalentes por DOM | `cargo test -p template-auy --test partial` | verde |
-| 8 | Nenhum sink cru, request/response ou segundo emissor | `ui/*.rs` + varredura do JS | zero ocorrência |
-| 9 | Assets e terceiros fechados e auditados | `assets.rs`, `third_party.rs`, ADRs | verdes |
-| 10 | Release determinístico e sem runtime | `cargo test --manifest-path tools/template-auy-release/Cargo.toml` | manifesto idêntico 2× |
+| 1 | Rigor verde duas vezes | `fmt`, `clippy -D warnings`, `test`, `deny`, `msrv`, `docs` | verde: fmt/clippy/test e `repo verify` 2× |
+| 2 | Workspace com três crates, nenhum quarto | `Cargo.toml` + `MODULE.md` | três crates, consistente |
+| 3 | Caso de uso de F3 compila e gera golden | `cargo test -p template-auy --test composition` | verde na suíte |
+| 4 | Erros estruturados com span e `reproduce` | `cargo test -p template-auy-macros --test ui` | 11 casos verdes |
+| 5 | AST/golden/código/bytes estáveis | `cargo test -p template-auy-macros-core` e `cargo test -p template-auy --test canonical` | verde na suíte |
+| 6 | ETag/304 estáveis por contexto fechado | `cargo test -p template-auy --test cache` | verde na suíte |
+| 7 | Documento e partial equivalentes por DOM | `cargo test -p template-auy --test partial` | bytes verdes; DOM real é manual |
+| 8 | Nenhum sink cru, request/response ou segundo emissor | `ui/*.rs` + varredura do JS | `api_removed` e `boundary_imports` verdes |
+| 9 | Assets e terceiros fechados e auditados | `assets.rs`, `third_party.rs`, ADRs | verde na suíte |
+| 10 | Release determinístico e sem runtime | `cargo test --manifest-path tools/template-auy-release/Cargo.toml` | 2 testes verdes |
 | 11 | `repo verify module=template-auy --strict` | CLI `repo`; fallback até existir: `cargo test --workspace --all-features` + `repo gen --check` | verde 2× |
 | 12 | Evidência humana de UI | `axe`/`sniff`, teclado, leitor de tela, navegador | `pending`/`manual` até executar |
 

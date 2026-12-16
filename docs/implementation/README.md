@@ -54,7 +54,7 @@ em [`../ref/CORPUS.md`](../ref/CORPUS.md). Sem ele, o verificador reporta citaç
 | F1 | [`02-parser-e-diagnostico.md`](02-parser-e-diagnostico.md) | parser e ponte `proc_macro` com span | 8 `trybuild` congelados; fuzz de 10k pendente (`parser.no_panic` candidato) |
 | F2 | [`03-codegen-e-canonical.md`](03-codegen-e-canonical.md) | gerador → `html_auy::Markup` | 15 fragmentos canônicos, ETag `sha256`, ordem independente; golden `.ast/.rs/.meta` inline |
 | F3 | [`04-composicao-ssr.md`](04-composicao-ssr.md) | elementos, blocos, componentes, slots, config | concluído; `Component`, `ViewConfig`, slot vazio sem wrapper, clippy/MSRV verdes |
-| F4 | [`05-interatividade-e-partials.md`](05-interatividade-e-partials.md) | `Operation`, `ServerFn`, `Partial`, `Swap`, POST→303 | contratos e cliente mínimo verdes; UI negativos de `Request`/swap pendentes |
+| F4 | [`05-interatividade-e-partials.md`](05-interatividade-e-partials.md) | `Operation`, `ServerFn`, `Partial`, `Swap`, POST→303 | contratos e cliente mínimo verdes; UI de `Request` coberta, negativos de swap pendentes |
 | F5 | [`06-assets-e-terceiros.md`](06-assets-e-terceiros.md) | `AssetPlan::strict()` projetado, terceiros isolados | `AssetManifest`/`SiteAssets` + reexports de P1a/P1b; `JsonForScript` reexportado de `html-auy`, teste de template pendente |
 | F6 | [`07-adaptador-e-entrega.md`](07-adaptador-e-entrega.md) | `CachePlan`, CSP estática, ETag, header pelo adaptador | `CachePlan`/`CspPlan`/`SeoData`/`Rendered` + adaptador de exemplo verdes |
 | F7 | [`08-release-e-paridade.md`](08-release-e-paridade.md) | release tool, manifesto, minificação medida, modo parity | ferramenta fora do workspace com manifesto determinístico; paridade DOM manual, brotli candidato |
