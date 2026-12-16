@@ -4,9 +4,9 @@ mod common;
 
 use template_auy_macros_core::ast::{
     Asset, AssetKey, AssetPosition, Attr, AttrName, AttrValue, Binding, Block, BlockKind,
-    Component, ComponentPath, Element, EnumLiteral, Expr, ExprPath, ExprTy, Fragment, Literal,
-    Method, Name, Node, Operation, OperationId, PartialId, Position, Prop, Slot, SlotName,
-    normalize_whitespace,
+    Component, ComponentPath, ComponentShape, Element, EnumLiteral, Expr, ExprPath, ExprTy,
+    Fragment, Literal, Method, Name, Node, Operation, OperationId, PartialId, Position, Prop, Slot,
+    SlotName, normalize_whitespace,
 };
 use template_auy_macros_core::project::{GoldenProjector, walk};
 
@@ -202,16 +202,24 @@ fn match_block_golden() {
 fn component_golden() {
     let node = Node::Component(Component {
         path: ComponentPath::new("ArticleCard"),
+        shape: ComponentShape::Props,
         props: vec![
-            Prop::Named {
-                name: Name::new("title", common::at(7, 9)),
+            Prop {
+                name: Name::new("href", common::at(7, 9)),
                 value: Expr {
-                    ty: ExprTy::Msg,
+                    ty: ExprTy::Href,
                     pos: Position::Attr,
                     span: common::at(7, 16),
                 },
             },
-            Prop::Shorthand(Name::new("href", common::at(7, 30))),
+            Prop {
+                name: Name::new("title", common::at(7, 30)),
+                value: Expr {
+                    ty: ExprTy::Msg,
+                    pos: Position::Attr,
+                    span: common::at(7, 35),
+                },
+            },
         ],
         children: vec![Node::Slot(Slot {
             name: SlotName::new("main"),
@@ -224,7 +232,7 @@ fn component_golden() {
         &node,
         concat!(
             "template-ast/1\n",
-            "component ArticleCard props=[title: Msg, href] @7:1\n",
+            "component ArticleCard props=[href: Href, title: Msg] @7:1\n",
             "  slot main @8:5\n",
         ),
     );

@@ -43,11 +43,12 @@ template.
 
 ## 3. Ponte já registrada
 
-- [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](../../../html-auy/docs/design/20-fronteira-de-aplicacao.md)
+- [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](https://github.com/st-all-one/html-auy/blob/main/docs/design/20-fronteira-de-aplicacao.md)
   §7 — links, campos, mídia, documento e Tiptap.
-- [`css-auy/docs/design/10-integracoes.md`](../../../css-auy/docs/design/10-integracoes.md)
+- [`css-auy/docs/design/10-integracoes.md`](https://github.com/st-all-one/css-auy/blob/main/docs/design/10-integracoes.md)
   §6.1 — CSS crítico, folha `a11y`, SRI de CSS e CSP.
-- `html-auy/MODULE.md` e `css-auy/crates/css-auy/MODULE.md` — “Como mudar”: o tipo novo entra no
+  [`html-auy/MODULE.md`](https://github.com/st-all-one/html-auy/blob/main/MODULE.md) e
+  [`css-auy/MODULE.md`](https://github.com/st-all-one/css-auy/blob/main/crates/css-auy/MODULE.md) — “Como mudar”: o tipo novo entra no
   crate dono, não na template.
 
 ## 4. Ordem de execução

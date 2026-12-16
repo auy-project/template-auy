@@ -129,8 +129,7 @@ gate_determinism_injected() {
 
 gate_errors_structured() {
   grep -q 'pub struct TemplateDiag' crates/template-auy-macros-core/src/diag.rs &&
-  grep -q 'reproduce' crates/template-auy-macros-core/src/diag.rs &&
-  grep -q 'struct AssetPlanError' ../html-auy/crates/html-auy/src/asset_plan.rs
+  grep -q 'reproduce' crates/template-auy-macros-core/src/diag.rs
 }
 
 gate_dispatch_fail_loud() {

@@ -44,11 +44,17 @@ pub enum DiagCode {
     ClientEval,
     /// Foco ausente no destino do swap.
     FocusMissing,
+    /// Prop de componente repetida.
+    PropDuplicate,
+    /// Prop de componente fora da ordem canônica.
+    PropOrder,
+    /// Valor literal fora do conjunto da spec.
+    EnumLiteralInvalid,
 }
 
 impl DiagCode {
     /// Todos os códigos, na ordem do contrato.
-    pub const ALL: [Self; 18] = [
+    pub const ALL: [Self; 21] = [
         Self::TemplateParse,
         Self::ElementUnknown,
         Self::AttributeUnknown,
@@ -67,6 +73,9 @@ impl DiagCode {
         Self::PermissionUndeclared,
         Self::ClientEval,
         Self::FocusMissing,
+        Self::PropDuplicate,
+        Self::PropOrder,
+        Self::EnumLiteralInvalid,
     ];
 
     /// Rótulo estável do código, idêntico ao da CLI.
@@ -91,6 +100,9 @@ impl DiagCode {
             Self::PermissionUndeclared => "permission.undeclared",
             Self::ClientEval => "client.eval",
             Self::FocusMissing => "focus.missing",
+            Self::PropDuplicate => "prop.duplicate",
+            Self::PropOrder => "prop.order",
+            Self::EnumLiteralInvalid => "enum.literal.invalid",
         }
     }
 

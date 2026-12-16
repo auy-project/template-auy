@@ -68,6 +68,8 @@ pub struct AttrSpec {
     pub position: Position,
     /// `true` quando a spec declara um conjunto fechado de literais.
     pub enum_literal: bool,
+    /// Valores aceitos quando `enum_literal`; vazio para os demais.
+    pub values: &'static [&'static str],
 }
 
 /// Elemento do vocabulário injetado pelo codegen.

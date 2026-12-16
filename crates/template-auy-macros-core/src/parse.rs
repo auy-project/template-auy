@@ -9,12 +9,12 @@ use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
 
-use proc_macro2::{Delimiter, Group, Ident, Span, TokenStream, TokenTree};
+use proc_macro2::{Delimiter, Ident, Span, TokenStream, TokenTree};
 
 use crate::ast::{
     AssetPosition, Attr, AttrName, AttrValue, Binding, Block, BlockKind, Component, ComponentPath,
-    Element, EnumLiteral, Expr, ExprPath, ExprTy, Fragment, Method, Name, Node, Operation,
-    OperationId, PartialId, Position, Prop, Slot, SlotName, SpanCoord,
+    ComponentShape, Element, EnumLiteral, Expr, ExprPath, ExprTy, Fragment, Method, Name, Node,
+    Operation, OperationId, PartialId, Position, Prop, Slot, SlotName, SpanCoord,
 };
 use crate::diag::{DiagCode, TemplateDiag};
 use crate::schema::Schema;
@@ -53,7 +53,10 @@ impl SpanTable {
     fn insert(&mut self, span: Span) -> SpanCoord {
         let start = span.start();
         let line = u32::try_from(start.line).unwrap_or(u32::MAX);
-        let column = u32::try_from(start.column).unwrap_or(u32::MAX);
+        // `proc_macro2::LineColumn` é 0-based em colunas; `SpanCoord` é 1-based.
+        let column = u32::try_from(start.column)
+            .unwrap_or(u32::MAX)
+            .saturating_add(1);
         let mut coord = if line >= 1 {
             SpanCoord::new(line, column)
         } else {
@@ -356,7 +359,8 @@ impl Parser<'_> {
         let TokenTree::Ident(first) = cursor.bump()? else {
             return None;
         };
-        let span = self.coord(first.span());
+        let component_span = first.span();
+        let span = self.coord(component_span);
         let mut path = first.to_string();
         while matches!(cursor.peek(), Some(TokenTree::Punct(punct)) if punct.as_char() == ':')
             && matches!(cursor.peek_at(1), Some(TokenTree::Punct(punct)) if punct.as_char() == ':')
@@ -368,85 +372,115 @@ impl Parser<'_> {
                 path.push_str(&segment.to_string());
             }
         }
-        let (props, children) = self.parse_component_body(cursor, depth);
+
+        // Forma explícita: `Card props(name: value, …) { filhos }`.
+        let has_props = matches!(cursor.peek(), Some(TokenTree::Ident(ident)) if ident == "props")
+            && matches!(
+                cursor.peek_at(1),
+                Some(TokenTree::Group(group)) if group.delimiter() == Delimiter::Parenthesis
+            );
+        let (shape, props) = if has_props {
+            cursor.bump();
+            let Some(TokenTree::Group(group)) = cursor.bump() else {
+                return None;
+            };
+            let props = self.parse_props(group.stream());
+            (ComponentShape::Props, props)
+        } else {
+            (ComponentShape::Bare, Vec::new())
+        };
+
+        let children = match cursor.peek() {
+            Some(TokenTree::Group(group)) if group.delimiter() == Delimiter::Brace => {
+                let Some(TokenTree::Group(body)) = cursor.bump() else {
+                    return None;
+                };
+                let mut inner = Cursor::new(body.stream());
+                self.parse_items(&mut inner, depth.saturating_add(1))
+            }
+            _ if shape == ComponentShape::Props => Vec::new(),
+            _ => {
+                self.error(
+                    span,
+                    "Componente sem bloco de filhos.",
+                    "Escreva `Card { … }` ou `Card props(...)` com filhos opcionais.",
+                );
+                Vec::new()
+            }
+        };
         Some(Node::Component(Component {
             path: ComponentPath::owned(path),
+            shape,
             props,
             children,
             span,
         }))
     }
 
-    fn parse_component_body(
-        &mut self,
-        cursor: &mut Cursor,
-        depth: usize,
-    ) -> (Vec<Prop>, Vec<Node>) {
-        let Some(TokenTree::Group(group)) = cursor.peek() else {
-            return (Vec::new(), Vec::new());
-        };
-        if group.delimiter() != Delimiter::Brace {
-            return (Vec::new(), Vec::new());
-        }
-        let Some(TokenTree::Group(group)) = cursor.bump() else {
-            return (Vec::new(), Vec::new());
-        };
-        if !looks_like_props(&group) {
-            let mut inner = Cursor::new(group.stream());
-            return (
-                Vec::new(),
-                self.parse_items(&mut inner, depth.saturating_add(1)),
-            );
-        }
-        let props = self.parse_props(group.stream());
-        let Some(TokenTree::Group(next)) = cursor.peek() else {
-            return (props, Vec::new());
-        };
-        if next.delimiter() != Delimiter::Brace {
-            return (props, Vec::new());
-        }
-        let Some(TokenTree::Group(next)) = cursor.bump() else {
-            return (props, Vec::new());
-        };
-        let mut inner = Cursor::new(next.stream());
-        let children = self.parse_items(&mut inner, depth.saturating_add(1));
-        (props, children)
-    }
-
+    /// Parseia `nome: valor` dentro de `props(...)`; nunca infere props de um bloco.
     fn parse_props(&mut self, tokens: TokenStream) -> Vec<Prop> {
         let mut props = Vec::new();
         let mut cursor = Cursor::new(tokens);
         while !cursor.is_empty() {
+            let before = cursor.index;
             let Some(TokenTree::Ident(ident)) = cursor.bump() else {
-                break;
+                let fallback = cursor.peek().map_or_else(Span::call_site, TokenTree::span);
+                let coord = self.coord(fallback);
+                self.error(coord, "Prop sem nome.", "Cada prop deve ser `nome: valor`.");
+                if cursor.index == before {
+                    cursor.bump();
+                }
+                continue;
             };
-            let span = self.coord(ident.span());
-            let name = Name::owned(ident.to_string(), span);
-            if matches!(cursor.peek(), Some(TokenTree::Punct(punct)) if punct.as_char() == ':') {
-                cursor.bump();
-                let value_tokens = scan_expr(&mut cursor).unwrap_or_default();
-                let first = value_tokens
-                    .clone()
-                    .into_iter()
-                    .next()
-                    .map_or_else(|| ident.span(), |token| token.span());
-                let coord = self.coord(first);
-                self.record(coord, value_tokens.clone());
-                props.push(Prop::Named {
-                    name,
-                    value: Expr {
-                        ty: infer_ty(&value_tokens, Position::Attr),
-                        pos: Position::Attr,
-                        span: coord,
-                    },
-                });
-            } else {
-                props.push(Prop::Shorthand(name));
+            let name_span = self.coord(ident.span());
+            let name = Name::owned(ident.to_string(), name_span);
+            if !matches!(cursor.peek(), Some(TokenTree::Punct(punct)) if punct.as_char() == ':') {
+                self.error(
+                    name_span,
+                    "Prop sem valor.",
+                    "Escreva `nome: valor`; abreviatura não é suportada.",
+                );
+                if cursor.index == before {
+                    cursor.bump();
+                }
+                continue;
             }
+            cursor.bump();
+            let Some(value_tokens) = scan_expr(&mut cursor) else {
+                self.error(
+                    name_span,
+                    "Prop sem valor.",
+                    "Forneça uma expressão Rust tipada após `:`.",
+                );
+                continue;
+            };
+            let first = value_tokens
+                .clone()
+                .into_iter()
+                .next()
+                .map_or_else(|| ident.span(), |token| token.span());
+            let coord = self.coord(first);
+            self.record(coord, value_tokens.clone());
+            props.push(Prop {
+                name,
+                value: Expr {
+                    ty: infer_ty(&value_tokens, Position::Attr),
+                    pos: Position::Attr,
+                    span: coord,
+                },
+            });
             if matches!(cursor.peek(), Some(TokenTree::Punct(punct)) if punct.as_char() == ',') {
                 cursor.bump();
+            } else if !cursor.is_empty() {
+                let coord = self.coord(cursor.peek().map_or(first, TokenTree::span));
+                self.error(
+                    coord,
+                    "Props separadas por vírgula.",
+                    "Escreva `props(a: x, b: y)`.",
+                );
             }
         }
+        props.sort_by(|left, right| left.name.text().cmp(right.name.text()));
         props
     }
 
@@ -845,39 +879,6 @@ fn unquote_literal(text: &str) -> String {
     out
 }
 
-fn looks_like_props(group: &Group) -> bool {
-    let tokens: Vec<TokenTree> = group.stream().into_iter().collect();
-    if tokens.is_empty() {
-        return false;
-    }
-    let mut index = 0;
-    while let Some(token) = tokens.get(index) {
-        if !matches!(token, TokenTree::Ident(_)) {
-            return false;
-        }
-        index = index.saturating_add(1);
-        if matches!(tokens.get(index), Some(TokenTree::Punct(punct)) if punct.as_char() == ':') {
-            index = index.saturating_add(1);
-            let start = index;
-            while let Some(token) = tokens.get(index) {
-                if matches!(token, TokenTree::Punct(punct) if punct.as_char() == ',') {
-                    break;
-                }
-                index = index.saturating_add(1);
-            }
-            if index == start {
-                return false;
-            }
-        }
-        if matches!(tokens.get(index), Some(TokenTree::Punct(punct)) if punct.as_char() == ',') {
-            index = index.saturating_add(1);
-        } else if tokens.get(index).is_some() {
-            return false;
-        }
-    }
-    true
-}
-
 fn starts_component(cursor: &Cursor) -> bool {
     let Some(TokenTree::Ident(first)) = cursor.peek() else {
         return false;
@@ -900,6 +901,8 @@ fn starts_component(cursor: &Cursor) -> bool {
         }
     }
     matches!(cursor.peek_at(offset), Some(TokenTree::Group(group)) if group.delimiter() == Delimiter::Brace)
+        || (matches!(cursor.peek_at(offset), Some(TokenTree::Ident(ident)) if ident == "props")
+            && matches!(cursor.peek_at(offset.saturating_add(1)), Some(TokenTree::Group(group)) if group.delimiter() == Delimiter::Parenthesis))
 }
 
 fn starts_element_body(cursor: &Cursor) -> bool {

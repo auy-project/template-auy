@@ -4,8 +4,9 @@ mod common;
 
 use template_auy_macros_core::ast::{
     Asset, AssetKey, AssetPosition, Attr, AttrName, AttrValue, Binding, Block, BlockKind,
-    Component, ComponentPath, Element, Expr, ExprTy, Fragment, Literal, Method, Name, Node,
-    NodeKind, Operation, OperationId, PartialId, Position, Prop, Slot, SlotName, SpanCoord,
+    Component, ComponentPath, ComponentShape, Element, Expr, ExprTy, Fragment, Literal, Method,
+    Name, Node, NodeKind, Operation, OperationId, PartialId, Position, Prop, Slot, SlotName,
+    SpanCoord,
 };
 use template_auy_macros_core::project::{KindSet, Projections};
 use template_auy_macros_core::validate::validate;
@@ -40,7 +41,15 @@ fn all_kinds() -> (Node, SpanCoord) {
             }),
             Node::Component(Component {
                 path: ComponentPath::new("Card"),
-                props: vec![Prop::Shorthand(Name::new("href", SpanCoord::new(3, 5)))],
+                shape: ComponentShape::Props,
+                props: vec![Prop {
+                    name: Name::new("href", SpanCoord::new(3, 5)),
+                    value: Expr {
+                        ty: ExprTy::Href,
+                        pos: Position::Attr,
+                        span: SpanCoord::new(3, 11),
+                    },
+                }],
                 children: Vec::new(),
                 span: SpanCoord::new(3, 1),
             }),

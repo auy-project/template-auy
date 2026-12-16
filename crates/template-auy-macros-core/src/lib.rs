@@ -35,7 +35,7 @@ pub mod project;
 pub mod schema;
 pub mod validate;
 
-pub use ast::{Node, NodeKind, SpanCoord, Version};
+pub use ast::{ComponentShape, Node, NodeKind, SpanCoord, Version};
 pub use diag::{DiagCode, TemplateDiag};
 pub use project::{DiagProjector, GoldenProjector, KindSet, Projections, Projector, walk};
 pub use schema::Schema;

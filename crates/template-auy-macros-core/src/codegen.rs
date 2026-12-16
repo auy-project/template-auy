@@ -234,20 +234,10 @@ impl<'a> CodegenProjector<'a> {
             }
         }
     }
-
     fn prop_tokens(&self, prop: &Prop) -> TokenStream {
-        match prop {
-            Prop::Named { name, value } => {
-                let ident = Ident::new(name.text(), Span::mixed_site());
-                let tokens = self.expr_tokens(value.span);
-                quote! { #ident: #tokens }
-            }
-            Prop::Shorthand(name) => {
-                let field = Ident::new(name.text(), Span::mixed_site());
-                let value = Ident::new(name.text(), Span::call_site());
-                quote! { #field: #value }
-            }
-        }
+        let ident = Ident::new(prop.name.text(), Span::mixed_site());
+        let tokens = self.expr_tokens(prop.value.span);
+        quote! { #ident: #tokens }
     }
 
     fn props_tokens(&self, component: &Component) -> TokenStream {
@@ -288,15 +278,12 @@ impl<'a> CodegenProjector<'a> {
     }
 
     fn leave_component(&mut self, parent: &Node, has_children: bool, body: TokenStream) {
-        let (path, props) = match parent {
-            Node::Component(component) => {
-                (path_tokens(&component.path), self.props_tokens(component))
-            }
-            _ => (
-                compile_error_tokens("componente ausente na AST"),
-                TokenStream::new(),
-            ),
+        let Node::Component(component) = parent else {
+            self.append(compile_error_tokens("componente ausente na AST"));
+            return;
         };
+        let path = path_tokens(&component.path);
+        let props = self.props_tokens(component);
         let init = if has_children {
             let children = braced(body);
             if props.is_empty() {

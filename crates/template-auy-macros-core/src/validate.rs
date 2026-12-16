@@ -65,6 +65,8 @@ pub fn validate(root: &Node, input: &Validation<'_>) -> Vec<TemplateDiag> {
     check_elements(root, input.schema, &mut diags);
     check_attributes(root, input.schema, &mut diags);
     check_children(root, input.schema, false, &mut diags);
+    check_props(root, &mut diags);
+    check_enum_literals(root, input.schema, &mut diags);
     check_escape(root, &mut diags);
     check_effects(root, &mut diags);
     check_determinism(root, &mut diags);
@@ -72,6 +74,72 @@ pub fn validate(root: &Node, input: &Validation<'_>) -> Vec<TemplateDiag> {
     diags
 }
 
+/// Props de componente são conjuntos fechados por nome: duplicata e ordem são erros do núcleo.
+fn check_props(root: &Node, out: &mut Vec<TemplateDiag>) {
+    each_node(root, &mut |node| {
+        let Node::Component(component) = node else {
+            return;
+        };
+        let mut previous: Option<&str> = None;
+        for prop in &component.props {
+            let name = prop.name.text();
+            if previous.is_some_and(|seen| seen == name) {
+                out.push(
+                    TemplateDiag::node(
+                        DiagCode::PropDuplicate,
+                        "Prop de componente repetida.",
+                        prop.name.span(),
+                        REPRODUCE,
+                    )
+                    .with_hint("Cada prop aparece uma vez; declare o valor uma única vez."),
+                );
+            }
+            if previous.is_some_and(|seen| seen > name) {
+                out.push(
+                    TemplateDiag::node(
+                        DiagCode::PropOrder,
+                        "Props fora da ordem canônica.",
+                        prop.name.span(),
+                        REPRODUCE,
+                    )
+                    .with_hint("A AST ordena props por nome; escreva na ordem alfabética."),
+                );
+            }
+            previous = Some(name);
+        }
+    });
+}
+
+/// Literais de atributos enumerados são validados pela tabela da spec injetada na AST.
+fn check_enum_literals(root: &Node, schema: &Schema, out: &mut Vec<TemplateDiag>) {
+    each_node(root, &mut |node| {
+        let Node::Element(element) = node else {
+            return;
+        };
+        let Some(element_spec) = schema.element(element.name.text()) else {
+            return;
+        };
+        for attr in &element.attrs {
+            let AttrValue::Literal(literal) = &attr.value else {
+                continue;
+            };
+            let Some(attr_spec) = schema.attr(element_spec, attr.name.text()) else {
+                continue;
+            };
+            if attr_spec.enum_literal && !attr_spec.values.contains(&literal.text()) {
+                out.push(
+                    TemplateDiag::node(
+                        DiagCode::EnumLiteralInvalid,
+                        "Valor literal inválido para o atributo.",
+                        attr.span,
+                        REPRODUCE,
+                    )
+                    .with_hint("Use um dos valores da spec."),
+                );
+            }
+        }
+    });
+}
 const fn shape_diag(span: Option<SpanCoord>) -> TemplateDiag {
     TemplateDiag::new(
         DiagCode::TemplateParse,

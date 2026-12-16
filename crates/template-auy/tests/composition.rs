@@ -61,10 +61,7 @@ fn page() -> View {
                 ul {
                     @for (title, path) in ARTICLES {
                         li {
-                            Card {
-                                title: Text::new(title),
-                                href: LUrl::new(path).map(Href::internal)
-                            } {
+                            Card props(title: Text::new(title), href: LUrl::new(path).map(Href::internal)) {
                                 Text::new("ler")
                             }
                         }

@@ -31,7 +31,8 @@ Regras de fechamento:
 - Elemento e bloco usam `{ ... }`; elemento void termina em `;`.
 - Parênteses em `attr=(expr)` delimitam expressão no `TokenStream`; não são estilo.
 - `@if`/`@for`/`@match` só produzem `Node`; nenhum deles introduz efeito.
-- Props de componente são `ident: expr` ou `ident` (shorthand); spread `..props` não existe.
+- Props de componente só existem em `props(nome: expr, …)`; abreviação e spread `..props` não existem.
+- `proc_macro2` numera colunas em base 0; o núcleo converte para `SpanCoord` base 1 antes de validar.
 - Comentários `//` e `/* */` são aceitos e descartados no parse; whitespace segue a regra pura de F0
   (`literal` preserva `<pre>`/`<textarea>`; espaços entre elementos são descartados).
 - Nome de elemento, atributo, slot, operação e chave de asset é sempre literal.

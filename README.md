@@ -48,7 +48,8 @@ motor padrão: a AST própria é o que permite span do autor, golden de código 
 ## Qualidade medida
 
 O workspace fixa pin `1.99`, MSRV `1.92`, `resolver = "3"`, `unsafe_code = "forbid"` e
-`clippy.toml`/`rustfmt.toml`/`deny.toml` equivalentes aos de `../html-auy`. Format, clippy com
+`clippy.toml`/`rustfmt.toml`/`deny.toml` equivalentes aos de
+[`html-auy`](https://github.com/st-all-one/html-auy). Format, clippy com
 `-D warnings`, testes, `deny`, `audit`, docs e MSRV rodam no CI. Gate novo entra com sinal,
 medição, ADR e teste de remoção; até lá ele é candidato, nunca obrigatório em `verify`.
 

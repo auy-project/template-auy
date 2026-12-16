@@ -326,13 +326,10 @@ impl GoldenProjector {
             if index != 0 {
                 self.out.push_str(", ");
             }
-            match prop {
-                Prop::Named { name, value } => {
-                    self.out.push_str(name.text());
-                    self.out.push_str(": ");
-                    self.out.push_str(value.ty.as_str());
-                }
-                Prop::Shorthand(name) => self.out.push_str(name.text()),
+            {
+                self.out.push_str(prop.name.text());
+                self.out.push_str(": ");
+                self.out.push_str(prop.value.ty.as_str());
             }
         }
         self.out.push(']');

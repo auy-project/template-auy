@@ -71,10 +71,10 @@ Tipos existentes em `html-auy` e `css-auy` e as decisões já tomadas em
 ### Passos executados
 
 1. Registrar em `html-auy` que links, campos, mídia, documento e Tiptap pertencem ao crate:
-   [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](../../../html-auy/docs/design/20-fronteira-de-aplicacao.md) §7.
+   [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](https://github.com/st-all-one/html-auy/blob/main/docs/design/20-fronteira-de-aplicacao.md) §7.
 2. Registrar em `css-auy` que CSS crítico, folha `a11y`, `prefers-*`, `forced-colors` e SRI de CSS
    pertencem ao crate:
-   [`css-auy/docs/design/10-integracoes.md`](../../../css-auy/docs/design/10-integracoes.md) §6.1.
+   [`css-auy/docs/design/10-integracoes.md`](https://github.com/st-all-one/css-auy/blob/main/docs/design/10-integracoes.md) §6.1.
 3. Atualizar os dois `MODULE.md` com a regra “novo tipo muda no dono, template só projeta”.
 4. Atualizar `template-auy/MODULE.md`, `docs/implementation/10-skills.md` e o plano de fases para
    apontar aos donos corretos.

@@ -64,7 +64,7 @@ nunca a inversa. Nenhuma crate pública carrega `html5ever`, sanitizador ou segu
 ### R4 — Diagnóstico
 
 1. Erro estruturado: `code`, `message`, `span?`, `reproduce`, `hint?`, `retryable?`.
-2. Códigos fechados: `template.parse`, `element.unknown`, `attribute.unknown`, `children.invalid`, `escape.text.invalid`, `escape.url.invalid`, `escape.class.invalid`, `effect.present`, `ast.version`, `ast.exhaustive`, `api.removed`, `asset.missing`, `partial.unregistered`, `operation.unknown`, `swap.invalid`, `permission.undeclared`, `client.eval`, `focus.missing`.
+2. Códigos fechados: `template.parse`, `element.unknown`, `attribute.unknown`, `children.invalid`, `escape.text.invalid`, `escape.url.invalid`, `escape.class.invalid`, `effect.present`, `ast.version`, `ast.exhaustive`, `api.removed`, `asset.missing`, `partial.unregistered`, `operation.unknown`, `swap.invalid`, `permission.undeclared`, `client.eval`, `focus.missing`, `prop.duplicate`, `prop.order`, `enum.literal.invalid`.
 3. Falhas acumulam em ordem fixa; `trybuild` congela diagnósticos.
 4. Span do `proc_macro` é preservado na macro; o núcleo carrega coordenada lógica.
 

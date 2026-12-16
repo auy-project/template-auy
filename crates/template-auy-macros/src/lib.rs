@@ -13,7 +13,7 @@ use std::sync::LazyLock;
 use std::vec::Vec;
 
 use html_auy::spec::{ELEMENTS, Element as SpecElement, GLOBALS, ValueKind};
-use template_auy_macros_core::ast::{Position, Version};
+use template_auy_macros_core::ast::{Position, SpanCoord, Version};
 use template_auy_macros_core::codegen::CodegenProjector;
 use template_auy_macros_core::diag::TemplateDiag;
 use template_auy_macros_core::parse::{SpanTable, parse};
@@ -37,7 +37,16 @@ fn expand(input: TokenStream) -> TokenStream {
         .map_or_else(Span::call_site, |token| token.span());
     let schema = schema();
     match parse(input, schema) {
-        Err((diags, spans)) => render_diags(&diags, &spans, root),
+        Err((diags, spans)) => render_diags(
+            &diags,
+            &spans,
+            root,
+            &template_auy_macros_core::ast::Node::Fragment(
+                template_auy_macros_core::ast::Fragment {
+                    children: Vec::new(),
+                },
+            ),
+        ),
         Ok(program) => {
             let validation = Validation {
                 version: Some(Version::V1),
@@ -50,19 +59,114 @@ fn expand(input: TokenStream) -> TokenStream {
                 walk(&program.ast, &mut projector);
                 projector.finish()
             } else {
-                render_diags(&diags, &program.spans, root)
+                render_diags(&diags, &program.spans, root, &program.ast)
             }
         }
     }
 }
 
-fn render_diags(diags: &[TemplateDiag], spans: &SpanTable, root: Span) -> TokenStream {
+fn render_diags(
+    diags: &[TemplateDiag],
+    spans: &SpanTable,
+    root: Span,
+    ast: &template_auy_macros_core::ast::Node,
+) -> TokenStream {
     let errors = diags.iter().map(|diag| {
         let span = diag.span.and_then(|coord| spans.get(coord)).unwrap_or(root);
-        let text = render_message(diag);
+        let text = diag
+            .span
+            .and_then(|coord| enum_context(ast, coord))
+            .map_or_else(|| render_message(diag), enum_message);
         quote_spanned! {span=> ::core::compile_error!(#text); }
     });
     quote! { { #(#errors)* ::core::unreachable!() } }
+}
+
+/// Contexto de um literal enumerado inválido, para enriquecer o diagnóstico.
+#[derive(Clone, Copy)]
+struct EnumContext<'a> {
+    element: &'a str,
+    attr: &'static str,
+    value: &'a str,
+    values: &'static [&'static str],
+}
+
+/// Mesma mensagem, regra e lista de valores do `html!`.
+fn enum_message(context: EnumContext<'_>) -> String {
+    let EnumContext {
+        element,
+        attr,
+        value,
+        values,
+    } = context;
+    let is_aria = attr.starts_with("aria-");
+    let is_global = GLOBALS.iter().any(|global| global.name == attr);
+    let rule = if is_aria || is_global {
+        format!("spec:{attr}")
+    } else {
+        format!("spec:element.{element}")
+    };
+    let message = if is_aria {
+        format!("`{attr}=\"{value}\"` não é válido")
+    } else {
+        format!("`{attr}=\"{value}\"` não é válido em `{element}`")
+    };
+    format!(
+        "{message}\n         = regra: {rule}\n         = ajuda: valores aceitos: {}",
+        values.join(", ")
+    )
+}
+
+/// Literal enumerado inválido na coordenada, se houver.
+fn enum_context(
+    node: &template_auy_macros_core::ast::Node,
+    coord: SpanCoord,
+) -> Option<EnumContext<'_>> {
+    use template_auy_macros_core::ast::{AttrValue, Node};
+    let mut stack = vec![node];
+    while let Some(current) = stack.pop() {
+        if let Node::Element(element) = current {
+            for attr in &element.attrs {
+                if attr.span != coord {
+                    continue;
+                }
+                let AttrValue::Literal(literal) = &attr.value else {
+                    continue;
+                };
+                let Some((spec_name, kind, values)) =
+                    enum_attr_spec(element.name.text(), attr.name.text())
+                else {
+                    continue;
+                };
+                if matches!(kind, ValueKind::Enum) && !values.contains(&literal.text()) {
+                    return Some(EnumContext {
+                        element: element.name.text(),
+                        attr: spec_name,
+                        value: literal.text(),
+                        values,
+                    });
+                }
+            }
+            stack.extend(&element.children);
+        } else {
+            stack.extend(current.children());
+        }
+    }
+    None
+}
+
+/// Nome, tipo e valores aceitos de um atributo da spec.
+type EnumSpec = (&'static str, ValueKind, &'static [&'static str]);
+
+/// Tipo e valores aceitos por `(elemento, atributo)`, com fallback para global.
+fn enum_attr_spec(element: &str, name: &str) -> Option<EnumSpec> {
+    if let Some(entry) = html_auy::spec::attr_values(element, name) {
+        return Some((entry.attr, entry.kind, entry.values));
+    }
+    GLOBALS
+        .iter()
+        .find(|global| global.name == name)
+        .map(|global| (global.name, global.kind, global.values))
 }
 
 fn render_message(diag: &TemplateDiag) -> String {
@@ -118,6 +222,7 @@ fn build_schema() -> Schema {
             name: global.name,
             position: position(global.name),
             enum_literal: matches!(global.kind, ValueKind::Enum),
+            values: global.values,
         })
         .collect();
     Schema::new(
@@ -130,12 +235,25 @@ fn push_attr(attrs: &mut Vec<AttrSpec>, element: &str, name: &'static str) {
     if name.contains('*') || attrs.iter().any(|attr| attr.name == name) {
         return;
     }
-    let enum_literal = html_auy::spec::attr_values(element, name)
-        .is_some_and(|values| matches!(values.kind, ValueKind::Enum));
+    let values = html_auy::spec::attr_values(element, name);
+    let global = GLOBALS
+        .iter()
+        .find(|global| global.name == name)
+        .filter(|_| values.is_none());
+    let enum_literal = values.is_some_and(|entry| matches!(entry.kind, ValueKind::Enum))
+        || global.is_some_and(|global| matches!(global.kind, ValueKind::Enum));
+    let accepted: &'static [&'static str] = values.map_or(&[], |entry| entry.values);
+    let accepted = if values.is_none() {
+        let none: &'static [&'static str] = &[];
+        global.map_or(none, |global| global.values)
+    } else {
+        accepted
+    };
     attrs.push(AttrSpec {
         name,
         position: position(name),
         enum_literal,
+        values: accepted,
     });
 }
 

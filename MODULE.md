@@ -109,8 +109,8 @@ escrever, mas não decide autoridade, escape, URL, arquivo nem efeito.
 | Atributo enumerado | `method="post"` | literal só quando a spec declara o enum |
 | Texto tipado | `M::Title`, `Text::new(&s)`, `node` | `Msg`, `Text`, `SemanticNode`; `String` crua falha |
 | Bloco Rust fechado | `@if cond { … } @else { … }`, `@for x in xs { … }`, `@match v { … }` | só valores tipados; sem I/O, relógio, id, caminho ou aleatoriedade |
-| Componente com props | `ArticleCard { title: M::Title, href }` | struct Rust; descoberta por caminho, sem registro dinâmico |
-| Componente com filhos | `Panel { dense } { p { M::Body } }` | filhos são `Markup` tipado, nunca `String` |
+| Componente com props | `ArticleCard props(title: M::Title, href: href)` | struct Rust; props explícitas, sem abreviação; descoberta por caminho |
+| Componente com filhos | `Panel props(dense: true) { p { M::Body } }` | filhos são `Markup` tipado, nunca `String` |
 | Slot nomeado | `slot(main) { … }` | dono do shell é `Page`/componente do consumidor; slot vazio não emite wrapper |
 | Lista e tabela tipadas | `@for row in rows { FieldRow { row } }` | `Field`, `Label`, `Caption`, `FocusRegion` vêm de `html-auy` |
 | Operação | `form(action=(Action::new(Op::Save)))` | `Operation` é metadado; CSRF e autorização ficam no consumidor |
@@ -121,7 +121,7 @@ escrever, mas não decide autoridade, escape, URL, arquivo nem efeito.
 Não existem `include`, `extends`, `import` por string, nome de elemento interpolado, spread livre de
 atributos, `on*` ou expressão avaliada no cliente. Reutilização é composição Rust.
 
-Exemplo alvo — ainda sem API implementada:
+Exemplo alvo:
 
 ```rust
 let view = view! {
@@ -131,7 +131,7 @@ let view = view! {
             p { Text::new(summary) }
         }
         @for item in items {
-            ArticleCard { title: item.title, href: item.href }
+            ArticleCard props(title: item.title, href: item.href)
         }
         slot(main) { FieldRow { field } }
     }
@@ -155,10 +155,10 @@ let view = view! {
 - Nova política de CSP/cache: muda `CachePlan`/metadados no root, com ADR e população afetada.
 - Novo tipo de link, mídia, campo ou semântica: muda `html-auy` (spec, tipos, validadores e golden);
   a template só projeta o tipo existente na AST. Ver
-  [`../html-auy/docs/design/20-fronteira-de-aplicacao.md`](../html-auy/docs/design/20-fronteira-de-aplicacao.md).
+  [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](https://github.com/st-all-one/html-auy/blob/main/docs/design/20-fronteira-de-aplicacao.md).
 - Novo token, regra de cascata ou folha: muda `css-auy`/`spec/css.toml`; a template só passa
   `CssIdent`/`TwClass` ou `AssetKey`. Ver
-  [`../css-auy/docs/design/10-integracoes.md`](../css-auy/docs/design/10-integracoes.md).
+  [`css-auy/docs/design/10-integracoes.md`](https://github.com/st-all-one/css-auy/blob/main/docs/design/10-integracoes.md).
 - Novo gate: preencher a matriz de [`docs/implementation/00-rigor-e-gates.md`](docs/implementation/00-rigor-e-gates.md) antes de entrar em `verify`.
 - Novo crate: são três (`macros-core`, `macros`, `template-auy`); release é ferramenta de build fora do workspace.
 

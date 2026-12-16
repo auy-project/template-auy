@@ -24,6 +24,7 @@ const A_ATTRS: &[AttrSpec] = &[AttrSpec {
     name: "href",
     position: Position::Url,
     enum_literal: false,
+    values: &[],
 }];
 
 const IMG_ATTRS: &[AttrSpec] = &[
@@ -31,11 +32,13 @@ const IMG_ATTRS: &[AttrSpec] = &[
         name: "src",
         position: Position::Url,
         enum_literal: false,
+        values: &[],
     },
     AttrSpec {
         name: "alt",
         position: Position::Attr,
         enum_literal: false,
+        values: &[],
     },
 ];
 
@@ -44,11 +47,13 @@ const GLOBALS: &[AttrSpec] = &[
         name: "class",
         position: Position::Class,
         enum_literal: false,
+        values: &[],
     },
     AttrSpec {
         name: "id",
         position: Position::Attr,
         enum_literal: false,
+        values: &[],
     },
 ];
 

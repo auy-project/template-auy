@@ -274,7 +274,7 @@ engine quando aplicável, no texto da decisão, antes de sair do status `propost
 
 ## D20 — Rigor de lint e gates precede qualquer código
 
-- **Status:** aceita; alinhada a `../html-auy/docs/design/22-rigor.md`.
+- **Status:** aceita; alinhada a [`html-auy/docs/design/22-rigor.md`](https://github.com/st-all-one/html-auy/blob/main/docs/design/22-rigor.md).
 - **Decisão:** antes do primeiro módulo de domínio existem `Cargo.toml` com `resolver = "3"`,
   `rust-toolchain.toml` (pin `1.99`), `clippy.toml` (MSRV `1.92`), `rustfmt.toml`, `deny.toml`,
   CI com `check`/`supply-chain`/`msrv`/`miri`/`fuzz`, e matriz de gates candidatos. Nenhum gate

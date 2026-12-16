@@ -41,7 +41,7 @@ Nós imutáveis, construtores fechados:
 | `attr` | `name: AttrName`, `value: AttrValue`, `span: SpanCoord` | valor tipado ou enum literal |
 | `expr` | `ty: ExprTy`, `pos: Position`, `span: SpanCoord` | `Msg`/`Text`/`SemanticNode`/`Href`/`Alt`/`CssIdent` |
 | `block` | `kind: BlockKind`, `bindings: Vec<Binding>`, `body: Vec<Node>`, `span` | `@if`/`@else`/`@for`/`@match` |
-| `component` | `path: ComponentPath`, `props: Vec<Prop>`, `children: Vec<Node>`, `span` | chamada Rust, sem registro dinâmico |
+| `component` | `path: ComponentPath`, `shape: ComponentShape`, `props: Vec<Prop>`, `children: Vec<Node>`, `span` | chamada Rust, sem registro dinâmico |
 | `slot` | `name: SlotName`, `children: Vec<Node>`, `span` | slot nomeado; vazio não emite wrapper |
 | `fragment` | `children: Vec<Node>` | sequência sem wrapper |
 | `operation` | `id: OperationId`, `method: Method`, `partial: Option<PartialId>`, `span` | metadado, nunca autoridade |

@@ -599,18 +599,22 @@ pub struct Block {
     pub span: SpanCoord,
 }
 
-/// Prop de componente: nomeada com valor ou abreviada.
+/// Argumento de componente: sempre `nome: valor`, com o valor tipado.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Prop {
-    /// `name: value`.
-    Named {
-        /// Nome da prop.
-        name: Name,
-        /// Valor tipado.
-        value: Expr,
-    },
-    /// `name`.
-    Shorthand(Name),
+pub struct Prop {
+    /// Nome da prop.
+    pub name: Name,
+    /// Valor tipado.
+    pub value: Expr,
+}
+
+/// Forma declarada na chamada de componente.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ComponentShape {
+    /// Bloco simples: todos os nós são filhos.
+    Bare,
+    /// `props(...)` seguido de bloco de filhos.
+    Props,
 }
 
 /// Chamada de componente Rust, sem registro dinâmico.
@@ -618,9 +622,11 @@ pub enum Prop {
 pub struct Component {
     /// Caminho do componente.
     pub path: ComponentPath,
-    /// Props na ordem do autor.
+    /// Forma da chamada: `props(...)` ou bloco simples.
+    pub shape: ComponentShape,
+    /// Props em ordem canônica por nome.
     pub props: Vec<Prop>,
-    /// Filhos, quando o componente aceita.
+    /// Filhos na ordem da autoria.
     pub children: Vec<Node>,
     /// Coordenada do componente.
     pub span: SpanCoord,
@@ -782,6 +788,7 @@ fn normalize_node(node: &Node, preserve: bool) -> Node {
         }),
         Node::Component(component) => Node::Component(Component {
             path: component.path.clone(),
+            shape: component.shape,
             props: component.props.clone(),
             children: normalize_list(&component.children, preserve),
             span: component.span,

@@ -1,0 +1,7 @@
+error: `dir="banana"` não é válido em `p`
+                = regra: spec:dir
+                = ajuda: valores aceitos: ltr, rtl, auto
+ --> tests/ui/enum_literal_invalid.rs:7:23
+  |
+7 |     let _ = view! { p dir="banana" { Text::new("x") } };
+  |                       ^^^

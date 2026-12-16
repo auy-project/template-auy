@@ -7,7 +7,7 @@
 > evidência humana continuam fora desta view.
 > **Norma:** [`../../MODULE.md`](../../MODULE.md) e `../../../AIOA-thesis/tese/`; em divergência, o
 > `MODULE.md` prevalece.
-> **Documento de conjunto:** [`../../../FRAMEWORK/docs/design/07-integracao-ia-profunda.md`](../../../FRAMEWORK/docs/design/07-integracao-ia-profunda.md).
+> **Documento de conjunto:** `../../../FRAMEWORK/docs/design/07-integracao-ia-profunda.md` (checkout do `FRAMEWORK` fora deste repositório).
 
 ## 1. O que este crate possui neste elo
 

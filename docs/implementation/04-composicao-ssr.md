@@ -19,8 +19,8 @@ paralelo de acessibilidade. Se uma forma nativa faltar, esta fase falha antes de
 | Atributo enumerado | `"post"`, `"module"` quando a spec declara enum | literal fora do enum |
 | Texto | `Msg`, `Text`, `SemanticNode` | `String`, `Display` livre |
 | Fluxo | `@if`, `@else if`, `@else`, `@for`, `@match` | `while`, `loop`, `await`, I/O |
-| Componente | `ArticleCard { title, href }` | props por array associativo/spread |
-| Componente com filhos | `Panel { dense } { … }` | filhos como `String`/`Html` cru |
+| Componente | `ArticleCard props(title: title, href: href)` | props por array associativo/spread, abreviação |
+| Componente com filhos | `Panel props(dense: true) { … }` | filhos como `String`/`Html` cru |
 | Slot | `slot(head)`, `slot(main)` | slot dinâmico por nome calculado |
 | Campo | `Field`, `Label`, `Caption`, `FocusRegion` | `<label>` escrito à mão sem vínculo |
 | Semântica | `SemanticNode` + `ProjectionKind` | `a11y.*` paralelo, modo acessível |
@@ -67,7 +67,7 @@ crates/template-auy/tests/ui/config_shape.rs
 ## Caso de uso de aceite
 
 Uma página que combine: shell com `slot(head)` e `slot(main)`, título e parágrafo vindos de `Msg`,
-lista de artigos com `ArticleCard { title, href }`, condicional `@if`, campo com `Field`/`Label`,
+lista de artigos com `ArticleCard props(title: title, href: href)`, condicional `@if`, campo com `Field`/`Label`,
 `SemanticNode` para o resumo, e `SeoData` determinístico. Ela deve:
 
 1. compilar sem aviso;
