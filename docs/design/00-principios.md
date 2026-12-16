@@ -7,8 +7,8 @@
 ## A frase de forma
 
 `template-auy` transforma uma descrição declarativa de página em uma expressão Rust tipada,
-validada em compilação e emitida como bytes canônicos. O template é **código-fonte**, não dado
-de runtime; o resultado é um artefato, não uma árvore mutável.
+validada em compilação e emitida como bytes canônicos. O **conteúdo** do template é dado
+compilado, não fonte interpretada em runtime; o resultado é um artefato, não uma árvore mutável.
 
 ## O que a engine é
 
@@ -40,13 +40,13 @@ html-auy     ──✗──▶ template-auy  (o artefato HTML não depende da s
 1. **Um dono, um token, uma fronteira** por crate publicado.
 2. Nenhum `unsafe`; lints proíbem `unwrap`, `expect`, `panic`, indexação e aritmética não
    verificada no código de biblioteca.
-3. `no_std` + `alloc` no crate público, sem dependências normais.
+3. `no_std` + `alloc` no crate público, sem dependências normais além de `html-auy` (e `css-auy` apenas na feature `document`);
 4. Saída canônica: nenhuma ordenação dependente de `HashMap`, locale ou ordem de escrita.
 5. Toda regra é erro de compilação, teste que falha ou gate explícito. Não existe camada
    advisory.
 6. `SemanticNode` é a base de significado; não existe projeção `a11y` paralela.
-7. Template é dado: inclusão, interpolação e autoridade são decididas pelo contrato e pelo
-   código chamador, não por texto dentro do template.
+7. Conteúdo do template é dado: inclusão, interpolação e autoridade são decididas pelo contrato e
+   pelo código chamador, não por texto dentro do template.
 
 ## Perguntas de exclusão
 

@@ -52,15 +52,19 @@ HTML hostil nem reimplemente sanitizador.
 Quando o conteúdo precisa participar do layout e não pode ser isolado:
 
 ```rust
-let trusted = registry.render(ExternalHtml::new(bytes), RenderPolicy::Sanitized {
-    allowlist: AllowlistId::EditorBasic,
-    owner: "richtext",
-})?;
+let policy = RenderPolicy::new(
+    "editor-basic",
+    "richtext",
+    "editor-basic/1",
+    "mudança de schema ou sanitizador",
+)?;
+let registry = RenderRegistry::new().register(policy, render_editor)?;
+let trusted = registry.render("editor-basic", ExternalHtml::new(bytes))?;
 ```
 
 - `registry` é injetado pelo composition root; a macro não o conhece.
 - `TrustedMarkup` só é construído por renderer registrado, nunca por `From<String>`.
-- `RenderPolicy` é enum fechado com dono, allowlist e gatilho de reavaliação.
+- `RenderPolicy` é struct fechada com nome, dono, versão de allowlist e gatilho de reavaliação; `RenderRegistry` é a única porta que produz `TrustedMarkup`.
 - O renderer roda antes da emissão do HTML e falha com erro estruturado, não com warning.
 - O resultado entra em `view!` como tipo explícito, distinto de `Msg`/`Text`.
 

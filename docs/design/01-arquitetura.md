@@ -52,9 +52,9 @@ O schema é versionado: `ast.version` falha antes de qualquer reuso desconhecido
 1. `schema.valid` — todos os nós pertencem ao conjunto fechado.
 2. `element.known` — elemento existe na spec de `html-auy`.
 3. `attribute.known` — atributo é conhecido e combina com o elemento.
-4. `context.escape` —expressão  escolhido por posição (texto, atributo, URL, classe) e tipo.
-5. `effect.absent` — sem I/O, relógio, id aleatório ou caminho no corpo do template.
-6. `children.valid` — conteúdo-modelo por elemento.
+4. `context.escape` — posição (texto, atributo, URL, classe) e tipo escolhidos juntos;
+5. `effect.absent` — sem I/O, relógio, id aleatório ou caminho no corpo do template;
+6. `children.valid` — conteúdo-modelo por elemento;
 7. `determinism.injected` — nenhuma ordenação dependente de `HashMap` no gerador.
 
 Falhas se acumulam em ordem fixa; nenhuma é advisória. O erro devolvido ao chamador segue
@@ -78,7 +78,7 @@ Nenhuma saída reconstrói a regra; cada uma chama o mesmo `walk()`.
 | atributo | `Href`, `Src`, `Alt`, `Class`, `AttrVal` | tipo carrega regra de escape |
 | URL | `LUrl`/`Href` validado | rota literal é validada na macro |
 | classe | `CssIdent`/`TwClass` | `css-auy` fechado; string crua não compila |
-| markup | tipo explícito de componente | nenhum `Raw`/`|safe`/equivalente |
+| markup | tipo explícito de componente | nenhum `Raw`/`\|safe`/equivalente |
 
 ## Flexibilidade controlada
 
@@ -87,10 +87,11 @@ A AST não é um vocabulário fechado para sempre: ela usa a mesma escada das cr
 O que muda é a **origem** do valor; o que não muda é a saída canônica, o escape por contexto
 e o determinismo. Ver `13-flexibilidade-controlada.md`.
 
-## Decisões ainda abertas
+## Decisões consolidadas
 
-- Forma concreta da sintaxe (`view!` com tags HTML-like ou construtor com menos açúcar).
-- Como componentes do consumidor são descobertos sem registro dinâmico.
-- Orçamento de código gerado e limites de monomorphização.
+Não há decisão aberta bloqueante. A sintaxe declarativa e a descoberta de componentes por caminho
+Rust estão em D18; o orçamento de código gerado é medido em F7, com ADR de reavaliação de D1/D18 se
+o limite for estourado. Uma forma nova de autoria entra por ADR, população e teste de remoção.
 
-Cada item vira uma decisão em [`02-decisoes.md`](02-decisoes.md) antes da implementação.
+Ver [`02-decisoes.md`](02-decisoes.md) e
+[`../implementation/11-sequencia-implementacao.md`](../implementation/11-sequencia-implementacao.md).

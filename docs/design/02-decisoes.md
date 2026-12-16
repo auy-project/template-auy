@@ -157,11 +157,11 @@ engine quando aplicável, no texto da decisão, antes de sair do status `propost
 
 ## D11 — Costura de assets: flexível com versão rigorosa sempre disponível
 
-- **Status:** aceita como direção; depende de mudanças prévias em `html-auy`/`css-auy`.
-- **Decisão:** manter `AssetKey` fechado como via rigorosa e acrescentar `AssetPlan` construtível no composition root, permitindo contexto rico (locale, preset, tenant, features, bucket) sem transformar o template em runtime. Toda API flexível precisa expor `AssetPlan::strict()` com validação completa, e o modo estrito é o default para HTML público/cacheável.
+- **Status:** aceita; contrato de assets implementado em `html-auy` em P1a, com promoção do gate em F5.
+- **Decisão:** manter `AssetKey` fechado como via rigorosa e usar `AssetPlan` de `html-auy` no composition root, permitindo contexto rico (locale, preset, tenant, features, bucket) sem transformar a template em runtime. `strict()` existe só no plano estrito; `policy`/`dynamic` são reduzidos por `resolve()` antes da emissão. O modo estrito é o default para HTML público/cacheável.
 - **Contexto:** O Maxima resolve assets por dados de configuração, tema, Suporte e preset; exigir enum fechado desde o primeiro dia pode ser rígido demais para um projeto novo. Mas abrir URL livre no template destrói CSP, SRI, cache e `ETag`.
 - **Alternativas:** só enum fechado (rejeitado: impede configuração realista); URL livre no template (rejeitado: caminho livre); resolver no cliente (rejeitado: quebra determinismo e CSP).
-- **Consequências:** tarefas prévias em `html-auy`: separar `Asset` em conforme (`Asset::strict`) e experimental (`Asset::with_policy`), tornar `Assets` dedupe/ordenação pilares públicos e expor builder de plano; em `css-auy`: publicar `Asset::style` tipado e política de hash/ordem sem acoplar ao gerador.
+- **Consequências:** `html-auy` passa a ser dono de `AssetPolicy`/`AssetPlan`, com `same_origin`/`immutable` derivados; `Asset`/`Assets` permanecem. `css-auy` não reexporta `Asset` e não ganha dependência normal.
 - **Revisitar:** se o plano flexível virar único caminho em código real; nesse caso, reforçar o modo estrito ou rever a costura com ADR nova.
 
 ## D12 — HTML de terceiros entra por porta isolada, não por markup confiável aberto
@@ -219,11 +219,71 @@ engine quando aplicável, no texto da decisão, antes de sair do status `propost
 
 ---
 
-## D17 — Especificação consolidada é a fonte normativa única
+## D17 — MODULE.md é a fonte normativa única
 
-- **Status:** aceita como convenção de documentação.
-- **Decisão:** `20-especificacao-consolidada.md` consolida os requisitos de `template-auy`; `21-panorama-final.md` é o resumo executivo. Em divergência, a especificação consolidada prevalece até emenda registrada.
-- **Contexto:** após auditorias do Maxima, do r-frotas e das referências de interatividade, os requisitos ficaram distribuídos entre 20 documentos, com risco de contradição de cache, escopo e prioridade.
-- **Alternativas:** manter documentos paralelos sem árbitro (rejeitado: divergência silenciosa); escrever especificação sem panorama (rejeitado: perde clareza de comunicação para consumidor).
-- **Consequências:** toda mudança de contrato atualiza a especificação consolidada e a decisão correspondente; o panorama é atualizado quando a mudança altera uso ou diferencial.
-- **Revisitar:** quando um protótipo provar que um requisito é inviável; a emenda precisa registrar evidência, não apenas preferência.
+- **Status:** aceita; emenda registrada nesta rodada (substitui a redação anterior).
+- **Decisão:** `../MODULE.md` é o contrato do módulo. `20-especificacao-consolidada.md` é
+  consolidação histórica e `21-panorama-final.md` é panorama; em divergência, o `MODULE.md`
+  prevalece. `../implementation/` contém a ordem executável, não uma segunda especificação.
+- **Contexto:** a proposta original exigia `MODULE.md` como fonte e gate; o corpus tinha 20
+  documentos com dois árbitros, incluindo `20` como norma. Isso criava risco de fork de contrato.
+- **Alternativas:** manter `20` como norma (rejeitado: contrato duplo); fundir tudo em um único
+  arquivo (rejeitado: perde rastreabilidade das decisões D1–D16).
+- **Consequências:** toda mudança de contrato atualiza `MODULE.md`, a decisão correspondente e o
+  plano de implementação no mesmo diff.
+- **Revisitar:** só se um protótipo provar que o contrato escrito é inexequível; a emenda precisa
+  de evidência ligada ao diff.
+
+---
+
+## D18 — Expressividade SSR sem interpretação nem segunda engine
+
+- **Status:** aceita como direção de autoria; entra em código em F3.
+- **Decisão:** a sintaxe aceita elementos conhecidos, atributos calculados e enumerados, texto
+  tipado, `@if`/`@else`/`@for`/`@match`, componentes com props e com filhos, slots nomeados,
+  `Field`/`SemanticNode`, `Operation`, `PartialId` e `AssetKey`. Não aceita nome interpolado,
+  spread livre, `include`/`extends`/`import` por string, `Raw`/`|safe`, URL arbitrária, efeito no
+  template, VDOM ou estado serializado no cliente.
+- **Contexto:** uma engine central para SSR precisa escrever páginas reais (listas, formulários,
+  estados condicionais e partials) sem empurrar o autor para `String`. A alternativa de só oferecer
+  funções é menor, mas não cobre o custo de composição observado no Maxima e no r-frotas.
+- **Alternativas:** Askama/maud como motores (rejeitados: segundo emissor e diagnóstico fora da
+  AST); sintaxe com `raw`/`SafeString` (rejeitada: anula escape); blocos arbitrários Rust
+  (rejeitados: I/O e não determinismo entram na view).
+- **Consequências:** o parser e os validadores viram o coração do protótipo; cada forma de autoria
+  precisa de caso `trybuild`, golden e invariant em `MODULE.md`.
+- **Revisitar:** se uma forma nova aparecer em consumo real; entra com ADR, população, medição e
+  teste de remoção, nunca por preferência estética.
+
+## D19 — TrustedMarkup é um único produtor auditado
+
+- **Status:** aceita; corrige a coexistência entre `SanitizedHtml` da proposta e `TrustedMarkup`
+  do corpus.
+- **Decisão:** existe um único tipo opaco de markup confiável. Ele nasce de renderer registrado no
+  composition root, com `RenderPolicy` nomeada, dono e allowlist versionada. Terceiro hostil entra
+  por `ExternalFrame` com sandbox mínimo. Não há `From<String>`, `Raw`, `|safe` ou construtor
+  público.
+- **Contexto:** dois tipos confiáveis com produtores diferentes criam dois sinks e deixam um deles
+  fora do gate `template.no_raw_html`.
+- **Alternativas:** manter `SanitizedHtml` e `TrustedMarkup` separados (rejeitado: dois produtores);
+  sanitizar dentro do crate (rejeitado: traz DOM/ammonia e decide ameaça no núcleo `no_std`).
+- **Consequências:** a política de terceiros vira ADR de ameaça antes de F5; o tipo único entra no
+  golden e no teste de remoção.
+- **Revisitar:** se um renderer registrado precisar de política nova; muda a allowlist e a ADR, não
+  o tipo.
+
+## D20 — Rigor de lint e gates precede qualquer código
+
+- **Status:** aceita; alinhada a `../html-auy/docs/design/22-rigor.md`.
+- **Decisão:** antes do primeiro módulo de domínio existem `Cargo.toml` com `resolver = "3"`,
+  `rust-toolchain.toml` (pin `1.99`), `clippy.toml` (MSRV `1.92`), `rustfmt.toml`, `deny.toml`,
+  CI com `check`/`supply-chain`/`msrv`/`miri`/`fuzz`, e matriz de gates candidatos. Nenhum gate
+  específico entra em `verify` sem sinal, medição, ADR, população e teste de remoção.
+- **Contexto:** parser e codegen falham mal com `unwrap`/`panic`; ordem não determinística em
+  `HashMap` gera golden instável e `ETag` instável.
+- **Alternativas:** começar pela macro e limpar lint depois (rejeitado: débito e exceções zumbis);
+  copiar lints de `sniff-css` sem ajustar para parser (rejeitado: limiares e domínio diferentes).
+- **Consequências:** o primeiro commit é workspace vazio e verde duas vezes; exceção usa
+  `#[expect(..., reason)]`, nunca `#[allow]` sem justificativa.
+- **Revisitar:** quando uma lint provar falso positivo com caso real; a exceção é local e ligada ao
+  diff, não uma mudança de workspace.

@@ -99,7 +99,7 @@ já publicados.
 ## 7. Comandos planejados (crate ainda não existe)
 
 ```bash
-cargo test -p template-auy --test release_golden
+cargo test --manifest-path tools/template-auy-release/Cargo.toml
 python3 tools/check_release.py --check
 python3 tools/check_assets.py --manifest dist/release.manifest.json
 ./repo gen --check

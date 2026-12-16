@@ -49,9 +49,9 @@ Regras:
 ### Assets
 
 - `strict`: `Asset::style("/assets/app.css")` com href literal.
-- `policy`: `AssetPlan::insert(asset, AssetPolicy::immutable_sri(...))`, resolvido no servidor.
-- `dynamic`: composição a partir de config tipada (`theme`, `preset`, `tenant`), sempre
-  reducível a `AssetPlan::strict()`.
+- `policy`: `AssetPlan::insert_policy(chave, asset, AssetPolicy::new(nome, dono)…)`, resolvido no composition root;
+- `dynamic`: composição a partir de config tipada (`theme`, `preset`, `tenant`), sempre reduzida por
+  `resolve()` a um plano estrito antes da emissão; `strict()` só existe no plano `StrictPlan`.
 - Proibido: URL derivada de dado de request, CDN flutuante (`latest`), `mtime` como versão.
 
 ### Classes e Tailwind

@@ -2,7 +2,8 @@
 
 > Este documento resume onde `template-auy` se encaixa, o que ganha e o que custa em relação
 > às referências lidas. Não é benchmark; é decisão de arquitetura ancorada no código e nos
-> contratos já documentados.
+> contratos já documentados. O quadro canônico de diferenciais está em
+> [`21-panorama-final.md`](21-panorama-final.md) §4; este é contexto histórico de custo/benefício.
 
 ## 1. Quadro comparativo
 

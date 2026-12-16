@@ -22,8 +22,8 @@ Agora: parser → AST → {documento | partial | action} → HTML canônico → 
 
 | Item | Antes | Agora |
 |---|---|---|
-| `kind` da AST | literal, elemento, expr, bloco, componente, fragmento | acrescenta `Partial`, `Action`, `Target`, `Swap` |
-| saídas do walker | código, diagnóstico, golden | código, diagnóstico, golden, plano de interação |
+| `kind` da AST | literal, elemento, expr, bloco, componente, fragmento | acrescenta `operation` e `asset`, com `PartialId`, `Action`, `Target`, `Swap` e `Trigger` em campos fechados |
+| saídas do walker | código, diagnóstico, golden | código, diagnóstico, golden e plano de interação como projeção do mesmo `walk()`, não quarta verdade |
 | erro compilável | estrutura, escape, asset | também operação desconhecida, partial não registrado, swap inválido |
 | runtime cliente | implícito ou terceiro | asset fechado, versionado, com CSP/Trusted Types |
 | cache | HTML e assets | HTML, partial GET e plano de interação |

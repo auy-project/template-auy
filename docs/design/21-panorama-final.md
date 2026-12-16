@@ -1,8 +1,9 @@
 # 21 — Panorama final de template-auy
 
-> Este é o resumo executivo depois da revisão das especificações 00–20. Ele responde: como a
-> engine deve ser, como deve ser usada e quais vantagens objetivas a diferenciam das referências
-> auditadas. Não há benchmark neste documento.
+> Resumo executivo depois da revisão das especificações 00–20. Não é fonte normativa:
+> [`../../MODULE.md`](../../MODULE.md) prevalece e
+> [`../implementation/README.md`](../implementation/README.md) é a sequência executável.
+> Não há benchmark neste documento.
 
 ## 1. A definição mais curta
 
@@ -87,8 +88,8 @@ Conteúdo hostil entra por `ExternalFrame` com iframe estrito. Quando precisa pa
 | Autoria | projeto consumidor | componentes/páginas Rust | I/O na view |
 | Núcleo | `template-auy-macros-core` | AST, validação, codegen | `proc_macro`, I/O, manifesto |
 | Ponte | `template-auy-macros` | `view!` com span | regra de linguagem |
-| Contrato | `template-auy` | tipos, reexports, `no_std + alloc` | framework HTTP |
-| Release | `template-auy-release` | minificação medida, `.br/.gz`, manifesto | minificar por request |
+| Contrato | `template-auy` | projeta tipos de `html-auy`/`css-auy`; reexport em `prelude`, `no_std + alloc` | framework HTTP, posse dos tipos de domínio |
+| Release | ferramenta de build | minificação medida, `.br/.gz`, manifesto | minificar por request |
 | Consumidor | adaptador HTTP | middleware, rota, headers, CDN | escrever HTML na view |
 
 Crates e direção:
@@ -109,7 +110,7 @@ Comparação com as referências auditadas. "Objetivo" aqui significa uma propri
 | Erro de estrutura/tipo em compilação | sim, com AST e span | parcial (struct/template) | não, runtime PHP | sim, TS/JS | sim, TS | não | não | sim |
 | Nenhum runtime de template | sim | sim | não | não (VDOM) | sim, mas handler JS | parcial | não | não (WASM/hidratação) |
 | Escape por posição e tipo | sim | por tipo/HtmlSafe, limitado | por convenção `{{ }}` | renderer React | valor escapado, `raw()` existe | depende do servidor | `x-html` existe | macro |
-| Sem `Raw`/`|safe` textual | sim | `|safe` existe | `{!! !!}` existe | `dangerouslySetInnerHTML` | `raw()` existe | `hx-on`/`js:` | `x-html` | escape no macro |
+| Sem `Raw`/`\|safe` textual | sim | `\|safe` existe | `{!! !!}` existe | `dangerouslySetInnerHTML` | `raw()` existe | `hx-on`/`js:` | `x-html` | escape no macro |
 | HTML canônico + `ETag sha256` estável | sim | não embutido | middleware, separado do corpo | não embutido | ETag nativo, mas nonce/raw | não embutido | não | não embutido |
 | CSP sem nonce no corpo | sim | não tratado | ADR-022 | depende | nonce por request comum | depende | build CSP | nonce integrado |
 | Partial da mesma AST do documento | sim | não | sim, mas runtime | hidratação | sim, handler | sim, `hx-*` | DOM client-side | ilhas |
@@ -138,7 +139,7 @@ Cada item abaixo existe em alguma referência; o diferencial é exigir todos ao 
 4. Sem nonce/PII/relogio no corpo → CDN e FPC seguros.
 5. Mesma AST para documento e partial → interatividade sem segunda engine.
 6. `ServerFn<In, Out>` + operação registrada → cliente envia dados, não código.
-7. `AssetPlan` com `strict` default → build verifica o que o navegador vai carregar.
+7. `AssetPlan` de `html-auy` com `strict` default → build verifica o que o navegador vai carregar.
 8. `ExternalFrame` → terceiros integrados sem confiar em markup.
 9. `SemanticNode`/`Field`/`FocusRegion` → A11y na fonte.
 10. `SeoData`/`@graph` → SEO determinístico.

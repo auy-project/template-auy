@@ -1,70 +1,66 @@
-# 11 — Tarefas prévias em html-auy e css-auy
+# 11 — Preparação dos crates irmãos
 
-> Diamante de dependência: `template-auy` não deve reimplementar `Asset`, `Assets`, `Src`,
-> `Markup` ou `Page`. Antes do protótipo da macro, as duas crates irmãs precisam expor uma
-> superfície que permita `AssetPlan` flexível sem abrir URL livre no template.
+> **Status:** inventário verificado em 2026-12-15. Esta é a fonte de verdade para o que já existe em
+> `html-auy`/`css-auy` e para o que ainda precisa mudar **neles** antes de virar projeção na template.
+> A ordem executável está em
+> [`../implementation/11-sequencia-implementacao.md`](../implementation/11-sequencia-implementacao.md).
 
-## Princípio
+## 1. Princípio
 
-Toda extensão vem em **escada de rigor**:
+`template-auy` não reimplementa `Asset`, `Assets`, `Markup`, `Page`, `Field`, `Href`, `Img`, `Track`,
+`CssIdent`, `TwClass` ou `LayerOrder`. Se uma forma nova for necessária, a decisão e o teste começam
+no crate dono; a template só ganha uma projeção na AST.
+
+A escada de rigor permanece:
 
 ```text
-strict (default)  →  policy (validado)  →  dynamic (experimental, auditado)
+strict (default)  →  policy (validado, com dono)  →  dynamic (só no composition root, com ADR)
 ```
 
-- `strict`: href estático, política fechada, ordem determinística, SRI opcional mas verificável.
-- `policy`: valores vindos de dados, mas validados por política nomeada e dono.
-- `dynamic`: só no composition root; nunca em `view!`; precisa de ADR e gate.
+`strict` é obrigatório em HTML público/cacheável. Nenhuma forma flexível introduz nonce, sessão,
+relógio, id aleatório ou `HashMap` na decisão de bytes.
 
-Se só existir a forma flexível, ela vira o caminho normal e o contrato de cache morre.
+## 2. Matriz de disponibilidade
 
-## Tarefas em html-auy
+Estado observado no código e nos contratos dos irmãos; “abrir” significa mudar o crate irmão, não a
+template.
 
-| ID | Tarefa | Critério de aceite |
-|---|---|---|
-| H1 | Separar `AssetKind` em `Style`, `Script`, `Font`, `Preload`, `Image`, `Media` | `Page` continua emitindo ordem canônica; nenhum elemento novo em `html!` |
-| H2 | Tornar `Asset` genérico em `Href` validado, mantendo `Asset::style(&'static str)` como constructor estrito | `Asset::from_policy(...)` só com `AssetPolicy`; nenhum `From<&str>` público |
-| H3 | Expor `AssetPolicy` com campos fechados: `same_origin`, `immutable`, `sri`, `crossorigin`, `referrerpolicy`, `priority`, `media`, `order` | toda política tem dono e `Hash` determinístico; nenhum `bool` solto |
-| H4 | Elevar dedupe e ordenação de `Assets` a contrato documentado | dois planos com o mesmo conjunto produzem a mesma ordem; teste de golden |
-| H5 | Criar `AssetPlan` builder: `insert_strict`, `insert_policy`, `merge`, `resolve` | `strict()` falha se qualquer entrada for `policy/dynamic`; `trybuild` cobre |
-| H6 | Permitir `data-*` de prioridade apenas por tipos `FetchPriority`/`Loading`, nunca string | LCP não recebe `loading="lazy"`; body determinístico |
-| H7 | Expor `ExternalFrame` como primitivo de iframe estrito | sandbox mínimo, `referrerpolicy`, `title` obrigatório, sem `allow-scripts` com `allow-same-origin` simultâneo |
-| H8 | Documentar que `TrustedMarkup` não é escape hatch, mas produto de renderer registrado | nenhum `From<String>`; auditoria e política nomeadas |
+| ID | Contrato | Estado hoje | Ação necessária | Bloqueia |
+|---|---|---|---|---|
+| H1 | `AssetKind` | **parcial**: `Style` e `Script` existem | manter; `Font`/`Preload`/`Image`/`Media` só com caso real e golden | F5, se aparecer |
+| H2 | `Asset` estático | **pronto**: `&'static str` validado; externo exige SRI + CORS | não genericar em v1; apenas documentar a fronteira | F2/F5 |
+| H3 | `AssetPolicy` | **pronto (P1a)**: campos fechados `sri`, `crossorigin`, `priority`, `media`, `order`, nome, dono e leitores tipados | manter; nova espécie só com ADR | F5 |
+| H4 | `Assets` dedupe/ordem | **pronto**: `insert`/`extend` preservam ordem e ignoram repetição | verificar golden compartilhado com o manifesto | F2/F5 |
+| H5 | `AssetPlan` | **pronto (P1a)**: `insert_strict`, `insert_policy`, `insert_dynamic`, `merge`, `resolve`; `strict()` só em `StrictPlan` | manter; promover o gate em F5 | F5 |
+| H6 | `FetchPriority`, `Loading` | **prontos** como valores tipados | documentar projeção em `Img`/`Picture`; LCP nunca com `loading="lazy"` | F3/F5 |
+| H7 | `ExternalFrame` | **pronto (P1b)**: iframe estrito com `title`, altura, `sandbox` mínimo e `referrerpolicy=no-referrer` | manter; `Sandbox` recusa `allow-scripts` + `allow-same-origin` | F5 |
+| H8 | `TrustedMarkup` | **pronto (P1b)**: tipo opaco único, produzido só por `RenderRegistry`; `RenderPolicy` tem nome, dono, versão de allowlist e gatilho | manter; ADR 0019 é a fronteira de ameaça | F5 |
+| C1 | `Asset::style` | **pronto em `html-auy`**; exemplos de `css-auy` corrigidos para `html_auy::Asset::style`; sem reexport nem dependência normal nova | verificar golden compartilhado com o manifesto | F2/F5 |
+| C2 | Hash de CSS | **documentado**, não derivado | derivar `sha384` no build/F7 sobre bytes canônicos; nunca escrever digest na folha | F7 |
+| C3 | `LayerOrder` | **pronto e verificado**: `a11y` depois das camadas estéticas; `without_a11y()` não existe | manter golden de ordem | F3 |
+| C4 | `tw_policy` | **ausente**; `tw!` existe | só abrir se houver allowlist real; F3 usa `TwClass`, não política nova | F3/F5 |
+| C5 | Manifesto compartilhado | **ausente** | definir em F7 com ordem, hash e SRI idênticos em dois builds | F7 |
 
-Arquivos de partida: `../html-auy/crates/html-auy/src/shell.rs`, `../html-auy/docs/design/07-js-e-assets.md`, `../html-auy/docs/design/09-desempenho-e-cache.md`.
+## 3. Ponte já registrada
 
-## Tarefas em css-auy
+- [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](../../../html-auy/docs/design/20-fronteira-de-aplicacao.md)
+  §7 — links, campos, mídia, documento e Tiptap.
+- [`css-auy/docs/design/10-integracoes.md`](../../../css-auy/docs/design/10-integracoes.md)
+  §6.1 — CSS crítico, folha `a11y`, SRI de CSS e CSP.
+- `html-auy/MODULE.md` e `css-auy/crates/css-auy/MODULE.md` — “Como mudar”: o tipo novo entra no
+  crate dono, não na template.
 
-| ID | Tarefa | Critério de aceite |
-|---|---|---|
-| C1 | Publicar `Asset::style` tipado reexportando o contrato de `html-auy`, sem dependência normal nova | feature `document` continua opcional e unidirecional |
-| C2 | Formalizar política de hash de saída: nome do arquivo muda com conteúdo, sem hash-scoping de classe em v1 | `AssetPolicy.immutable = true` quando hash de conteúdo presente |
-| C3 | Declarar ordem de camadas também no manifesto de assets | `tokens < reset < base < components < state < utilities < tailwind < a11y < print` |
-| C4 | Expor `tw_policy()` com allowlist versionada, sem registrar classes em runtime | `tailwind` continua feature explícita; classes fora da allowlist falham |
-| C5 | Golden compartilhado `assets.manifest.json` entre CSS, Tailwind e html-auy | ordem, hashes e SRI idênticos em dois builds |
+## 4. Ordem de execução
 
-Arquivos de partida: `../css-auy/docs/design/10-integracoes.md`, `../css-auy/docs/design/04-determinismo.md`, `../css-auy/docs/design/06-tailwind.md`.
-
-## Tarefas de integração
-
-| ID | Tarefa | Critério |
-|---|---|---|
-| I1 | Definir contrato de `AssetPlan` entre composition root e `view!` | macro só recebe chaves/plano; nenhuma URL crua |
-| I2 | Definir chave de cache derivada do plano | valores fechados; sem sessão/PII/relogio |
-| I3 | Definir manifesto de release com ordem, hash e SRI | `repo gen --check` comparável byte a byte |
-| I4 | ADR nova quando aparecer quarta costura | dono, gatilho observado e alternativa real |
-
-## Ordem recomendada
-
-1. H1–H4 + C1–C3: contrato base determinístico.
-2. H5 + I1–I3: `AssetPlan` e manifesto.
-3. H6 + C4: prioridade e Tailwind sob política.
-4. H7 + H8 + D12: porta de terceiros e markup confiável.
-
-Só depois disso começa o protótipo de `view!`. Fazer o contrato de assets antes da macro evita
-reintroduzir `Raw` por pressão de integração.
+1. **P0 — documental:** confirmar a ponte acima (já executado).
+2. **P1a — assets (concluído):** H3 + H5 + C1 + C3 antes de F2/F5.
+3. **P1b — terceiros (concluído):** H7 + H8 antes de F5; ADR de ameaça no mesmo diff.
+4. **P1c — condicionais (sem gatilho):** C2/C4/C5 só com gatilho observado; C2 e C5 entram em F7.
+5. Só depois das etapas necessárias, a template passa a projetar os tipos e a declarar `AssetKey`.
 
 ## Limites
 
-- Nenhuma crate irmã foi alterada; este é plano de preparação.
-- A API ilustrativa pode mudar no protótipo; o que não muda é a escada de rigor.
+- `dynamic` continua exceção e nunca aparece em `view!`.
+- Flexibilidade não prova correção de domínio nem segurança de terceiro; humanos e gates do
+  consumidor continuam responsáveis.
+- Nenhuma API da template foi criada para compensar tipo ausente nos irmãos.

@@ -20,7 +20,7 @@ A macro gera uma expressão que devolve `Markup`/`View` de `html-auy`. Ela não 
 `<body>`, skip link, região viva e `<main>`.
 
 ```rust
-// forma alvo (sintaxe exata ainda em decisão)
+// forma alvo; gramática congelada em ../implementation/02-parser-e-diagnostico.md
 let view = view! {
     article {
         h1 { M::Title }
@@ -30,7 +30,8 @@ let view = view! {
 ```
 
 O código gerado usa apenas a API pública de `html-auy`: valores tipados, `html!` e
-componentes. Nenhum atributo `on*`, `<script>`, `<style>` ou `srcdoc` é emitido.
+componentes. Nenhum atributo `on*`, `<script>` inline, `<style>` ou `srcdoc` é emitido; `<link>` e
+`<script>` externos tipados via `AssetPlan`/`Page` são o caminho permitido.
 
 ## CSS
 

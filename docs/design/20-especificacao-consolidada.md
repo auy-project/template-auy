@@ -1,8 +1,9 @@
-# 20 — Especificação consolidada de requisitos
+# 20 — Consolidação histórica de requisitos
 
-> Esta é a lista normativa única de requisitos de `template-auy`. Ela consolida os documentos
-> 00–19, inclui a demanda observada no r-frotas e resolve contradições de escopo. Se um documento
-> anterior discrepasse, este prevalece.
+> Consolida os documentos 00–19, inclui a demanda observada no r-frotas e resolve contradições
+> antigas de escopo. **Não é mais a fonte normativa:** [`../../MODULE.md`](../../MODULE.md) prevalece
+> em divergência, e [`../implementation/README.md`](../implementation/README.md) é a ordem
+> executável. Este arquivo é referência de rastreabilidade.
 
 ## 1. Declaração de escopo
 
@@ -24,10 +25,13 @@ Requisito de frente: atingir ou superar, em um projeto Rust novo, os contratos o
 |---|---|---|
 | `template-auy-macros-core` | parser, AST selada, validadores, codegen | sem `proc_macro`; testável isoladamente; zero I/O |
 | `template-auy-macros` | ponte `proc_macro` ↔ AST | sem regra de linguagem; converte span |
-| `template-auy` | contrato público, reexports, tipos | `no_std + alloc`; dependências normais mínimas |
-| `template-auy-release` | minificação opcional, compressão, manifesto | ferramenta de build; nunca runtime de request |
+| `template-auy` | contrato público, valores tipados | `no_std + alloc`; dependências normais mínimas |
 
-Dependências: `template-auy → html-auy` (normal), `template-auy → css-auy` (feature `document`), nunca a inversa. Nenhuma crate pública carrega `html5ever` ou sanitizador.
+`template-auy-release` é ferramenta de build fora do workspace: minificação medida, compressão e
+manifesto nunca entram no caminho de request nem ganham `token` de crate publicado.
+
+Dependências: `template-auy → html-auy` (normal), `template-auy → css-auy` (feature `document`),
+nunca a inversa. Nenhuma crate pública carrega `html5ever`, sanitizador ou segundo emissor.
 
 ## 3. Requisitos funcionais
 
@@ -64,19 +68,28 @@ Dependências: `template-auy → html-auy` (normal), `template-auy → css-auy` 
 3. Falhas acumulam em ordem fixa; `trybuild` congela diagnósticos.
 4. Span do `proc_macro` é preservado na macro; o núcleo carrega coordenada lógica.
 
-### R5 — Composição e configuração
+### R5 — Composição e expressividade SSR
 
 1. Três formas de uso: template individual, componente com props tipadas e shell com slots nomeados.
-2. `Page` de `html-auy` continua dona de `<html>`, `<head>`, `<body>`, skip link, região viva e `<main>`.
-3. Slot vazio não emite wrapper.
-4. Preset, locale, preferências A11y, tema, widgets e assets são **valores** resolvidos no composition root antes da primeira pintura; não mudam estrutura compilada.
-5. `SemanticNode` é a base de significado; não existe projeção A11y paralela.
+2. A sintaxe aceita elemento conhecido, atributo calculado `(expr)`, atributo enumerado literal,
+   texto tipado, blocos fechados `@if`/`@else`/`@for`/`@match`, componente com props e com filhos,
+   `slot(nome)` e `Field`/`SemanticNode`.
+3. Bloco Rust não contém I/O, relógio, id, caminho, aleatoriedade, escopo aberto nem expressão
+   arbitrária no navegador; reutilização é composição Rust, sem `include`/`extends`/`import`.
+4. `Page` de `html-auy` continua dona de `<html>`, `<head>`, `<body>`, skip link, região viva e
+   `<main>`; slot vazio não emite wrapper.
+5. Preset, locale, preferências A11y, tema, widgets e assets são **valores** resolvidos no
+   composition root antes da primeira pintura; não mudam estrutura compilada nem API pública.
+6. `SemanticNode` é a base de significado; não existe projeção A11y paralela.
 
 ### R6 — Segurança de conteúdo
 
-1. CSP estático sem inline, sem `unsafe-inline`, sem `unsafe-eval` e sem nonce por request no HTML cacheável.
-2. `TrustedMarkup` só por renderer registrado com `RenderPolicy` nomeada, dono e allowlist versionada.
-3. `ExternalFrame` usa `sandbox` mínimo, `title` obrigatório, `referrerpolicy=no-referrer` e altura reservada; nunca `allow-scripts` junto de `allow-same-origin`.
+1. CSP estático sem inline, sem `unsafe-inline`, sem `unsafe-eval` e sem nonce por request no HTML
+   cacheável. Exceção só em resposta privada não-cacheável, com ADR e população nomeada.
+2. Um único tipo opaco de markup confiável, produzido por produtor registrado com `RenderPolicy`
+   nomeada, dono e allowlist versionada. `SanitizedHtml` e `TrustedMarkup` não são dois produtores.
+3. `ExternalFrame` usa `sandbox` mínimo, `title` obrigatório, `referrerpolicy=no-referrer` e altura
+   reservada; nunca `allow-scripts` junto de `allow-same-origin`.
 4. `JsonForScript<T>` substitui `|json|safe` com escaping de `<` e `</`.
 5. Nenhum `<script>` inline no template; JS é asset externo com hash e `type=module`/`defer`.
 6. Nenhum atributo `on*`, `javascript:`, `srcdoc` ou expressão avaliada no cliente.
@@ -84,7 +97,7 @@ Dependências: `template-auy → html-auy` (normal), `template-auy → css-auy` 
 ### R7 — Assets
 
 1. AST declara `AssetKey`; `AssetResolver` no composition root resolve para URL versionada, ordem, tipo, prioridade e SRI.
-2. `AssetPlan` segue a escada `strict → policy → dynamic`; `strict` é default e obrigatório em HTML público/cacheável.
+2. `AssetPlan` de `html-auy` segue a escada `strict → policy → dynamic`; `strict` é default e obrigatório em HTML público/cacheável.
 3. Chave desconhecida falha com `asset.missing`; URL fora do manifesto falha; nada de `latest`, CDN flutuante ou URL derivada de request.
 4. Ordem é estável, deduplicada e verificável; `crossorigin` acompanha SRI.
 5. Prioridade de rede é tipada (`FetchPriority`, `Loading`); LCP nunca recebe `loading=lazy`.
@@ -154,16 +167,17 @@ Dependências: `template-auy → html-auy` (normal), `template-auy → css-auy` 
 
 ## 5. Ordem de implementação
 
-1. `view!` mínima → AST → golden/`trybuild` com span.
-2. `Page`/`Shell` determinístico → `ETag sha256` → `304`.
-3. Formulário + `Operation`/`Path`/CSRF → `303`.
-4. `PartialId` + `Swap` + cliente mínimo com Trusted Types.
-5. `ServerFn<In, Out>` + erro estruturado.
-6. `AssetPlan::strict()` + `ExternalFrame`.
-7. Compatibilidade r-frotas: `JsonForScript`, `CsrfField`, modo `parity`, shadow render.
-8. SEO `@graph`, flexibilidade `policy/dynamic`, minificação medida.
+A sequência executável, com DoD, gates e critérios de ativação, está em
+[`../implementation/README.md`](../implementation/README.md). Resumo:
 
-Interatividade e compatibilidade vêm antes de minificação porque são onde moram risco de segurança e custo de migração.
+1. Rigor de lint e workspace vazio (F-1).
+2. AST e núcleo puro (F0) → parser e diagnóstico (F1) → codegen e bytes canônicos (F2).
+3. Composição SSR expressiva (F3) → interatividade e partials (F4).
+4. Assets e terceiros (F5) → adaptador e entrega (F6) → release e paridade (F7).
+5. Aceite final (F8).
+
+Segurança, interatividade e compatibilidade vêm antes de minificação porque são onde moram risco de
+segurança e custo de migração.
 
 ## 6. Aceite final
 
@@ -180,5 +194,6 @@ O protótipo é considerado viável quando:
 ## Limites
 
 - Nenhuma API, crate ou benchmark foi implementado neste planejamento.
+- Esta consolidação é histórica; [`../../MODULE.md`](../../MODULE.md) é a fonte normativa.
 - Requisitos de paridade dependem de fixtures congeladas e não autorizam mudança no r-frotas.
 - Conformidade real de A11y e resistência a ataque continuam sob verificação humana.

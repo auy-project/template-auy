@@ -27,37 +27,30 @@ com `code: asset.missing`, nunca 404 silencioso.
 ## 2. Contrato mínimo
 
 ```rust
-// Ilustrativo: a API pública ainda será decidida.
-pub enum AssetKey { AppCss, AppJs, CriticalFont, HeroLcp } // via rigorosa
-pub struct AssetPlan { /* strict por padrão; policy/dynamic no composition root */ }
-
-pub struct ResolvedAsset {
-    key: AssetKey,
-    url: LUrl,                 // validada, com hash de conteúdo
-    kind: AssetKind,           // Style | Module | ClassicScript | Font | Preload | Image
-    order: u32,                // ordem determinística, não HashMap
-    integrity: Option<Sri>,    // sha384 para terceiros; opcional no mesmo origem
-    priority: Priority,        // Auto | High | Low
-    crossorigin: CrossOrigin,  // exigido com SRI
-}
+// Em html-auy (P1a): AssetKey, AssetPlan, ResolvedAsset e ResolvedAssets.
+// A template só declara a porta; nenhum tipo paralelo de resolução.
+use html_auy::asset_plan::{AssetKey, AssetPlan};
 
 pub trait AssetResolver {
-    fn resolve(&self, key: AssetKey, ctx: &RenderContext) -> Option<ResolvedAsset>;
+    fn resolve(&self, key: AssetKey, ctx: &AssetContext) -> Result<AssetPlan, TemplateDiag>;
 }
 ```
 
-`RenderContext` contém dimensões fechadas e não sensíveis: `locale`, `theme`, `profile`,
-`cohort`, `preset`, `tenant`, `features`, `bucket`. Nunca contém sessão, e-mail, id aleatório ou relógio. A costura de resolver é a
-terceira costura permitida pela tese: dono, gatilho observado e ADR ligada ao diff.
+`AssetContext` contém dimensões fechadas e não sensíveis: `locale`, `theme`, `profile`,
+`cohort`, `preset`, `tenant`, `features`, `bucket`, `config_version`. Nunca contém sessão, e-mail,
+id aleatório ou relógio. A costura de resolver é a terceira costura permitida pela tese: dono,
+gatilho observado e ADR ligada ao diff. Falha devolve `asset.missing` com `reproduce`, `hint` e
+chaves válidas; nenhum `Option` silencioso.
 
 ## 3. Dimensões de contexto e cache
 
 - Preferências (idioma, tema, movimento, contraste, escala) são resolvidas antes da primeira
   pintura e entram na chave de cache como valores enumerados.
-- Cache por contexto fechado, não por sessão: `key = hash(canonical_html | asset_plan)` com
-  ordem estável. Duas sessões com o mesmo contexto compartilham a mesma resposta.
-- Nenhum segredo, PII ou nonce entra na chave; HTML com nonce não é cacheável. `AssetPlan`
-flexível é aceito apenas quando reduz a `strict()` verificável antes da emissão; ver
+- Cache por contexto fechado, não por sessão: `key = hash(canonical_html | asset_plan | config_version)` com ordem estável.
+  Duas sessões com o mesmo contexto compartilham a mesma resposta.
+- Nenhum segredo, PII ou nonce entra na chave; HTML com nonce não é cacheável. Plano
+`policy`/`dynamic` é aceito apenas quando `resolve()` o reduz a estrito antes da emissão;
+`strict()` existe somente no plano estrito. Ver
 [`11-preparacao-sibling-crates.md`](11-preparacao-sibling-crates.md).
 - Perfil `canonical|minified` é escolha de build, não de request; não fragmenta cache por usuário.
 
@@ -78,8 +71,9 @@ Regra curta: **preconnect para domínios, preload para a viewport, prefetch para
 
 ## 5. Integridade e terceiros
 
-- SRI `sha384` é calculado no build/release a partir de bytes locais conhecidos, nunca buscado
-  no navegador.
+- SRI `sha384` é calculado por `auy gen` no build/release a partir de bytes locais conhecidos,
+  publicado no manifesto de release e entregue ao root como `Integrity` + `CrossOrigin`; nunca é
+  buscado no navegador nem escrito na folha.
 - Em recurso cross-origin, `integrity`, `crossorigin` e `referrerpolicy` viajam juntos; sem
   CORS legível o navegador não consegue verificar hash.
 - URLs de terceiros são versionadas/immutáveis; `latest` é proibido. Preferir self-host para

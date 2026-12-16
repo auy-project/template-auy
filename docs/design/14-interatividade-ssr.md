@@ -58,18 +58,16 @@ O cliente recebe atributos fechados gerados pela macro, não strings livres:
 
 | Conceito | Tipo gerado | Rejeitado |
 |---|---|---|
-| verbo | `Method::Get|Post` | método por string |
+| verbo | `Method::{Get, Post, Put, Patch, Delete}` registrado | método por string |
 | operação | enum de `Operation` do consumidor | URL arbitrária |
 | destino | `PartialId` + `ElementId` | seletor CSS livre |
-| troca | `Swap::Replace|BeforeEnd|AfterBegin|Delete` | código de swap customizado |
-| gatilho | `Trigger::Load|Submit|Change|Intersection` | expressão arbitrária |
+| troca | `Swap::Replace\|BeforeEnd\|AfterBegin\|Delete` | código de swap customizado |
+| gatilho | `Trigger::Load\|Submit\|Change\|Intersection` | expressão arbitrária |
 | dados | `FormData` tipada ou `ServerFn<In>` | `js:`/`hx-vals="js:"` |
 
-O servidor devolve `PartialResponse`:
-
-```json
-{"partial":"cart.summary","html":"...canônico...","etag":"sha256:...","status":"ok"}
-```
+O servidor devolve um `Artifact` de partial: `Rendered` com `Markup`, `CachePlan`, `FocusRegion` e
+`PartialId`. Serializar isso em JSON é decisão do framework/adaptador; a template não produz wire
+JSON nem escolhe envelope.
 
 O fragmento é renderizado pela mesma AST do documento completo. Nenhuma segunda engine
 de template aparece no caminho da resposta parcial.
@@ -104,11 +102,12 @@ entregue como asset com hash:
 | atualizar foco e anunciar região viva | sim |
 | avaliar expressão recebida | não |
 | construir HTML a partir de template string | não |
-| sanitizar HTML hostil | não no runtime da engine; usar iframe/servidor |
+| sanitizar HTML hostil | não no runtime da engine; iframe/servidor |
+| swap | `parseHTML()` + `replaceChildren()` com Trusted Types quando disponíveis |
 
 O runtime segue CSP `script-src 'self'` e Trusted Types quando disponível. Nenhum
-`innerHTML` direto: `setHTML()`/sanitizador nativo quando disponível, fallback auditado,
-ou — melhor — swap de nó já produzido no servidor via `parseHTML()` e `replaceChildren()`.
+`innerHTML`, `setHTML()` com sanitizador ad hoc ou fallback que avalie código: a única porta é
+o nó já produzido no servidor via `parseHTML()` e `replaceChildren()`.
 
 ## 6. Segurança
 
@@ -150,23 +149,27 @@ ou — melhor — swap de nó já produzido no servidor via `parseHTML()` e `rep
 
 ## 9. O que observar nas engines analisadas
 
-As trilhas em `docs/ref/interactivity/` respondem, com código pinado, como HonoJS,
-HTMX4, AlpineJS e Leptos resolvem: construção de HTML, swap de partes,server functions, reatividade e segurança. A tradução final será registrada em `15-interatividade-tradeoffs.md`.
+As trilhas em [`../ref/interactivity/`](../ref/README.md) respondem, com código pinado, como
+HonoJS, HTMX4, AlpineJS e Leptos resolvem construção de HTML, swap de partes, server functions,
+reatividade e segurança. A tradução final está em
+[`15-revisao-plano-interatividade.md`](15-revisao-plano-interatividade.md).
+
+### Emenda — recorte das quatro engines
+
+- **HonoJS/HTMX4**: copiar contrato de swap fechado, fragmentos nomeados e headers tipados;
+  rejeitar `raw()`, nonce por request, `hx-on` e filtros `js:`
+  ([`../ref/interactivity/hono-htmx-tradeoffs.md`](../ref/interactivity/hono-htmx-tradeoffs.md)).
+- **AlpineJS**: rejeitar expressão arbitrária em atributo, `new AsyncFunction`, DOM mutável por
+  padrão e `x-html`; o build CSP é uma melhoria, não uma autorização
+  ([`../ref/interactivity/alpine-leptos-tradeoffs.md`](../ref/interactivity/alpine-leptos-tradeoffs.md)).
+- **Leptos**: copiar `ServerFn<In, Out>` tipada e partials explícitos gerados pela mesma AST;
+  rejeitar hidratação obrigatória, ilhas com estado serializado e grafo reativo no cliente como
+  default ([`../ref/interactivity/alpine-leptos-tradeoffs.md`](../ref/interactivity/alpine-leptos-tradeoffs.md)).
+
+A porta padrão continua sendo formulário HTML + operação tipada + fragmento canônico.
 
 ## Limites
 
 - Nenhuma API foi implementada.
 - Formatos de `PartialResponse`, atributos gerados e contrato de `ServerFn` são propostas.
 - Nenhuma medição de LCP/INP foi executada; ganhos são propriedades de desenho.
-
-## Emenda — recorte das quatro engines
-
-- **HonoJS/HTMX4**: copiar contrato de swap fechado, fragmentos nomeados e headers tipados;
-  rejeitar `raw()`, nonce por request, `hx-on` e filtros `js:` (`docs/ref/interactivity/hono-htmx-tradeoffs.md`).
-- **AlpineJS**: rejeitar expressão arbitrária em atributo, `new AsyncFunction`, DOM mutável por
-  padrão e `x-html`; o build CSP é uma melhoria, não uma autorização (`docs/ref/interactivity/alpine-leptos-tradeoffs.md`).
-- **Leptos**: copiar `ServerFn<In, Out>` tipada, ilhas/partials explícitos e escape resolvido
-  antes do runtime; rejeitar hidratação obrigatória e grafo reativo no cliente como default
-  (`docs/ref/interactivity/alpine-leptos-tradeoffs.md`).
-
-A porta padrão continua sendo formulário HTML + operação tipada + fragmento canônico.

@@ -11,7 +11,7 @@
 | Atributo comum | `alt=...` | `Alt`, `AttrVal` | string interpolada |
 | Atributo de URL | `href=...` | `Href`, `LUrl` validado | URL absoluta arbitrária |
 | Classe | `class=...` | `CssIdent`, `TwClass` | lista livre de classes |
-| Markup estruturado | `{component}` | componente tipado | `Raw`, `|safe`, HTML pré-renderizado |
+| Markup estruturado | `{component}` | componente tipado | `Raw`, `\|safe`, HTML pré-renderizado |
 | Bloco Rust | `{ if cond { ... } }` | expressão que devolve valor tipado | I/O, relógio, id, caminho |
 
 ## Quem autoriza

@@ -34,8 +34,8 @@ Os dois shells já implementam o que a engine precisa preservar:
   caminho, locale, preferências a11y, filtros allowlisted e escopo de módulo, com invalidação
   cirúrgica (`invalidate('noticias')`) e sem `Cache::flush()` global.
 - `src/services/Seo/Actions/BuildSeoGraph.php`: `@graph` determinístico, ordem fixa de nós.
-- `wiki/adr/ADR-022-cache-resposta-etag-csrf.md`: `Vary: Accept-Encoding` apenas, zero CDN,
-  CSP sem nonce, sem minificação em runtime.
+- `wiki/adr/ADR-022-cache-resposta-etag-csrf.md`: `Vary: Accept-Encoding` e zero CDN **no deploy atual**;
+  CSP sem nonce, sem minificação em runtime. A compatibilidade com CDN/edge é meta do novo contrato.
 - `wiki/adr/ADR-027-seo-service-dados-estruturados.md`: SEO component-driven, JSON-LD,
   arquivos de raiz dinâmicos, 404 real/301, hreflang por rota existente.
 
@@ -129,14 +129,14 @@ Regra de parada: o novo projeto só é considerado viável quando o equivalente 
 `make check E2E=1` ficar verde duas vezes seguidas com o mesmo golden. Nenhuma camada
 reescreve `{!! !!}` sem tipo de confiança explícito.
 
-## 7. Riscos para a viabilidade do novo projeto
 
-1. **Passivo de 524 `@php`**: lógica na view não é automaticamente regra pura; cada bloco
+## 7. Riscos para a viabilidade do novo projeto
+1. **Passivo de 561 `@php`**: lógica na view não é automaticamente regra pura; cada bloco
    precisa de dono e teste. Onde não houver decisão, fica como função Rust explícita — não
-   como expressão opaca na macro.
-2. **Rust 1.100 + PHP 8.5**: um novo projeto não precisa mudar a sintaxe do Maxima. Definir
-   como o novo serviço SSR se integra ao ecossistema existente (HTTP/FFI/processo) é decisão
-   de infraestrutura do novo projeto, fora desta engine.
+   como expressão opaca na macro. O número é o de `../ref/MAXIMA-AUDIT.md` (2026-12-15).
+2. **Rust 1.100 + PHP 8.5**: é o stack observado no Maxima, não a toolchain da template
+   (pin `1.99`, MSRV `1.92`). Definir como o novo serviço SSR se integra ao ecossistema
+   existente (HTTP/FFI/processo) é decisão de infraestrutura, fora desta engine.
 3. **Widgets de terceiros/provedores**: `{!! $provider->render() !!}` vira `TrustedMarkup`
    somente se o renderizador for registrado e auditado; nunca acessível por dado de request.
 4. **SEO em componente**: `@graph` é hoje service headless; a engine deve renderizar o JSON-LD

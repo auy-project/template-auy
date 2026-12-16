@@ -39,7 +39,7 @@ Qualquer substituição tem que manter essas propriedades. Se `template-auy` for
 
 | Dor observada | Askama hoje | O que template-auy precisaria fazer melhor |
 |---|---|---|
-| `|safe` em JSON/HTML | permissão explícita e local, mas sem contrato global | `JsonForScript<T>` e `TrustedMarkup<T>` tipados; nenhum `|safe` textual |
+| `\|safe` em JSON/HTML | permissão explícita e local, mas sem contrato global | `JsonForScript<T>` e um único `TrustedMarkup` opaco; nenhum `\|safe` textual |
 | nonce CSP por resposta | nonce no middleware, não influi no corpo | `Script::external(...)` com hash e sem nonce; body cacheável |
 | `ETag`/`304` de página pública | não há ETag de corpo | `ETag sha256` derivado do AST canônico |
 | FPC/CDN | hoje há `no-store` e `Cache-Control` esparso | `CachePlan` por `Operation`, com tudo declarado e estável |
@@ -66,7 +66,7 @@ O ponto decisivo: Askama compila **texto**, não **contrato de página**. No r-f
 
 1. `CsrfField` gerado por `Form<Operation>`; nenhum `csrf_token` solto em struct.
 2. `JsonForScript<T>` serializa com escaping de `</` e `<`, substituindo `|json|safe`.
-3. `TrustedMarkup<T>` apenas para HTML sanitizado (ex.: objeto de contrato); sem string crua.
+3. `TrustedMarkup` apenas para HTML sanitizado por renderer registrado (ex.: objeto de contrato); sem string crua.
 4. `CachePlan`: `Public` → `public, no-cache` + `ETag sha256`; `Private` → `private, no-cache` + `ETag`; a engine emite metadado, o adaptador aplica. `no-store` é proibido em página navegável pelo contrato canônico da engine.
 5. Sem nonce no corpo: scripts externos com hash; CSP pode virar `enforce` sem quebrar `304`.
 6. `AssetRef` resolve contra `static-manifest.json` em compilação e falha se hash mudar sem atualização.
