@@ -1,0 +1,53 @@
+{
+  "format": "index/1",
+  "manifestsHash": "sha256:66879895099ce560a43e37c9b51dc8c0479ada43ad7a2bc3deba3528d4b84286",
+  "modules": [
+    {
+      "commands": {
+        "context": "repo ctx module=template-auy",
+        "generate": "repo gen --check",
+        "test": "cargo test --workspace --all-features",
+        "verify": "repo verify module=template-auy --strict"
+      },
+      "id": "template-auy",
+      "invariants": [
+        "template.no_raw_html",
+        "template.semantic_base",
+        "template.compile_time",
+        "template.no_client_state",
+        "template.assets.declared",
+        "template.canonical_bytes",
+        "template.operations.metadata_only",
+        "template.fragment.equivalent",
+        "template.third_party.isolated",
+        "template.config.values_only",
+        "template.cache.metadata_only",
+        "template.gates.measured"
+      ],
+      "name": "Composição SSR compilada",
+      "owner": "st-all-one",
+      "publicContracts": [
+        "view!",
+        "View",
+        "Props",
+        "Partial",
+        "PartialId",
+        "Operation",
+        "ServerFn",
+        "ConfirmationRequest",
+        "ConfirmationResult",
+        "AgentStreamEvent",
+        "Swap",
+        "CachePlan",
+        "AssetKey",
+        "AssetPlan",
+        "SeoData",
+        "ExternalFrame",
+        "TrustedMarkup",
+        "JsonForScript",
+        "TemplateDiag"
+      ],
+      "token": "view"
+    }
+  ]
+}

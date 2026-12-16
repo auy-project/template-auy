@@ -1,0 +1,26 @@
+[package]
+name = "template-auy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+license.workspace = true
+repository.workspace = true
+description = "Composição SSR compilada com AST validada e saída HTML canônica."
+keywords = ["ssr", "template", "html", "no-std", "a11y"]
+categories = ["template-engine", "web-programming", "no-std"]
+
+[lib]
+name = "template_auy"
+
+[lints]
+workspace = true
+
+[dependencies]
+html-auy = { version = "0.2.0", path = "../../../html-auy/crates/html-auy" }
+template-auy-macros = { version = "0.1.0", path = "../template-auy-macros" }
+template-auy-macros-core = { version = "0.1.0", path = "../template-auy-macros-core" }
+
+[dev-dependencies]
+sha2 = "0.10"
+trybuild = "1"

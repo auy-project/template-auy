@@ -1,0 +1,21 @@
+[package]
+name = "template-auy-macros-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+license.workspace = true
+repository.workspace = true
+description = "Núcleo puro do template-auy: AST, validadores e codegen sem proc_macro."
+keywords = ["ssr", "template", "ast", "no-std"]
+categories = ["template-engine", "no-std"]
+
+[lib]
+name = "template_auy_macros_core"
+
+[lints]
+workspace = true
+
+[dependencies]
+proc-macro2 = { version = "1", features = ["span-locations"] }
+quote = "1"

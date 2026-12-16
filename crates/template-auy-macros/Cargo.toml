@@ -1,0 +1,27 @@
+[package]
+name = "template-auy-macros"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+license.workspace = true
+repository.workspace = true
+description = "Ponte proc-macro do template-auy: converte tokens em AST sem conter regra de linguagem."
+keywords = ["ssr", "template", "macro", "proc-macro"]
+categories = ["development-tools::procedural-macro-helpers"]
+
+[lib]
+name = "template_auy_macros"
+proc-macro = true
+
+[lints]
+workspace = true
+
+[dependencies]
+html-auy = { version = "0.2.0", path = "../../../html-auy/crates/html-auy" }
+proc-macro2 = "1"
+quote = "1"
+template-auy-macros-core = { version = "0.1.0", path = "../template-auy-macros-core" }
+
+[dev-dependencies]
+trybuild = "1"

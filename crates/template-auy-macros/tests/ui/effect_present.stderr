@@ -1,0 +1,21 @@
+error: effect.present: Relógio não é permitido na view.
+         = hint: Receba o instante como valor tipado do consumidor.
+         = reproduce: cargo test -p template-auy-macros-core
+ --> tests/ui/effect_present.rs:6:21
+  |
+6 |     let _ = view! { @if SystemTime::now() { p { Text::new("x") } } };
+  |                     ^
+
+warning: unused import: `html_auy::Text`
+ --> tests/ui/effect_present.rs:1:5
+  |
+1 | use html_auy::Text;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::time::SystemTime`
+ --> tests/ui/effect_present.rs:3:5
+  |
+3 | use std::time::SystemTime;
+  |     ^^^^^^^^^^^^^^^^^^^^^

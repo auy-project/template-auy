@@ -1,7 +1,7 @@
 # template-auy
 
-> **Estado:** planejamento executável — nenhuma crate publicada e nenhuma API implementada.
-> O contrato está em [`MODULE.md`](MODULE.md); a ordem de implementação está em
+> **Estado:** protótipo executável; nenhum crate publicado. O contrato está em [`MODULE.md`](MODULE.md)
+> e a sequência de implementação, com o aceite F8 em andamento, está em
 > [`docs/implementation/`](docs/implementation/README.md).
 
 Renderização SSR compilada para a família `auy`: uma descrição declarativa vira uma expressão Rust
@@ -45,18 +45,19 @@ Minificação medida, compressão e manifesto são ferramenta de build (`templat
 do workspace e fora do caminho de request. Askama e maud são inspiração/interop opcional, nunca o
 motor padrão: a AST própria é o que permite span do autor, golden de código gerado e bytes canônicos.
 
-## Qualidade antes de código
+## Qualidade medida
 
-O primeiro commit é o rigor: pin `1.99`, MSRV `1.92`, `resolver = "3"`, `unsafe_code = "forbid"`,
-`clippy.toml`/`rustfmt.toml`/`deny.toml` equivalentes aos de `../html-auy`, e CI com `check`,
-`supply-chain`, `msrv`, `miri` e fuzz do parser. Gate novo entra com sinal, medição, ADR e teste de
-remoção; até lá ele é candidato, nunca obrigatório em `verify`.
+O workspace fixa pin `1.99`, MSRV `1.92`, `resolver = "3"`, `unsafe_code = "forbid"` e
+`clippy.toml`/`rustfmt.toml`/`deny.toml` equivalentes aos de `../html-auy`. Format, clippy com
+`-D warnings`, testes, `deny`, `audit`, docs e MSRV rodam no CI. Gate novo entra com sinal,
+medição, ADR e teste de remoção; até lá ele é candidato, nunca obrigatório em `verify`.
 
-O sinal do módulo é `repo verify module=template-auy --strict`; enquanto o CLI não existir, o
-fallback documentado é `cargo test --workspace --all-features` mais `cargo clippy -D warnings`.
+O sinal do módulo é `repo verify module=template-auy --strict`. O fallback continua disponível:
+`cargo test --workspace --all-features` mais `cargo clippy -D warnings`.
 
 ## Limites
 
-Nada aqui foi implementado, compilado ou medido nesta rodada. Comparações com outras engines descrevem
-mecanismos lidos no dossiê, não desempenho de campo. Conformidade de A11y e resistência a ataque
-continuam sob verificação humana.
+O protótipo está implementado e verificado pelos gates internos; a decisão de aceite F8 e a
+publicação continuam pendentes. Comparações com outras engines descrevem mecanismos lidos no
+dossiê, não desempenho de campo. Conformidade de A11y, teclado, leitor de tela e resistência a
+ataque continuam sob verificação humana.

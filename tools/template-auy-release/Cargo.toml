@@ -1,0 +1,16 @@
+# Ferramenta de build fora do [workspace] das três crates publicáveis.
+[package]
+name = "template-auy-release"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[workspace]
+
+[dependencies]
+flate2 = "1"
+sha2 = "0.10"
+
+[lints.rust]
+unsafe_code = "forbid"

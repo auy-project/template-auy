@@ -1,0 +1,7 @@
+error: escape.text.invalid: Tipo incompatível com a posição.
+         = hint: Use o tipo que a posição autoriza.
+         = reproduce: cargo test -p template-auy-macros-core
+ --> tests/ui/escape_text_invalid.rs:4:25
+  |
+4 |     let _ = view! { p { String::new() } };
+  |                         ^^^^^^
