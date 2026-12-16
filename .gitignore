@@ -26,3 +26,7 @@ rustc-ice-*.txt
 # Reference repositories are pinned in docs/ref/CORPUS.md; do not vendor them into the project tree.
 _ref/
 ***
+
+# Licenças são metadados publicados; não entram no ignore total.
+!LICENSE-APACHE
+!LICENSE-MIT
