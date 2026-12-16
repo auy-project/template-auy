@@ -135,7 +135,7 @@ reescreve `{!! !!}` sem tipo de confiança explícito.
    precisa de dono e teste. Onde não houver decisão, fica como função Rust explícita — não
    como expressão opaca na macro. O número é o de `../ref/MAXIMA-AUDIT.md` (2026-12-15).
 2. **Rust 1.100 + PHP 8.5**: é o stack observado no Maxima, não a toolchain da template
-   (pin `1.99`, MSRV `1.92`). Definir como o novo serviço SSR se integra ao ecossistema
+   (pin `1.100`, MSRV `1.92`). Definir como o novo serviço SSR se integra ao ecossistema
    existente (HTTP/FFI/processo) é decisão de infraestrutura, fora desta engine.
 3. **Widgets de terceiros/provedores**: `{!! $provider->render() !!}` vira `TrustedMarkup`
    somente se o renderizador for registrado e auditado; nunca acessível por dado de request.

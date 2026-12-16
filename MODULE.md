@@ -111,8 +111,7 @@ escrever, mas não decide autoridade, escape, URL, arquivo nem efeito.
 | Bloco Rust fechado | `@if cond { … } @else { … }`, `@for x in xs { … }`, `@match v { … }` | só valores tipados; sem I/O, relógio, id, caminho ou aleatoriedade |
 | Componente com props | `ArticleCard props(title: M::Title, href: href)` | struct Rust; props explícitas, sem abreviação; descoberta por caminho |
 | Componente com filhos | `Panel props(dense: true) { p { M::Body } }` | filhos são `Markup` tipado, nunca `String` |
-| Slot nomeado | `slot(main) { … }` | dono do shell é `Page`/componente do consumidor; slot vazio não emite wrapper |
-| Lista e tabela tipadas | `@for row in rows { FieldRow { row } }` | `Field`, `Label`, `Caption`, `FocusRegion` vêm de `html-auy` |
+| Tabela estrutural | `Table::new(caption, head, body)` | `caption` obrigatório; `th` com `scope`; span só com `headers`; `aria-sort` e região rolável tipados |
 | Operação | `form(action=(Action::new(Op::Save)))` | `Operation` é metadado; CSRF e autorização ficam no consumidor |
 | Partial | `PartialId::Results` + `Swap::Replace` | documento e fragmento saem da mesma AST |
 | Terceiro | `ExternalFrame::new(origin)` | iframe estrito por padrão; markup direto só com `TrustedMarkup` registrado |
@@ -133,7 +132,6 @@ let view = view! {
         @for item in items {
             ArticleCard props(title: item.title, href: item.href)
         }
-        slot(main) { FieldRow { field } }
     }
 };
 ```

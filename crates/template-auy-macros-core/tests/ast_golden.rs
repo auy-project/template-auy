@@ -5,8 +5,8 @@ mod common;
 use template_auy_macros_core::ast::{
     Asset, AssetKey, AssetPosition, Attr, AttrName, AttrValue, Binding, Block, BlockKind,
     Component, ComponentPath, ComponentShape, Element, EnumLiteral, Expr, ExprPath, ExprTy,
-    Fragment, Literal, Method, Name, Node, Operation, OperationId, PartialId, Position, Prop, Slot,
-    SlotName, normalize_whitespace,
+    Fragment, Literal, Method, Name, Node, Operation, OperationId, PartialId, Position, Prop,
+    normalize_whitespace,
 };
 use template_auy_macros_core::project::{GoldenProjector, walk};
 
@@ -221,11 +221,7 @@ fn component_golden() {
                 },
             },
         ],
-        children: vec![Node::Slot(Slot {
-            name: SlotName::new("main"),
-            children: Vec::new(),
-            span: common::at(8, 5),
-        })],
+        children: vec![Node::Literal(Literal { text: "x" })],
         span: common::at(7, 1),
     });
     assert_golden(
@@ -233,29 +229,7 @@ fn component_golden() {
         concat!(
             "template-ast/1\n",
             "component ArticleCard props=[href: Href, title: Msg] @7:1\n",
-            "  slot main @8:5\n",
-        ),
-    );
-}
-
-#[test]
-fn slot_golden() {
-    let node = Node::Slot(Slot {
-        name: SlotName::new("main"),
-        children: vec![Node::Element(Element {
-            name: Name::new("p", common::at(9, 9)),
-            attrs: Vec::new(),
-            children: vec![Node::Literal(Literal { text: "conteúdo" })],
-        })],
-        span: common::at(9, 1),
-    });
-    assert_golden(
-        &node,
-        concat!(
-            "template-ast/1\n",
-            "slot main @9:1\n",
-            "  element p @9:9\n",
-            "    literal \"conteúdo\"\n",
+            "  literal \"x\"\n",
         ),
     );
 }

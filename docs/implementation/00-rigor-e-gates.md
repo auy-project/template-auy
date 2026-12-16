@@ -14,7 +14,7 @@ sem MSRV, sem CI e sem matriz de gates, qualquer regra posterior vira convençã
 
 ```text
 Cargo.toml                       # [workspace] members = crates/*, resolver = "3", lints
-rust-toolchain.toml              # pin 1.99 + clippy + rustfmt
+rust-toolchain.toml              # pin 1.100 + clippy + rustfmt
 clippy.toml                      # MSRV 1.92 + limiares + allowlists
 rustfmt.toml                     # só opções estáveis
 deny.toml                        # advisories/yanked deny, licenças permitidas, registry fechado
@@ -168,7 +168,7 @@ workspace, nunca para "limpar CI".
 - [ ] `cargo fmt --check`, `cargo clippy --workspace --all-targets --all-features -- -D warnings`,
       `cargo test --workspace --all-features` e `cargo deny check` verdes **duas vezes**.
 - [ ] Nenhum `#![allow]` no workspace; `unsafe_code = "forbid"`.
-- [ ] Pin `1.99` e MSRV `1.92` em quatro lugares coerentes (`rust-toolchain.toml`, `Cargo.toml`,
+- [ ] Pin `1.100` e MSRV `1.92` em quatro lugares coerentes (`rust-toolchain.toml`, `Cargo.toml`,
       `clippy.toml`, CI).
 - [ ] `tools/check_links.py` verde; `verify_dossier.py` verde com `_ref/` restaurado conforme
       [`../ref/CORPUS.md`](../ref/CORPUS.md); sem corpus o status é `pending`, nunca aprovação.

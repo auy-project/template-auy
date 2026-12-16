@@ -1,7 +1,7 @@
 //! Codegen: terceiro [`Projector`], emite tokens Rust para a API pública de `html-auy`.
 //!
 //! O gerador não valida regra: recebe a AST já validada e escreve `::html_auy::html! { … }`
-//! mais os metadados de operação, asset e slot. Nenhum HTML é formatado aqui.
+//! mais os metadados de operação e asset. Nenhum HTML é formatado aqui.
 //!
 //! Cada construção é composta em um `Frame`: os filhos acumulam tokens no frame aberto e o
 //! `leave_children` emite a construção inteira, com delimitadores sempre como
@@ -16,9 +16,9 @@ use quote::quote;
 
 use crate::ast::{
     Asset, Attr, AttrValue, Binding, Block, BlockKind, Component, ComponentPath, Element, Expr,
-    ExprTy, Fragment, Literal, Name, Node, Operation, Prop, Slot, SpanCoord,
+    ExprTy, Fragment, Literal, Name, Node, Operation, Prop, SpanCoord,
 };
-use crate::order::{dedup_assets, dedup_slots, ordered_attrs};
+use crate::order::{dedup_assets, ordered_attrs};
 use crate::parse::ExprTokens;
 use crate::project::Projector;
 use crate::schema::Schema;
@@ -32,7 +32,6 @@ pub struct CodegenProjector<'a> {
     pending_attrs: Vec<Attr>,
     operations: Vec<Operation>,
     assets: Vec<Asset>,
-    slots: Vec<Slot>,
 }
 
 /// Construção aberta: prefixo já emitido e corpo dos filhos acumulado.
@@ -81,7 +80,6 @@ enum FrameKind {
     Else,
     For,
     Component { has_children: bool },
-    Slot,
     Match,
     MatchArm,
     Fragment,
@@ -103,7 +101,6 @@ impl<'a> CodegenProjector<'a> {
             pending_attrs: Vec::new(),
             operations: Vec::new(),
             assets: Vec::new(),
-            slots: Vec::new(),
         }
     }
 
@@ -120,14 +117,11 @@ impl<'a> CodegenProjector<'a> {
         let operations = self.operations.iter().map(operation_meta);
         let deduped_assets = dedup_assets(self.assets);
         let assets = deduped_assets.iter().map(asset_meta);
-        let deduped_slots = dedup_slots(self.slots);
-        let slots = deduped_slots.iter().map(slot_meta);
         quote! {
             ::template_auy::View {
                 markup: ::html_auy::html! { #markup },
                 operations: &[ #(#operations),* ],
                 assets: &[ #(#assets),* ],
-                slots: &[ #(#slots),* ],
             }
         }
     }
@@ -319,12 +313,6 @@ fn asset_meta(asset: &Asset) -> TokenStream {
     quote! { ::template_auy::AssetMeta { key: #key, position: #position } }
 }
 
-fn slot_meta(slot: &Slot) -> TokenStream {
-    let name = slot.name.text();
-    let empty = slot.children.is_empty();
-    quote! { ::template_auy::SlotMeta { name: #name, empty: #empty } }
-}
-
 impl Projector for CodegenProjector<'_> {
     fn enter_children(&mut self, parent: &Node) {
         let (kind, prefix) = match parent {
@@ -349,7 +337,6 @@ impl Projector for CodegenProjector<'_> {
                 },
                 TokenStream::new(),
             ),
-            Node::Slot(_) => (FrameKind::Slot, TokenStream::new()),
             Node::Fragment(_) => (FrameKind::Fragment, TokenStream::new()),
             _ => (FrameKind::Root, TokenStream::new()),
         };
@@ -365,7 +352,7 @@ impl Projector for CodegenProjector<'_> {
             kind, prefix, body, ..
         } = frame;
         match kind {
-            FrameKind::Root | FrameKind::Slot | FrameKind::Fragment => self.append(body),
+            FrameKind::Root | FrameKind::Fragment => self.append(body),
             FrameKind::Element { void: true } => self.append(quote! { ; }),
             FrameKind::Element { void: false } => self.append(braced(body)),
             FrameKind::If | FrameKind::Else => {
@@ -423,10 +410,6 @@ impl Projector for CodegenProjector<'_> {
     fn block(&mut self, _node: &Block) {}
 
     fn component(&mut self, _node: &Component) {}
-
-    fn slot(&mut self, node: &Slot) {
-        self.slots.push(node.clone());
-    }
 
     fn fragment(&mut self, _node: &Fragment) {}
 

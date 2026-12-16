@@ -54,7 +54,6 @@ fn page() -> View {
     let state = field_state();
     let show = true;
     view! {
-        slot(head) {}
         div class=(Class::new("page")) {
             h1 { Text::msg(M) }
             @if show {
@@ -73,9 +72,7 @@ fn page() -> View {
             Field::input(FieldName::new("email"), M, InputType::Email, &state)
             p { Text::new(summary.as_str()) }
         }
-        slot(main) {
-            p { Text::new("principal") }
-        }
+        p { Text::new("principal") }
     }
 }
 
@@ -85,19 +82,6 @@ fn page_is_composed_and_golden_is_stable() {
     let second = page();
 
     assert_eq!(first, second);
-    assert_eq!(
-        first.slots,
-        [
-            SlotMeta {
-                name: "head",
-                empty: true
-            },
-            SlotMeta {
-                name: "main",
-                empty: false
-            },
-        ]
-    );
     assert_eq!(first.operations, []);
     assert_eq!(first.assets, []);
 
@@ -130,20 +114,4 @@ fn page_is_composed_and_golden_is_stable() {
         p { Text::new("principal") }
     };
     assert_eq!(first.as_str(), expected.as_str());
-}
-
-#[test]
-fn empty_slot_emits_no_wrapper() {
-    let view = view! {
-        slot(head) {}
-        p { Text::new("conteúdo") }
-    };
-    assert_eq!(view.as_str(), "<p>conteúdo</p>");
-    assert_eq!(
-        view.slots,
-        [SlotMeta {
-            name: "head",
-            empty: true
-        }]
-    );
 }

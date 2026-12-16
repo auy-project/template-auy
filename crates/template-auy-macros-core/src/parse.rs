@@ -14,7 +14,7 @@ use proc_macro2::{Delimiter, Ident, Span, TokenStream, TokenTree};
 use crate::ast::{
     AssetPosition, Attr, AttrName, AttrValue, Binding, Block, BlockKind, Component, ComponentPath,
     ComponentShape, Element, EnumLiteral, Expr, ExprPath, ExprTy, Fragment, Method, Name, Node,
-    Operation, OperationId, PartialId, Position, Prop, Slot, SlotName, SpanCoord,
+    Operation, OperationId, PartialId, Position, Prop, SpanCoord,
 };
 use crate::diag::{DiagCode, TemplateDiag};
 use crate::schema::Schema;
@@ -203,10 +203,6 @@ impl Parser<'_> {
                 let span = punct.span();
                 cursor.bump();
                 self.parse_directive(cursor, span, depth)
-            }
-            TokenTree::Ident(ident) if ident == "slot" => {
-                let span = ident.span();
-                Some(self.parse_slot(cursor, span))
             }
             TokenTree::Ident(ident) if ident == "Partial" => {
                 let span = ident.span();
@@ -482,30 +478,6 @@ impl Parser<'_> {
         }
         props.sort_by(|left, right| left.name.text().cmp(right.name.text()));
         props
-    }
-
-    fn parse_slot(&mut self, cursor: &mut Cursor, span: Span) -> Node {
-        cursor.bump();
-        let coord = self.coord(span);
-        let name = match cursor.bump() {
-            Some(TokenTree::Group(group)) if group.delimiter() == Delimiter::Parenthesis => {
-                let mut inner = group.stream().into_iter();
-                match inner.next() {
-                    Some(TokenTree::Ident(ident)) => SlotName::owned(ident.to_string()),
-                    _ => SlotName::new(""),
-                }
-            }
-            _ => {
-                self.error(coord, "Slot sem nome.", "Use `slot(nome) { … }`.");
-                SlotName::new("")
-            }
-        };
-        let children = self.take_body(cursor, coord);
-        Node::Slot(Slot {
-            name,
-            children,
-            span: coord,
-        })
     }
 
     fn take_body(&mut self, cursor: &mut Cursor, span: SpanCoord) -> Vec<Node> {
@@ -848,7 +820,7 @@ fn infer_ty(tokens: &TokenStream, pos: Position) -> ExprTy {
             Position::Url => ExprTy::Href,
             Position::Class => ExprTy::CssIdent,
             Position::Attr => ExprTy::Text,
-            Position::Text | Position::Child | Position::Json => ExprTy::SemanticNode,
+            Position::Text | Position::Child => ExprTy::SemanticNode,
         },
     }
 }
@@ -856,7 +828,7 @@ fn infer_ty(tokens: &TokenStream, pos: Position) -> ExprTy {
 const fn invalid_for(pos: Position) -> ExprTy {
     match pos {
         Position::Url | Position::Class | Position::Attr => ExprTy::Text,
-        Position::Text | Position::Child | Position::Json => ExprTy::Href,
+        Position::Text | Position::Child => ExprTy::Href,
     }
 }
 

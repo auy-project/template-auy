@@ -1,6 +1,6 @@
 # 00 — Princípios de forma
 
-> Direção aprovada no planejamento; implementação ainda não iniciada. Toda decisão que entra aqui precisa de registro em
+> Direção aprovada no planejamento e já prototipada em código; o aceite humano segue pendente. Toda decisão que entra aqui precisa de registro em
 > [`02-decisoes.md`](02-decisoes.md) e de uma prova ligada ao diff. Fonte de forma:
 > `../AIOA-thesis/tese/`.
 

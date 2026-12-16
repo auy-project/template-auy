@@ -5,7 +5,7 @@
 
 use alloc::vec::Vec;
 
-use crate::ast::{Asset, Attr, Element, Slot};
+use crate::ast::{Asset, Attr, Element};
 use crate::schema::Schema;
 
 /// Atributos na ordem canônica da spec, estável para nomes repetidos.
@@ -42,21 +42,6 @@ pub fn dedup_assets(assets: Vec<Asset>) -> Vec<Asset> {
             .any(|existing| existing.key.text() == asset.key.text())
         {
             out.push(asset);
-        }
-    }
-    out
-}
-
-/// Slots deduplicados por nome, na ordem de declaração.
-#[must_use]
-pub fn dedup_slots(slots: Vec<Slot>) -> Vec<Slot> {
-    let mut out: Vec<Slot> = Vec::new();
-    for slot in slots {
-        if !out
-            .iter()
-            .any(|existing| existing.name.text() == slot.name.text())
-        {
-            out.push(slot);
         }
     }
     out

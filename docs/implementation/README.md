@@ -5,6 +5,9 @@
 > A ordem detalhada, incluindo P0/P1 nos crates irmãos, está em
 > [`11-sequencia-implementacao.md`](11-sequencia-implementacao.md).
 > Este diretório não cria segunda especificação: ele traduz o contrato em etapas verificáveis.
+>
+> **Removidos da superfície:** `slot` (metadado sem consumidor) e `ViewConfig` (sem efeito no
+> documento). Onde os planos abaixo ainda os citam, o texto é histórico.
 
 ## Regras de execução
 

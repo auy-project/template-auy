@@ -181,7 +181,7 @@ não são reimplementados na template.
 **Entrada:** P0 e P1a verdes. **Produto:** workspace vazio com lints, CI e matriz de gates.
 
 1. Criar `[workspace]` com três crates e `resolver = "3"`.
-2. Fixar pin `1.99`, MSRV `1.92`, `rustfmt.toml`, `deny.toml`, `clippy.toml` e CI com `check`,
+2. Fixar pin `1.100`, MSRV `1.92`, `rustfmt.toml`, `deny.toml`, `clippy.toml` e CI com `check`,
    `msrv`, `supply-chain`, `miri`, `fuzz`, `docs`.
 3. Fazer cada crate repetir `[lints] workspace = true`; exceção só com `#[expect(..., reason)]` local.
 4. Copiar a matriz de gates para [`README.md`](README.md) com status explícito.
@@ -189,7 +189,7 @@ não são reimplementados na template.
 
 **Saída/gate:** `lint.rigor`, `msrv.declared`, `supply.chain` e `template.gates.measured` ativos.
 
-**Estado observado (2026-12-15):** workspace com três crates vazios criado com pin `1.99`, MSRV
+**Estado observado (2026-12-15):** workspace com três crates vazios criado com pin `1.100`, MSRV
 `1.92`, lints de workspace, `deny.toml`, `rustfmt.toml`, `clippy.toml` e CI. `fmt`, `clippy -D
 warnings`, `cargo test --workspace --all-features`, `cargo deny check`, `cargo audit`, docs, MSRV
 `1.92` e `cargo package` dos três crates ficaram verdes duas vezes. O dossiê segue `pending` porque

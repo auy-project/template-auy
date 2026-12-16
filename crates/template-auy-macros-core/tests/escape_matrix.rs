@@ -14,7 +14,6 @@ const fn expected(position: Position, ty: ExprTy) -> bool {
         Position::Attr => matches!(ty, ExprTy::Alt | ExprTy::Text),
         Position::Url => matches!(ty, ExprTy::Href),
         Position::Class => matches!(ty, ExprTy::CssIdent),
-        Position::Json => matches!(ty, ExprTy::Text),
     }
 }
 

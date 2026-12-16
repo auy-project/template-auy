@@ -42,7 +42,6 @@ pub const fn escape_allows(position: Position, ty: ExprTy) -> bool {
         Position::Attr => matches!(ty, ExprTy::Alt | ExprTy::Text),
         Position::Url => matches!(ty, ExprTy::Href),
         Position::Class => matches!(ty, ExprTy::CssIdent),
-        Position::Json => matches!(ty, ExprTy::Text),
     }
 }
 
@@ -162,7 +161,6 @@ fn check_shape(root: &Node, schema: &Schema, out: &mut Vec<TemplateDiag>) {
         }
         let named = match node {
             Node::Element(element) => Some((element.name.is_empty(), element.name.span())),
-            Node::Slot(slot) => Some((slot.name.is_empty(), slot.span)),
             Node::Component(component) => Some((component.path.is_empty(), component.span)),
             Node::Operation(operation) => Some((operation.id.is_empty(), operation.span)),
             Node::Asset(asset) => Some((asset.key.is_empty(), asset.span)),

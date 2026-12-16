@@ -1,6 +1,5 @@
 //! Metadados determinísticos que acompanham o `Markup` de uma view.
 
-use crate::slot::SlotMeta;
 use html_auy::Markup;
 
 /// Operação declarada na view; metadado, nunca autoridade.
@@ -32,8 +31,6 @@ pub struct View {
     pub operations: &'static [OperationMeta],
     /// Assets declarados e deduplicados por chave.
     pub assets: &'static [AssetMeta],
-    /// Slots declarados e deduplicados por nome.
-    pub slots: &'static [SlotMeta],
 }
 
 impl View {

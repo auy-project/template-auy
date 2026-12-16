@@ -33,6 +33,8 @@ help: the trait `AttrValue` is not implemented for `Request`
 note: required by a bound in `html_auy::__private::Writer::attr`
  --> $HTML_AUY/src/__private.rs
   |
+  | impl Writer {
+...
   |     pub fn attr(&mut self, name: &'static str, value: &impl AttrValue) {
   |                                                             ^^^^^^^^^ required by this bound in `Writer::attr`
   = note: this error originates in the macro `::html_auy::html` (in Nightly builds, run with -Z macro-backtrace for more info)

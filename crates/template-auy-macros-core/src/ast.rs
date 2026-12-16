@@ -118,11 +118,6 @@ text_newtype!(
     "Cria o nome de atributo."
 );
 text_newtype!(
-    /// Nome de slot (`slot(main)`).
-    SlotName,
-    "Cria o nome de slot."
-);
-text_newtype!(
     /// Caminho de componente Rust (`ArticleCard`, `crate::ui::Panel`).
     ComponentPath,
     "Cria o caminho de componente."
@@ -251,20 +246,11 @@ pub enum Position {
     Class,
     /// Filho estruturado.
     Child,
-    /// Dado JSON em script.
-    Json,
 }
 
 impl Position {
     /// Todas as posições, na ordem do contrato.
-    pub const ALL: [Self; 6] = [
-        Self::Text,
-        Self::Attr,
-        Self::Url,
-        Self::Class,
-        Self::Child,
-        Self::Json,
-    ];
+    pub const ALL: [Self; 5] = [Self::Text, Self::Attr, Self::Url, Self::Class, Self::Child];
 
     /// Rótulo estável da posição.
     #[must_use]
@@ -275,7 +261,6 @@ impl Position {
             Self::Url => "url",
             Self::Class => "class",
             Self::Child => "child",
-            Self::Json => "json",
         }
     }
 }
@@ -370,8 +355,6 @@ pub enum NodeKind {
     Block,
     /// Componente Rust.
     Component,
-    /// Slot nomeado.
-    Slot,
     /// Sequência sem wrapper.
     Fragment,
     /// Metadado de operação.
@@ -382,14 +365,13 @@ pub enum NodeKind {
 
 impl NodeKind {
     /// Todos os `kind`s, na ordem do contrato.
-    pub const ALL: [Self; 10] = [
+    pub const ALL: [Self; 9] = [
         Self::Literal,
         Self::Element,
         Self::Attr,
         Self::Expr,
         Self::Block,
         Self::Component,
-        Self::Slot,
         Self::Fragment,
         Self::Operation,
         Self::Asset,
@@ -405,7 +387,6 @@ impl NodeKind {
             Self::Expr => "expr",
             Self::Block => "block",
             Self::Component => "component",
-            Self::Slot => "slot",
             Self::Fragment => "fragment",
             Self::Operation => "operation",
             Self::Asset => "asset",
@@ -422,7 +403,6 @@ impl NodeKind {
             Self::Expr => 0x0008,
             Self::Block => 0x0010,
             Self::Component => 0x0020,
-            Self::Slot => 0x0040,
             Self::Fragment => 0x0080,
             Self::Operation => 0x0100,
             Self::Asset => 0x0200,
@@ -632,17 +612,6 @@ pub struct Component {
     pub span: SpanCoord,
 }
 
-/// Slot nomeado; vazio não emite wrapper.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Slot {
-    /// Nome do slot.
-    pub name: SlotName,
-    /// Conteúdo do slot.
-    pub children: Vec<Node>,
-    /// Coordenada do slot.
-    pub span: SpanCoord,
-}
-
 /// Sequência de nós sem wrapper.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Fragment {
@@ -689,8 +658,6 @@ pub enum Node {
     Block(Block),
     /// Componente.
     Component(Component),
-    /// Slot.
-    Slot(Slot),
     /// Fragmento.
     Fragment(Fragment),
     /// Operação.
@@ -710,7 +677,6 @@ impl Node {
             Self::Expr(_) => NodeKind::Expr,
             Self::Block(_) => NodeKind::Block,
             Self::Component(_) => NodeKind::Component,
-            Self::Slot(_) => NodeKind::Slot,
             Self::Fragment(_) => NodeKind::Fragment,
             Self::Operation(_) => NodeKind::Operation,
             Self::Asset(_) => NodeKind::Asset,
@@ -727,7 +693,6 @@ impl Node {
             Self::Expr(node) => Some(node.span),
             Self::Block(node) => Some(node.span),
             Self::Component(node) => Some(node.span),
-            Self::Slot(node) => Some(node.span),
             Self::Operation(node) => Some(node.span),
             Self::Asset(node) => Some(node.span),
         }
@@ -740,7 +705,6 @@ impl Node {
             Self::Element(node) => &node.children,
             Self::Block(node) => &node.body,
             Self::Component(node) => &node.children,
-            Self::Slot(node) => &node.children,
             Self::Fragment(node) => &node.children,
             Self::Literal(_)
             | Self::Attr(_)
@@ -792,11 +756,6 @@ fn normalize_node(node: &Node, preserve: bool) -> Node {
             props: component.props.clone(),
             children: normalize_list(&component.children, preserve),
             span: component.span,
-        }),
-        Node::Slot(slot) => Node::Slot(Slot {
-            name: slot.name.clone(),
-            children: normalize_list(&slot.children, preserve),
-            span: slot.span,
         }),
         Node::Attr(attr) => Node::Attr(attr.clone()),
         Node::Expr(expr) => Node::Expr(*expr),

@@ -74,10 +74,6 @@ fn fifteen_fragments_are_canonical() {
         view! { Partial(PartialId::Results) { p { Text::new("x") } } }.as_str(),
         "<p>x</p>"
     );
-    assert_eq!(
-        view! { slot(main) { p { Text::new("x") } } }.as_str(),
-        "<p>x</p>"
-    );
     assert_eq!(view! {}.as_str(), "");
     assert_eq!(
         view! { p { Text::new("a") } p { Text::new("b") } }.as_str(),

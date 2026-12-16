@@ -27,6 +27,8 @@ error[E0277]: the trait bound `usize: AttrValue` is not satisfied
 note: required by a bound in `html_auy::__private::Writer::attr_class`
  --> $HTML_AUY/src/__private.rs
   |
+  | impl Writer {
+...
   |     pub fn attr_class(&mut self, value: &impl AttrValue) {
   |                                               ^^^^^^^^^ required by this bound in `Writer::attr_class`
   = note: this error originates in the macro `::html_auy::html` (in Nightly builds, run with -Z macro-backtrace for more info)

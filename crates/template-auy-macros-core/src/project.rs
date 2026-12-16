@@ -10,7 +10,7 @@ use core::fmt;
 
 use crate::ast::{
     Asset, Attr, AttrValue, Binding, Block, Component, Element, Expr, ExprPath, Fragment, Literal,
-    Node, NodeKind, Operation, Prop, Slot,
+    Node, NodeKind, Operation, Prop,
 };
 
 /// Conjunto fechado de `kind`s, como máscara de bits.
@@ -22,7 +22,7 @@ impl KindSet {
     pub const EMPTY: Self = Self(0);
 
     /// Todos os `kind`s de `template-ast/1`.
-    pub const ALL: Self = Self(0x03ff);
+    pub const ALL: Self = Self(0x03bf);
 
     /// Conjunto com um único `kind`.
     #[must_use]
@@ -133,9 +133,6 @@ pub trait Projector: sealed::Sealed {
     /// Projeta um componente.
     fn component(&mut self, node: &Component);
 
-    /// Projeta um slot.
-    fn slot(&mut self, node: &Slot);
-
     /// Projeta um fragmento.
     fn fragment(&mut self, node: &Fragment);
 
@@ -176,14 +173,6 @@ pub fn walk(node: &Node, projector: &mut impl Projector) {
         }
         Node::Component(item) => {
             projector.component(item);
-            projector.enter_children(node);
-            for child in &item.children {
-                walk(child, projector);
-            }
-            projector.leave_children(node);
-        }
-        Node::Slot(item) => {
-            projector.slot(item);
             projector.enter_children(node);
             for child in &item.children {
                 walk(child, projector);
@@ -415,12 +404,6 @@ impl Projector for GoldenProjector {
         self.end_span(span);
     }
 
-    fn slot(&mut self, node: &Slot) {
-        self.indent();
-        self.write(format_args!("slot {}", node.name.text()));
-        self.end_span(node.span);
-    }
-
     fn fragment(&mut self, _node: &Fragment) {
         self.line(format_args!("fragment"));
     }
@@ -534,11 +517,6 @@ impl Projector for DiagProjector {
     fn component(&mut self, node: &Component) {
         self.entries
             .push(DiagEntry::new(NodeKind::Component, Some(node.span)));
-    }
-
-    fn slot(&mut self, node: &Slot) {
-        self.entries
-            .push(DiagEntry::new(NodeKind::Slot, Some(node.span)));
     }
 
     fn fragment(&mut self, _node: &Fragment) {

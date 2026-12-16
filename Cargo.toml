@@ -3,7 +3,7 @@
 # Três crates publicáveis, em ordem de dependência:
 #   template-auy-macros-core → template-auy-macros → template-auy
 #
-# O pin do compilador é `rust-toolchain.toml` (1.99); a MSRV é `rust-version` (1.92).
+# O pin do compilador é `rust-toolchain.toml` (1.100); a MSRV é `rust-version` (1.92).
 [workspace]
 members = [
     "crates/template-auy",
@@ -98,6 +98,9 @@ large_types_passed_by_value = "warn"
 large_stack_arrays = "deny"
 large_stack_frames = "warn"
 large_futures = "warn"
+
+[workspace.lints.cargo]
+unused_dependencies = "deny"
 
 [profile.release]
 overflow-checks = true

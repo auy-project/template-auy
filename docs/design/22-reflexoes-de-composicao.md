@@ -332,20 +332,20 @@ Gates candidatos, nenhum ativo: `link.closed`, `attr.allowlisted`, `media.typed`
 
 | Ação | Documento de origem | Status | Por quê |
 |---|---|---|---|
-| Nomear `PageMeta`, `SeoInput`, `SeoDefaults` | F3 | proposto, não implementado | dar contrato ao fallback de base comum |
-| Nomear `ScriptRef`, `Load`, `SiteAssets::page(...)` | F5 | proposto, não implementado | cobrir página solta + herança global de JS |
+| Nomear `PageMeta`, `SeoInput`, `SeoDefaults` | F3 | adiado | Sem segunda página real que compartilhe defaults; não criar mecanismo antes da população |
+| Nomear `ScriptRef`, `Load`, `SiteAssets::page(...)` | F5 | removido | `AssetPlan`/`AssetPolicy` e `SiteAssets` já cobrem script, prioridade e herança |
 | Decidir saída padrão de `JsonForScript<T>` | F5 | resolvido: dado tipado ou asset versionado | fechar a tensão antiga sem script executável na view |
-| Nomear `SiteDefaults` versionado e `config_version` em cache | F3/F6 | proposto, não implementado | mudanças globais em runtime sem I/O na view |
-| Registrar `BlockId`/`BlockSpec` e gate `block.unknown` | F3 | proposto, não implementado | blocos pré-moldados sem segunda engine |
+| Nomear `SiteDefaults` versionado e `config_version` em cache | F3/F6 | adiado | Só com medição de invalidação; hoje seria configuração sem consumidor |
+| Registrar `BlockId`/`BlockSpec` e gate `block.unknown` | F3 | removido | Componente Rust + enum do consumidor bastam; reabrir só com editor não desenvolvedor |
 | Definir `ContentDoc` + adaptador Tiptap via `getJSON()` | consumidor / `rich-auy` | fora do núcleo | integrar rich editor sem HTML cru nem parser em runtime |
 | Manter a porta de conteúdo rico no núcleo (`SemanticNode`/slot/componente tipado) | `template-auy` | decidido: já coberta por F3 | não transformar Tiptap em dependência do core |
 | Registrar ADR de fronteira para templates dinâmicos | `template-auy` | decidido: fora do núcleo; extensão condicionada | evitar segunda engine, parser em runtime e emissor duplicado |
 | Documentar projeção de links, mídia, atributos, cálculo e modos de saída | F3/F6 | proposto, não implementado | fechar casos comuns sem criar novos tipos no core |
-| Registrar gates candidatos `link.closed`, `attr.allowlisted`, `media.typed`, `calc.pure`, `format.resolved`, `output.mode`, `json.schema_valid` | F3/F6 | candidato | nenhum entra em `verify` sem medição e teste de remoção |
+| Registrar gates candidatos `link.closed`, `attr.allowlisted`, `media.typed`, `calc.pure`, `format.resolved`, `output.mode`, `json.schema_valid` | F3/F6 | candidato | Permanecem candidatos; nenhum entra em `verify` sem medição e teste de remoção |
 
 ## Limites
 
-- Nada aqui foi compilado, medido ou implementado; são decisões de desenho pendentes.
+- Os itens marcados removidos ou adiados não geram código; os demais seguem como decisões de desenho pendentes.
 - Configuração por request com sessão/PII não vira HTML público sem ADR e dimensão de cache fechada.
 - Capacidade de trocar tema/cor por usuário final depende de folhas pré-compiladas e evidência de
   navegador; o crate não promete contraste nem acessibilidade por essa mudança.
