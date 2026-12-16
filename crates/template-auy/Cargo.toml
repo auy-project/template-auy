@@ -22,5 +22,6 @@ template-auy-macros = { version = "0.1.0", path = "../template-auy-macros" }
 template-auy-macros-core = { version = "0.1.0", path = "../template-auy-macros-core" }
 
 [dev-dependencies]
+html-auy = { version = "0.2.0", path = "../../../html-auy/crates/html-auy", features = ["audit"] }
 sha2 = "0.10"
 trybuild = "1"
