@@ -2,7 +2,7 @@
 
 use alloc::vec::Vec;
 
-use html_auy::{ExternalUrl, Href, Lang, Markup};
+use html_auy::{ExternalUrl, Href, Lang, Markup, Page};
 
 use crate::asset::AssetPlan;
 use crate::asset::StrictPlan;
@@ -125,6 +125,17 @@ impl Rendered {
             seo,
             partial: None,
         }
+    }
+
+    /// Documento completo a partir do `Page` canônico.
+    #[must_use]
+    pub fn from_page(
+        page: Page,
+        cache: CachePlan,
+        assets: AssetPlan<StrictPlan>,
+        seo: SeoData,
+    ) -> Self {
+        Self::new(page.into_markup(), cache, assets, seo)
     }
 
     /// Anexa a resposta parcial, quando a view é um fragmento.

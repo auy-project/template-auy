@@ -1,6 +1,6 @@
 {
   "format": "index/1",
-  "manifestsHash": "sha256:d62f3dcca8635606d730cd0a1b28781900680dee605db1942f0e9276348e23ea",
+  "manifestsHash": "sha256:b2492516d31e670a285a2a51974e9acad6d4a6460bb6ad3807e0207318c30c24",
   "modules": [
     {
       "commands": {
@@ -25,7 +25,8 @@
         "template.third_party.isolated",
         "template.config.values_only",
         "template.cache.metadata_only",
-        "template.gates.measured"
+        "template.gates.measured",
+        "template.import_tool"
       ],
       "name": "Composição SSR compilada",
       "owner": "st-all-one",

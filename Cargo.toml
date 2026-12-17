@@ -2,6 +2,7 @@
 #
 # Três crates publicáveis, em ordem de dependência:
 #   template-auy-macros-core → template-auy-macros → template-auy
+# O crate de ferramenta `template-auy-import` (não publicável) fica fora dessa cadeia.
 #
 # O pin do compilador é `rust-toolchain.toml` (1.100); a MSRV é `rust-version` (1.92).
 [workspace]
@@ -9,6 +10,7 @@ members = [
     "crates/template-auy",
     "crates/template-auy-macros",
     "crates/template-auy-macros-core",
+    "crates/template-auy-import",
 ]
 resolver = "3"
 

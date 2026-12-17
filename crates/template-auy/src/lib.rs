@@ -32,7 +32,7 @@ pub use asset::{
     AssetPlan, AssetPlanError, AssetPolicy, Assets, CrossOriginMode, MediaMode, OpenPlan,
     ResolvedAsset, ResolvedAssets, SiteAssets, SriMode, StrictPlan,
 };
-pub use cache::{CacheClass, CachePlan, CspPlan, Sha256, VaryKey};
+pub use cache::{CacheClass, CachePlan, CspPlan, CspSource, Sha256, VaryKey};
 pub use component::Component;
 pub use form::{CsrfField, CsrfToken, Form, Method, SubmitKey};
 pub use interaction::{Action, Operation, Path, Permission, ServerFn};

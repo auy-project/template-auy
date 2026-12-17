@@ -35,3 +35,37 @@ fn etag_is_validated_hex() {
         Sha256::parse("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA").is_none()
     );
 }
+
+#[test]
+fn csp_accepts_hashes_and_nonce_and_dedupes() {
+    let Some(hash) = CspSource::parse(&format!("'sha256-{}'", "A".repeat(44))) else {
+        return;
+    };
+    let Some(nonce) = CspSource::parse("'nonce-abc123'") else {
+        return;
+    };
+    let header = CspPlan::self_only()
+        .script(hash.clone())
+        .script(hash)
+        .style(nonce)
+        .header();
+    assert_eq!(header.matches("sha256-").count(), 1);
+    assert!(header.contains("style-src 'self' 'nonce-abc123'"));
+}
+
+#[test]
+fn csp_none_is_exclusive() {
+    let Some(none) = CspSource::parse("'none'") else {
+        return;
+    };
+    let header = CspPlan::self_only().script(none).header();
+    assert!(header.starts_with("script-src 'none';"));
+}
+
+#[test]
+fn csp_rejects_injection_and_malformed_sources() {
+    assert!(CspSource::parse("'self'; script-src *").is_none());
+    assert!(CspSource::parse("'sha256-curto'").is_none());
+    assert!(CspSource::parse("'nonce-'").is_none());
+    assert!(CspSource::parse("'unsafe-inline'").is_none());
+}

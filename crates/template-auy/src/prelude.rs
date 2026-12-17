@@ -5,11 +5,12 @@ pub use crate::{
     Action, AgentFragment, AgentStreamEvent, AlternateLink, Asset, AssetKey, AssetManifest,
     AssetMeta, AssetPlan, AssetPolicy, CacheClass, CachePlan, CancelAgentEffect, Component,
     ConfirmAgentEffect, ConfirmationDecision, ConfirmationId, ConfirmationOutcome,
-    ConfirmationRequest, ConfirmationResult, CspPlan, CsrfField, CsrfToken, ExternalFrame,
-    ExternalHtml, Form, Method, Operation, OperationMeta, ParityMode, ParityOutcome, ParityReport,
-    Partial, PartialId, PartialResponse, Path, Permission, RenderPolicy, RenderRegistry, Rendered,
-    Sandbox, SandboxToken, SeoData, ServerFn, Sha256, SiteAssets, SubmitKey, Swap, ThirdPartyError,
-    Trigger, TrustedMarkup, VaryKey, View, compare_bytes, compare_dom, confirmation_form,
+    ConfirmationRequest, ConfirmationResult, CspPlan, CspSource, CsrfField, CsrfToken,
+    ExternalFrame, ExternalHtml, Form, Method, Operation, OperationMeta, ParityMode, ParityOutcome,
+    ParityReport, Partial, PartialId, PartialResponse, Path, Permission, RenderPolicy,
+    RenderRegistry, Rendered, Sandbox, SandboxToken, SeoData, ServerFn, Sha256, SiteAssets,
+    SubmitKey, Swap, ThirdPartyError, Trigger, TrustedMarkup, VaryKey, View, compare_bytes,
+    compare_dom, confirmation_form,
 };
 pub use html_auy::{
     Alt, AttrVal, Audio, Autocomplete, Class, Controls, ExternalUrl, Field, FieldName, FieldState,

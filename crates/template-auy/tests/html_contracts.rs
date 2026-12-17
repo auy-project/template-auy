@@ -1,6 +1,6 @@
 //! Contratos do HTML moderno que a família expõe por tipo: imagem com dimensões e hints.
 
-use html_auy::{Alt, Decoding, FetchPriority, HeightPx, Img, Src, WidthPx};
+use html_auy::{Alt, Decoding, FetchPriority, HeightPx, Img, Picture, Src, WidthPx};
 
 #[test]
 fn image_exposes_dimensions_and_loading_hints() {
@@ -19,7 +19,7 @@ fn image_exposes_dimensions_and_loading_hints() {
     .decoding(Decoding::Async)
     .fetchpriority(FetchPriority::High);
 
-    let markup = img.render();
+    let markup = Picture::new(img).render();
     let html = markup.as_str();
     for needle in [
         "src=\"/hero.png\"",

@@ -1,0 +1,7 @@
+error[E0308]: mismatched types
+ --> tests/ui/raw_string_not_markup.rs:2:31
+  |
+2 |     let _: html_auy::Markup = String::from("<p>x</p>");
+  |            ----------------   ^^^^^^^^^^^^^^^^^^^^^^^^ expected `Markup`, found `String`
+  |            |
+  |            expected due to this

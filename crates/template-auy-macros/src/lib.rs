@@ -191,16 +191,12 @@ fn build_schema() -> Schema {
     let mut elements: Vec<ElementSpec> = Vec::new();
     for element in ELEMENTS {
         let mut attrs: Vec<AttrSpec> = Vec::new();
-        let names: Vec<&'static str> = if element.order.is_empty() {
-            element
-                .required
-                .iter()
-                .chain(element.allowed.iter())
-                .copied()
-                .collect()
-        } else {
-            element.order.to_vec()
-        };
+        let names: Vec<&'static str> = element
+            .required
+            .iter()
+            .chain(element.allowed.iter())
+            .copied()
+            .collect();
         for name in names {
             push_attr(&mut attrs, element.name, name);
         }
@@ -209,6 +205,14 @@ fn build_schema() -> Schema {
         }
         for aria in ARIA_VALUES {
             push_attr(&mut attrs, element.name, aria.name);
+        }
+        if !element.roles.is_empty() {
+            attrs.push(AttrSpec {
+                name: "role",
+                position: Position::Attr,
+                enum_literal: true,
+                values: element.roles,
+            });
         }
         elements.push(ElementSpec {
             name: element.name,

@@ -1,0 +1,23 @@
+[package]
+name = "template-auy-import"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Importador de migração: HTML legado para markup tipado do html-auy."
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+html-auy = { version = "0.2.0", path = "../../../html-auy/crates/html-auy" }
+template-auy = { version = "0.1.0", path = "../template-auy" }
+html5ever = "0.27"
+markup5ever_rcdom = "0.3"
+tendril = "0.4"
+
+[dev-dependencies]
+proptest = "1"
+trybuild = "1"

@@ -95,40 +95,141 @@ impl Sha256 {
     }
 }
 
-/// CSP estática, sem nonce por requisição.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// Fonte CSP validada: `'self'`, `'none'`, hash ou nonce.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct CspSource(String);
+
+impl CspSource {
+    /// Aceita `'self'`, `'none'`, `'sha256-…'`, `'sha384-…'` ou `'nonce-…'`.
+    #[must_use]
+    pub fn parse(text: &str) -> Option<Self> {
+        let inner = text.strip_prefix('\'')?.strip_suffix('\'')?;
+        let valid = if inner == "self" || inner == "none" {
+            true
+        } else if let Some(digest) = inner.strip_prefix("sha256-") {
+            valid_digest(digest, 44)
+        } else if let Some(digest) = inner.strip_prefix("sha384-") {
+            valid_digest(digest, 64)
+        } else if let Some(nonce) = inner.strip_prefix("nonce-") {
+            !nonce.is_empty()
+                && nonce.chars().all(|ch| {
+                    ch.is_ascii_alphanumeric() || matches!(ch, '+' | '/' | '-' | '_' | '=')
+                })
+        } else {
+            false
+        };
+        if valid {
+            Some(Self(String::from(text)))
+        } else {
+            None
+        }
+    }
+
+    /// A fonte como vai no header.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+fn valid_digest(digest: &str, length: usize) -> bool {
+    digest.len() == length
+        && digest
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'+' | b'/' | b'='))
+}
+
+/// CSP estática: fontes validadas por diretiva, sem nonce implícito.
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CspPlan {
-    script_src: &'static str,
-    style_src: &'static str,
-    object_src: &'static str,
-    base_uri: &'static str,
+    script_src: Vec<CspSource>,
+    style_src: Vec<CspSource>,
+    object_src: Vec<CspSource>,
+    base_uri: Vec<CspSource>,
 }
 
 impl CspPlan {
     /// Política fechada para HTML público/cacheável.
     #[must_use]
-    pub const fn self_only() -> Self {
+    pub fn self_only() -> Self {
         Self {
-            script_src: "'self'",
-            style_src: "'self'",
-            object_src: "'none'",
-            base_uri: "'none'",
+            script_src: alloc::vec![literal("'self'")],
+            style_src: alloc::vec![literal("'self'")],
+            object_src: alloc::vec![literal("'none'")],
+            base_uri: alloc::vec![literal("'none'")],
         }
     }
 
-    /// Header serializado; nunca inclui nonce.
+    /// Acrescenta uma fonte a `script-src`.
     #[must_use]
-    pub fn header(self) -> String {
+    pub fn script(mut self, source: CspSource) -> Self {
+        add(&mut self.script_src, source);
+        self
+    }
+
+    /// Acrescenta uma fonte a `style-src`.
+    #[must_use]
+    pub fn style(mut self, source: CspSource) -> Self {
+        add(&mut self.style_src, source);
+        self
+    }
+
+    /// Acrescenta uma fonte a `object-src`.
+    #[must_use]
+    pub fn object(mut self, source: CspSource) -> Self {
+        add(&mut self.object_src, source);
+        self
+    }
+
+    /// Acrescenta uma fonte a `base-uri`.
+    #[must_use]
+    pub fn base_uri(mut self, source: CspSource) -> Self {
+        add(&mut self.base_uri, source);
+        self
+    }
+
+    /// Header serializado; diretiva vazia vira `'none'`.
+    #[must_use]
+    pub fn header(&self) -> String {
         let mut out = String::new();
-        out.push_str("script-src ");
-        out.push_str(self.script_src);
-        out.push_str("; style-src ");
-        out.push_str(self.style_src);
-        out.push_str("; object-src ");
-        out.push_str(self.object_src);
-        out.push_str("; base-uri ");
-        out.push_str(self.base_uri);
+        write_directive(&mut out, "script-src", &self.script_src);
+        out.push_str("; ");
+        write_directive(&mut out, "style-src", &self.style_src);
+        out.push_str("; ");
+        write_directive(&mut out, "object-src", &self.object_src);
+        out.push_str("; ");
+        write_directive(&mut out, "base-uri", &self.base_uri);
         out
+    }
+}
+
+fn literal(text: &str) -> CspSource {
+    CspSource(String::from(text))
+}
+
+fn add(sources: &mut Vec<CspSource>, source: CspSource) {
+    if source.as_str() == "'none'" {
+        sources.clear();
+        return;
+    }
+    sources.retain(|item| item.as_str() != "'none'");
+    if !sources.contains(&source) {
+        sources.push(source);
+    }
+}
+
+fn write_directive(out: &mut String, name: &str, sources: &[CspSource]) {
+    out.push_str(name);
+    out.push(' ');
+    if sources.is_empty() {
+        out.push_str("'none'");
+        return;
+    }
+    for (index, source) in sources.iter().enumerate() {
+        if index != 0 {
+            out.push(' ');
+        }
+        out.push_str(source.as_str());
     }
 }
 
@@ -165,7 +266,7 @@ impl CachePlan {
 
     /// Substitui a CSP estática.
     #[must_use]
-    pub const fn csp(mut self, csp: CspPlan) -> Self {
+    pub fn csp(mut self, csp: CspPlan) -> Self {
         self.csp = csp;
         self
     }
@@ -203,7 +304,7 @@ impl CachePlan {
 
     /// CSP estática.
     #[must_use]
-    pub const fn csp_plan(&self) -> CspPlan {
-        self.csp
+    pub const fn csp_plan(&self) -> &CspPlan {
+        &self.csp
     }
 }

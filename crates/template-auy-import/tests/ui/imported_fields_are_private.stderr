@@ -1,0 +1,11 @@
+error[E0451]: fields `view`, `metadata` and `report` of struct `Imported` are private
+ --> tests/ui/imported_fields_are_private.rs:7:9
+  |
+6 |     let _ = Imported {
+  |             -------- in this type
+7 |         view: todo!(),
+  |         ^^^^ private field
+8 |         metadata: todo!(),
+  |         ^^^^^^^^ private field
+9 |         report: todo!(),
+  |         ^^^^^^ private field

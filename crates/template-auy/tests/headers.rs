@@ -1,5 +1,6 @@
 //! Adaptador de exemplo: metadados viram headers sem tipos HTTP na crate.
 
+use html_auy::{Page, ShellData};
 use template_auy::prelude::*;
 
 #[derive(Debug, PartialEq, Eq)]
@@ -73,4 +74,38 @@ fn adapter_emits_304_and_immutable() {
         "public, max-age=31536000, immutable"
     );
     assert_eq!(versioned_asset_cache(false), "public, no-cache");
+}
+
+#[test]
+fn page_artifact_carries_document_and_headers() {
+    let Some(lang) = Lang::parse("pt-BR") else {
+        return;
+    };
+    let data = ShellData::new(Text::new("Título"), Text::new("Título"), lang);
+    let view = view! { p { Text::new("x") } };
+    let page = Page::new(&data, html_auy::View::new(view.markup));
+    let Some(etag) =
+        Sha256::parse("2222222222222222222222222222222222222222222222222222222222222222")
+    else {
+        return;
+    };
+    let Some(key) = AssetKey::new("app.css") else {
+        return;
+    };
+    let Some(asset) = Asset::style("/assets/app.a1b2c3.css") else {
+        return;
+    };
+    let Ok(plan) = AssetPlan::new().insert_strict(key, asset) else {
+        return;
+    };
+    let rendered = Rendered::from_page(
+        page,
+        CachePlan::new(CacheClass::Public, etag),
+        plan,
+        SeoData::new(),
+    );
+    let markup = rendered.markup().as_str();
+    assert!(markup.starts_with("<!DOCTYPE html>"));
+    assert!(markup.contains("<main"));
+    assert!(markup.contains("</html>"));
 }

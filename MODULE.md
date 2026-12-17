@@ -89,6 +89,9 @@ invariants:
   - id: template.gates.measured
     rule: "Nenhum gate específico entra em verify sem sinal observável, linha de base, erro acionável, população, ADR ligada ao diff e teste de remoção."
     test: docs/implementation/00-rigor-e-gates.md
+  - id: template.import_tool
+    rule: "O importador de legado é ferramenta não publicável: a saída é Markup tipado, o parser de terceiro não entra no núcleo e todo descarte é reportado."
+    test: crates/template-auy-import/tests/import.rs
 ---
 
 # Composição SSR compilada
