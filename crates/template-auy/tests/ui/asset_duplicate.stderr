@@ -1,0 +1,7 @@
+error: asset.duplicate: Chave de asset repetida com posições diferentes.
+         = hint: Uma chave, uma posição; remova uma das declarações.
+         = reproduce: cargo test -p template-auy-macros-core
+ --> tests/ui/asset_duplicate.rs:6:9
+  |
+6 |         @asset("app.js", body_end);
+  |         ^

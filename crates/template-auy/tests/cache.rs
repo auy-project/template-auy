@@ -20,6 +20,53 @@ fn classes_derive_cache_control_and_304() {
 }
 
 #[test]
+fn vary_is_sorted_unique() {
+    let Some(etag) = Sha256::parse(HASH) else {
+        return;
+    };
+    let plan = CachePlan::new(CacheClass::Public, etag)
+        .vary(VaryKey::Theme)
+        .vary(VaryKey::AcceptEncoding)
+        .vary(VaryKey::Locale)
+        .vary(VaryKey::Theme);
+    assert_eq!(
+        plan.vary_keys(),
+        [VaryKey::AcceptEncoding, VaryKey::Locale, VaryKey::Theme]
+    );
+    assert_eq!(
+        plan.vary_header(),
+        "Accept-Encoding, Accept-Language, Sec-CH-Prefers-Color-Scheme"
+    );
+}
+
+#[test]
+fn without_vary_removes_only_the_named_dimension() {
+    let Some(etag) = Sha256::parse(HASH) else {
+        return;
+    };
+    let plan = CachePlan::new(CacheClass::Public, etag)
+        .vary(VaryKey::Locale)
+        .without_vary(VaryKey::AcceptEncoding);
+    assert_eq!(plan.vary_keys(), [VaryKey::Locale]);
+    assert_eq!(plan.vary_header(), "Accept-Language");
+    assert_eq!(plan.class(), CacheClass::Public);
+    assert_eq!(plan.etag().as_str(), HASH);
+    assert_eq!(plan.csp_plan(), &CspPlan::self_only());
+}
+
+#[test]
+fn removing_every_vary_dimension_is_empty_and_idempotent() {
+    let Some(etag) = Sha256::parse(HASH) else {
+        return;
+    };
+    let plan = CachePlan::new(CacheClass::Public, etag)
+        .without_vary(VaryKey::AcceptEncoding)
+        .without_vary(VaryKey::AcceptEncoding);
+    assert!(plan.vary_keys().is_empty());
+    assert_eq!(plan.vary_header(), "");
+}
+
+#[test]
 fn csp_has_no_nonce() {
     let header = CspPlan::self_only().header();
     assert!(header.contains("script-src 'self'"));

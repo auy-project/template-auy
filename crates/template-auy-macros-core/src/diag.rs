@@ -32,6 +32,10 @@ pub enum DiagCode {
     ApiRemoved,
     /// Chave de asset ausente do manifesto.
     AssetMissing,
+    /// Declaração `@asset` inválida (chave, posição ou colocação).
+    AssetDeclaration,
+    /// Mesma chave de asset declarada em posições diferentes.
+    AssetDuplicate,
     /// `PartialId` ausente do registro.
     PartialUnregistered,
     /// Operação ausente do registro.
@@ -54,7 +58,7 @@ pub enum DiagCode {
 
 impl DiagCode {
     /// Todos os códigos, na ordem do contrato.
-    pub const ALL: [Self; 21] = [
+    pub const ALL: [Self; 23] = [
         Self::TemplateParse,
         Self::ElementUnknown,
         Self::AttributeUnknown,
@@ -67,6 +71,8 @@ impl DiagCode {
         Self::AstExhaustive,
         Self::ApiRemoved,
         Self::AssetMissing,
+        Self::AssetDeclaration,
+        Self::AssetDuplicate,
         Self::PartialUnregistered,
         Self::OperationUnknown,
         Self::SwapInvalid,
@@ -94,6 +100,8 @@ impl DiagCode {
             Self::AstExhaustive => "ast.exhaustive",
             Self::ApiRemoved => "api.removed",
             Self::AssetMissing => "asset.missing",
+            Self::AssetDeclaration => "asset.declaration",
+            Self::AssetDuplicate => "asset.duplicate",
             Self::PartialUnregistered => "partial.unregistered",
             Self::OperationUnknown => "operation.unknown",
             Self::SwapInvalid => "swap.invalid",

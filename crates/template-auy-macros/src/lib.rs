@@ -51,6 +51,7 @@ fn expand(input: TokenStream) -> TokenStream {
             let validation = Validation {
                 version: Some(Version::V1),
                 schema,
+                asset_key: html_auy::AssetKey::is_valid,
                 projections: Projections::ALL,
             };
             let diags = validate(&program.ast, &validation);

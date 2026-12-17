@@ -79,3 +79,42 @@ fn site_assets_union_is_deduplicated() {
     let site = SiteAssets::new().global(css);
     assert_eq!(site.page(&[css, js]), [css, js]);
 }
+
+#[test]
+fn asset_metadata_position_is_closed() {
+    let Some(key) = AssetKey::new("app.js") else {
+        return;
+    };
+    let meta = AssetMeta {
+        key,
+        position: AssetPosition::Head,
+    };
+    assert_eq!(meta.key.as_str(), "app.js");
+    assert_eq!(meta.position.as_str(), "head");
+    assert_eq!(AssetPosition::BodyEnd.as_str(), "body_end");
+}
+#[test]
+fn view_declares_assets_as_typed_metadata() {
+    let view = view! {
+        @asset("app.js", head);
+        @asset("theme.css", body_end);
+        @asset("app.js", head);
+        p { Text::new("x") }
+    };
+    assert_eq!(view.assets.len(), 2);
+    assert_eq!(view.assets[0].key.as_str(), "app.js");
+    assert_eq!(view.assets[0].position, AssetPosition::Head);
+    assert_eq!(view.assets[1].key.as_str(), "theme.css");
+    assert_eq!(view.assets[1].position, AssetPosition::BodyEnd);
+
+    let Some(asset) = Asset::script("/assets/app.js") else {
+        return;
+    };
+    let Ok(manifest) = AssetManifest::new().insert(view.assets[0].key, asset) else {
+        return;
+    };
+    let Ok(plan) = manifest.plan(&[view.assets[0].key]) else {
+        return;
+    };
+    assert_eq!(plan.strict().map(|assets| assets.len()), Ok(1));
+}

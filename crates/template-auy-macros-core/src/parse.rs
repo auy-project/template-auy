@@ -12,9 +12,9 @@ use alloc::vec::Vec;
 use proc_macro2::{Delimiter, Ident, Span, TokenStream, TokenTree};
 
 use crate::ast::{
-    AssetPosition, Attr, AttrName, AttrValue, Binding, Block, BlockKind, Component, ComponentPath,
-    ComponentShape, Element, EnumLiteral, Expr, ExprPath, ExprTy, Fragment, Method, Name, Node,
-    Operation, OperationId, PartialId, Position, Prop, SpanCoord,
+    Asset, AssetKey, AssetPosition, Attr, AttrName, AttrValue, Binding, Block, BlockKind,
+    Component, ComponentPath, ComponentShape, Element, EnumLiteral, Expr, ExprPath, ExprTy,
+    Fragment, Method, Name, Node, Operation, OperationId, PartialId, Position, Prop, SpanCoord,
 };
 use crate::diag::{DiagCode, TemplateDiag};
 use crate::schema::Schema;
@@ -526,6 +526,87 @@ impl Parser<'_> {
         }
     }
 
+    fn parse_asset(&mut self, cursor: &mut Cursor, coord: SpanCoord) -> Option<Node> {
+        let Some(TokenTree::Group(group)) = cursor.bump() else {
+            self.error(
+                coord,
+                "`@asset` sem argumentos.",
+                "Use `@asset(\"chave\", head);`.",
+            );
+            return None;
+        };
+        if group.delimiter() != Delimiter::Parenthesis {
+            self.error(
+                coord,
+                "`@asset` exige parênteses.",
+                "Use `@asset(\"chave\", head);`.",
+            );
+            return None;
+        }
+        let mut inner = Cursor::new(group.stream());
+        let key = match inner.bump() {
+            Some(TokenTree::Literal(literal)) => {
+                AssetKey::owned(unquote_literal(&literal.to_string()))
+            }
+            _ => {
+                self.error(
+                    coord,
+                    "`@asset` sem chave literal.",
+                    "Use `@asset(\"chave\", head);`.",
+                );
+                return None;
+            }
+        };
+        if !matches!(inner.bump(), Some(TokenTree::Punct(punct)) if punct.as_char() == ',') {
+            self.error(
+                coord,
+                "`@asset` sem vírgula entre chave e posição.",
+                "Use `@asset(\"chave\", head);`.",
+            );
+            return None;
+        }
+        let position = match inner.bump() {
+            Some(TokenTree::Ident(ident)) => match asset_position(&ident.to_string()) {
+                Some(position) => position,
+                None => {
+                    self.error(
+                        coord,
+                        "Posição de asset desconhecida.",
+                        "Use `head` ou `body_end`.",
+                    );
+                    return None;
+                }
+            },
+            _ => {
+                self.error(
+                    coord,
+                    "`@asset` sem posição.",
+                    "Use `@asset(\"chave\", head);`.",
+                );
+                return None;
+            }
+        };
+        if inner.bump().is_some() {
+            self.error(
+                coord,
+                "`@asset` aceita exatamente dois argumentos.",
+                "Use `@asset(\"chave\", head);`.",
+            );
+            return None;
+        }
+        if matches!(cursor.peek(), Some(TokenTree::Punct(punct)) if punct.as_char() == ';') {
+            cursor.bump();
+        } else {
+            self.error(coord, "`@asset` sem terminador.", "Termine com `;`.");
+            return None;
+        }
+        Some(Node::Asset(Asset {
+            key,
+            pos: position,
+            span: coord,
+        }))
+    }
+
     fn parse_directive(&mut self, cursor: &mut Cursor, span: Span, depth: usize) -> Option<Node> {
         let coord = self.coord(span);
         let Some(TokenTree::Ident(ident)) = cursor.bump() else {
@@ -540,6 +621,7 @@ impl Parser<'_> {
             "if" => self.parse_if(cursor, coord, depth),
             "for" => self.parse_for(cursor, coord, depth),
             "match" => self.parse_match(cursor, coord, depth),
+            "asset" => self.parse_asset(cursor, coord),
             "else" => {
                 self.error(
                     coord,
@@ -552,7 +634,7 @@ impl Parser<'_> {
                 self.error(
                     coord,
                     "Diretiva desconhecida.",
-                    "Use `@if`, `@for` ou `@match`.",
+                    "Use `@if`, `@for`, `@match` ou `@asset`.",
                 );
                 None
             }

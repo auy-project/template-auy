@@ -1,0 +1,7 @@
+error: asset.declaration: Asset fora da raiz da view.
+         = hint: Mova `@asset(...)` para fora de blocos, elementos, componentes e `Partial`.
+         = reproduce: cargo test -p template-auy-macros-core
+ --> tests/ui/asset_nested.rs:4:32
+  |
+4 |     let _ = view! { @if true { @asset("app.js", head); } };
+  |                                ^

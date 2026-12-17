@@ -36,7 +36,7 @@ pub use cache::{CacheClass, CachePlan, CspPlan, CspSource, Sha256, VaryKey};
 pub use component::Component;
 pub use form::{CsrfField, CsrfToken, Form, Method, SubmitKey};
 pub use interaction::{Action, Operation, Path, Permission, ServerFn};
-pub use metadata::{AssetMeta, OperationMeta, View};
+pub use metadata::{AssetMeta, AssetPosition, OperationMeta, View};
 pub use parity::{ParityMode, ParityOutcome, ParityReport, compare_bytes, compare_dom};
 pub use partial::{Partial, PartialId, PartialResponse, Swap, Trigger};
 pub use rendered::{AlternateLink, Rendered, SeoData};

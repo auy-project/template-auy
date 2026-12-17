@@ -15,8 +15,8 @@ use proc_macro2::{Delimiter, Group, Ident, Literal as PmLiteral, Span, TokenStre
 use quote::quote;
 
 use crate::ast::{
-    Asset, Attr, AttrValue, Binding, Block, BlockKind, Component, ComponentPath, Element, Expr,
-    ExprTy, Fragment, Literal, Name, Node, Operation, Prop, SpanCoord,
+    Asset, AssetPosition, Attr, AttrValue, Binding, Block, BlockKind, Component, ComponentPath,
+    Element, Expr, ExprTy, Fragment, Literal, Name, Node, Operation, Prop, SpanCoord,
 };
 use crate::order::{dedup_assets, ordered_attrs};
 use crate::parse::ExprTokens;
@@ -309,8 +309,23 @@ fn operation_meta(operation: &Operation) -> TokenStream {
 
 fn asset_meta(asset: &Asset) -> TokenStream {
     let key = asset.key.text();
-    let position = asset.pos.as_str();
-    quote! { ::template_auy::AssetMeta { key: #key, position: #position } }
+    let position = match asset.pos {
+        AssetPosition::Head => quote! { ::template_auy::AssetPosition::Head },
+        AssetPosition::BodyEnd => quote! { ::template_auy::AssetPosition::BodyEnd },
+    };
+    quote! {
+        ::template_auy::AssetMeta {
+            key: const {
+                match ::template_auy::AssetKey::new(#key) {
+                    ::core::option::Option::Some(key) => key,
+                    ::core::option::Option::None => {
+                        ::core::panic!("chave de asset validada na AST")
+                    }
+                }
+            },
+            position: #position,
+        }
+    }
 }
 
 impl Projector for CodegenProjector<'_> {
@@ -452,4 +467,29 @@ fn braced(tokens: TokenStream) -> TokenStream {
 
 fn parenthesized(tokens: TokenStream) -> TokenStream {
     group(Delimiter::Parenthesis, tokens)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::ast::{AssetKey, SpanCoord};
+    use alloc::string::ToString;
+
+    #[test]
+    fn asset_position_maps_to_closed_metadata() {
+        for (position, expected) in [
+            (AssetPosition::Head, "AssetPosition :: Head"),
+            (AssetPosition::BodyEnd, "AssetPosition :: BodyEnd"),
+        ] {
+            let asset = Asset {
+                key: AssetKey::new("app.js"),
+                pos: position,
+                span: SpanCoord::new(1, 1),
+            };
+            let tokens = asset_meta(&asset).to_string();
+            assert!(tokens.contains(expected), "{tokens}");
+            assert!(!tokens.contains("\"head\""), "{tokens}");
+            assert!(!tokens.contains("\"body_end\""), "{tokens}");
+        }
+    }
 }

@@ -42,6 +42,10 @@
 | 16 | [`16-formulario-resultado-na-pagina.md`](16-formulario-resultado-na-pagina.md) | rascunho: formulário, resultado na página, verbos e JS mínimo |
 | 22 | [`22-reflexoes-de-composicao.md`](22-reflexoes-de-composicao.md) | base comum, JS, runtime, dinamismo, Tiptap, casos comuns |
 | 23 | [`23-integracao-ia-profunda.md`](23-integracao-ia-profunda.md) | view do agente, partials de streaming, confirmação e citação |
+| 24 | [`24-arquivos-especiais.md`](24-arquivos-especiais.md) | referência tipada de robots, sitemap, well-known e arquivos de IA no documento |
+| 25 | [`25-identidade-e-seo.md`](25-identidade-e-seo.md) | o que o template monta de identidade de página e o que só transporta |
+| 26 | [`26-headers-derivados-de-metadados.md`](26-headers-derivados-de-metadados.md) | metadados que viram header e a divisão com o Caddy |
+| 27 | [`27-orquestracao-de-scripts.md`](27-orquestracao-de-scripts.md) | prioridade de assets, hints e o que é póstumo ou do app |
 
 Documentos de contexto não autorizam contrato novo. Quando uma recomendação vira requisito, ela entra
 em `MODULE.md`, em `02-decisoes.md` e na fase correspondente de `../implementation/` no mesmo diff.

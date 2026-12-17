@@ -8,7 +8,8 @@
 use std::str::FromStr;
 
 use proc_macro2::TokenStream;
-use template_auy_macros_core::ast::{Fragment, Node, NodeKind, Position, SpanCoord};
+use template_auy_macros_core::ast::{AssetPosition, Fragment, Node, NodeKind, Position, SpanCoord};
+use template_auy_macros_core::diag::DiagCode;
 use template_auy_macros_core::parse::parse;
 use template_auy_macros_core::project::Projections;
 use template_auy_macros_core::schema::{
@@ -43,6 +44,14 @@ static ELEMENTS: &[ElementSpec] = &[
 
 fn schema() -> Schema {
     Schema::new(ELEMENTS, &[])
+}
+
+fn any_asset_key(_: &str) -> bool {
+    true
+}
+
+fn no_asset_key(_: &str) -> bool {
+    false
 }
 
 fn parse_source(source: &str) -> template_auy_macros_core::parse::Program {
@@ -101,6 +110,7 @@ fn compile_node(
     let validation = template_auy_macros_core::validate::Validation {
         version: Some(template_auy_macros_core::ast::Version::V1),
         schema: &schema(),
+        asset_key: any_asset_key,
         projections: Projections::ALL,
     };
     let diags = template_auy_macros_core::validate::validate(&program.ast, &validation);
@@ -139,7 +149,7 @@ fn duplicate_props_fail_in_the_core() {
     assert!(
         diags
             .iter()
-            .any(|diag| diag.code == template_auy_macros_core::diag::DiagCode::PropDuplicate),
+            .any(|diag| diag.code == DiagCode::PropDuplicate),
         "duplicata deve falhar no núcleo: {diags:?}"
     );
 }
@@ -185,12 +195,13 @@ fn invalid_enum_literal_fails_against_the_spec_values() {
     let validation = template_auy_macros_core::validate::Validation {
         version: Some(template_auy_macros_core::ast::Version::V1),
         schema: &schema,
+        asset_key: any_asset_key,
         projections: Projections::ALL,
     };
     let diags = template_auy_macros_core::validate::validate(&program.ast, &validation);
     assert_eq!(
         diags.iter().map(|diag| diag.code).collect::<Vec<_>>(),
-        [template_auy_macros_core::diag::DiagCode::EnumLiteralInvalid],
+        [DiagCode::EnumLiteralInvalid],
         "literal fora da spec deve falhar no núcleo"
     );
     let valid =
@@ -229,4 +240,66 @@ fn else_binds_to_if_inside_an_element() {
     };
     assert_eq!(element.children.len(), 1);
     assert!(matches!(element.children[0], Node::Block(_)));
+}
+
+#[test]
+fn asset_declaration_becomes_metadata() {
+    for (source, expected) in [
+        ("@asset(\"app.js\", head);", AssetPosition::Head),
+        ("@asset(\"app.js\", body_end);", AssetPosition::BodyEnd),
+    ] {
+        let program = parse_source(source);
+        let Node::Fragment(Fragment { children }) = &program.ast else {
+            panic!("raiz deve ser fragmento");
+        };
+        let Some(Node::Asset(asset)) = children.first() else {
+            panic!("primeiro filho deve ser asset");
+        };
+        assert_eq!(asset.key.text(), "app.js");
+        assert_eq!(asset.pos, expected);
+    }
+}
+
+#[test]
+fn asset_positions_conflict_but_identical_declarations_do_not() {
+    let (_, diags) = compile_node("@asset(\"app.js\", head); @asset(\"app.js\", body_end);");
+    assert!(
+        diags
+            .iter()
+            .any(|diag| diag.code == DiagCode::AssetDuplicate)
+    );
+    let (_, diags) = compile_node("@asset(\"app.js\", head); @asset(\"app.js\", head);");
+    assert!(
+        !diags
+            .iter()
+            .any(|diag| diag.code == DiagCode::AssetDuplicate)
+    );
+}
+
+#[test]
+fn nested_asset_is_rejected() {
+    let (_, diags) = compile_node("p { @asset(\"app.js\", head); }");
+    assert!(
+        diags
+            .iter()
+            .any(|diag| diag.code == DiagCode::AssetDeclaration)
+    );
+}
+
+#[test]
+fn invalid_asset_key_is_rejected() {
+    let tokens = TokenStream::from_str("@asset(\"App.js\", head);").expect("tokens válidos");
+    let program = parse(tokens, &schema()).expect("template parseia");
+    let validation = template_auy_macros_core::validate::Validation {
+        version: Some(template_auy_macros_core::ast::Version::V1),
+        schema: &schema(),
+        asset_key: no_asset_key,
+        projections: Projections::ALL,
+    };
+    let diags = template_auy_macros_core::validate::validate(&program.ast, &validation);
+    assert!(
+        diags
+            .iter()
+            .any(|diag| diag.code == DiagCode::AssetDeclaration)
+    );
 }

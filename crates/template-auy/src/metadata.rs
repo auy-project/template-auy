@@ -1,6 +1,6 @@
 //! Metadados determinísticos que acompanham o `Markup` de uma view.
 
-use html_auy::Markup;
+use html_auy::{AssetKey, Markup};
 
 /// Operação declarada na view; metadado, nunca autoridade.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -13,13 +13,33 @@ pub struct OperationMeta {
     pub partial: Option<&'static str>,
 }
 
+/// Posição do asset no documento.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AssetPosition {
+    /// Cabeçalho do documento.
+    Head,
+    /// Fim do corpo.
+    BodyEnd,
+}
+
+impl AssetPosition {
+    /// Rótulo estável da posição.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Head => "head",
+            Self::BodyEnd => "body_end",
+        }
+    }
+}
+
 /// Asset lógico declarado pela view; a URL é resolvida no composition root.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct AssetMeta {
     /// Chave no manifesto do consumidor.
-    pub key: &'static str,
-    /// Posição de documento (`head`/`body_end`).
-    pub position: &'static str,
+    pub key: AssetKey<'static>,
+    /// Posição no documento.
+    pub position: AssetPosition,
 }
 
 /// Resultado de `view!`: bytes canônicos mais metadados na ordem da AST.

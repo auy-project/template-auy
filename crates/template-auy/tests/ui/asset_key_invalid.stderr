@@ -1,0 +1,7 @@
+error: asset.declaration: Chave de asset inválida.
+         = hint: Use a gramática de `AssetKey`: `a-z`, `0-9`, `-`, `_`, segmentos por `.`.
+         = reproduce: cargo test -p template-auy-macros-core
+ --> tests/ui/asset_key_invalid.rs:4:21
+  |
+4 |     let _ = view! { @asset("App.js", head); };
+  |                     ^

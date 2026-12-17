@@ -35,6 +35,8 @@ impl CacheClass {
 }
 
 /// Dimensões fechadas que podem entrar em `Vary`.
+/// A ordem canônica é a ordem de declaração deste enum; `Vary` não é
+/// ordenado alfabeticamente pelo nome do header.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum VaryKey {
     /// `Accept-Encoding`.
@@ -261,6 +263,16 @@ impl CachePlan {
             self.vary.push(key);
             self.vary.sort();
         }
+        self
+    }
+
+    /// Remove uma dimensão de `Vary`.
+    ///
+    /// Use quando outra camada (o Caddy com `encode`) já é dona de
+    /// `Accept-Encoding`; remover dimensão inexistente é no-op.
+    #[must_use]
+    pub fn without_vary(mut self, key: VaryKey) -> Self {
+        self.vary.retain(|item| *item != key);
         self
     }
 

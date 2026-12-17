@@ -1,0 +1,7 @@
+error: template.parse: `@asset` sem posição.
+         = hint: Use `@asset("chave", head);`.
+         = reproduce: cargo test -p template-auy-macros-core --test parser
+ --> tests/ui/asset_position_invalid.rs:4:21
+  |
+4 |     let _ = view! { @asset("app.js", "head"); };
+  |                     ^

@@ -3,8 +3,8 @@
 pub use crate::view;
 pub use crate::{
     Action, AgentFragment, AgentStreamEvent, AlternateLink, Asset, AssetKey, AssetManifest,
-    AssetMeta, AssetPlan, AssetPolicy, CacheClass, CachePlan, CancelAgentEffect, Component,
-    ConfirmAgentEffect, ConfirmationDecision, ConfirmationId, ConfirmationOutcome,
+    AssetMeta, AssetPlan, AssetPolicy, AssetPosition, CacheClass, CachePlan, CancelAgentEffect,
+    Component, ConfirmAgentEffect, ConfirmationDecision, ConfirmationId, ConfirmationOutcome,
     ConfirmationRequest, ConfirmationResult, CspPlan, CspSource, CsrfField, CsrfToken,
     ExternalFrame, ExternalHtml, Form, Method, Operation, OperationMeta, ParityMode, ParityOutcome,
     ParityReport, Partial, PartialId, PartialResponse, Path, Permission, RenderPolicy,

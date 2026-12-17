@@ -146,6 +146,12 @@ pub const fn schema() -> Schema {
     Schema::new(ELEMENTS, GLOBALS)
 }
 
+/// Predicado de chave de asset para testes de F0.
+#[must_use]
+pub const fn any_asset_key(_: &str) -> bool {
+    true
+}
+
 /// Entrada de validação completa de F0.
 #[must_use]
 pub const fn validation(schema: &Schema) -> Validation<'_> {
@@ -153,6 +159,7 @@ pub const fn validation(schema: &Schema) -> Validation<'_> {
         version: Some(Version::V1),
         schema,
         projections: Projections::F0,
+        asset_key: any_asset_key,
     }
 }
 

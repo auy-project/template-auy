@@ -66,10 +66,10 @@ invariants:
     rule: "Sem VDOM, hidratação, ilhas com estado serializado ou avaliação de expressão no navegador; partial é projeção da mesma AST."
     test: tests/boundary_imports.rs
   - id: template.assets.declared
-    rule: "A AST declara AssetKey; URL, hash, SRI e prioridade são resolvidos no composition root antes da emissão; ausência falha com asset.missing."
-    test: tests/assets.rs
+    rule: "A view declara `@asset(chave, head|body_end);` na raiz; chave é literal validada por AssetKey; URL, hash, SRI e prioridade são resolvidos no composition root; conflito de posição falha e ausência falha com asset.missing."
+    test: tests/assets.rs, tests/asset_ui.rs
   - id: template.canonical_bytes
-    rule: "Mesma entrada produz mesmos bytes; ETag é sha256 dos bytes canônicos; minificação por request não existe."
+    rule: "Mesma entrada produz mesmos bytes; o adaptador deriva ETag de sha256 dos bytes canônicos; minificação por request não existe."
     test: tests/canonical.rs
   - id: template.operations.metadata_only
     rule: "Operation, Path, Permission e PartialId são metadados; Request, Response, Session, Principal e Router não entram na view."
@@ -84,7 +84,7 @@ invariants:
     rule: "Preset, locale, tema, preferências e widgets são valores resolvidos antes da primeira pintura; configuração não muda estrutura compilada nem API."
     test: tests/config.rs
   - id: template.cache.metadata_only
-    rule: "CachePlan, CSP e ETag são metadados; o adaptador publica headers. CSP é estática e não usa nonce em HTML cacheável."
+    rule: "CachePlan, CSP e ETag são metadados; o adaptador publica headers. CspPlan::self_only é o default sem nonce; nonce é decisão explícita do adaptador, nunca de HTML cacheável."
     test: tests/cache.rs
   - id: template.gates.measured
     rule: "Nenhum gate específico entra em verify sem sinal observável, linha de base, erro acionável, população, ADR ligada ao diff e teste de remoção."

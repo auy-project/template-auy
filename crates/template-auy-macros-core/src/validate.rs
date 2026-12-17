@@ -8,8 +8,8 @@
 use alloc::vec::Vec;
 
 use crate::ast::{
-    AttrName, AttrValue, Element, Expr, ExprPath, ExprTy, Node, NodeKind, Position, SpanCoord,
-    Version,
+    AssetPosition, AttrName, AttrValue, Element, Expr, ExprPath, ExprTy, Node, NodeKind, Position,
+    SpanCoord, Version,
 };
 use crate::diag::{DiagCode, TemplateDiag};
 use crate::project::{DiagProjector, Projections, walk};
@@ -25,6 +25,8 @@ pub struct Validation<'a> {
     pub version: Option<Version>,
     /// Tabela fechada de elementos e atributos injetada pelo codegen.
     pub schema: &'a Schema,
+    /// Gramática de chave de asset injetada pelo codegen.
+    pub asset_key: fn(&str) -> bool,
     /// Cobertura de cada saída registrada.
     pub projections: Projections,
 }
@@ -64,6 +66,7 @@ pub fn validate(root: &Node, input: &Validation<'_>) -> Vec<TemplateDiag> {
     check_elements(root, input.schema, &mut diags);
     check_attributes(root, input.schema, &mut diags);
     check_children(root, input.schema, false, &mut diags);
+    check_assets(root, input.asset_key, &mut diags);
     check_props(root, &mut diags);
     check_enum_literals(root, input.schema, &mut diags);
     check_escape(root, &mut diags);
@@ -278,6 +281,67 @@ fn check_children(node: &Node, schema: &Schema, inside_element: bool, out: &mut 
     }
     for child in node.children() {
         check_children(child, schema, inside_element || is_element, out);
+    }
+}
+
+fn check_assets(root: &Node, valid_key: fn(&str) -> bool, out: &mut Vec<TemplateDiag>) {
+    let mut seen: Vec<(&str, AssetPosition)> = Vec::new();
+    walk_assets(root, true, valid_key, &mut seen, out);
+}
+
+fn walk_assets<'a>(
+    node: &'a Node,
+    at_root: bool,
+    valid_key: fn(&str) -> bool,
+    seen: &mut Vec<(&'a str, AssetPosition)>,
+    out: &mut Vec<TemplateDiag>,
+) {
+    if let Node::Asset(asset) = node {
+        if !at_root {
+            out.push(
+                TemplateDiag::node(
+                    DiagCode::AssetDeclaration,
+                    "Asset fora da raiz da view.",
+                    asset.span,
+                    REPRODUCE,
+                )
+                .with_hint(
+                    "Mova `@asset(...)` para fora de blocos, elementos, componentes e `Partial`.",
+                ),
+            );
+        }
+        if !valid_key(asset.key.text()) {
+            out.push(
+                TemplateDiag::node(
+                    DiagCode::AssetDeclaration,
+                    "Chave de asset inválida.",
+                    asset.span,
+                    REPRODUCE,
+                )
+                .with_hint(
+                    "Use a gramática de `AssetKey`: `a-z`, `0-9`, `-`, `_`, segmentos por `.`.",
+                ),
+            );
+        }
+        if let Some((_, position)) = seen.iter().find(|(key, _)| *key == asset.key.text()) {
+            if *position != asset.pos {
+                out.push(
+                    TemplateDiag::node(
+                        DiagCode::AssetDuplicate,
+                        "Chave de asset repetida com posições diferentes.",
+                        asset.span,
+                        REPRODUCE,
+                    )
+                    .with_hint("Uma chave, uma posição; remova uma das declarações."),
+                );
+            }
+        } else {
+            seen.push((asset.key.text(), asset.pos));
+        }
+    }
+    let children_at_root = at_root && matches!(node, Node::Fragment(_));
+    for child in node.children() {
+        walk_assets(child, children_at_root, valid_key, seen, out);
     }
 }
 

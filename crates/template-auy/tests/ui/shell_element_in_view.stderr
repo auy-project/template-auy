@@ -1,0 +1,21 @@
+error: o shell emite `link`; `html!` não o constrói
+         = regra: spec:shell_only_elements
+         = ajuda: use `ShellData::new(Text::msg(Msg::Title), heading, lang)` — `<title>`, `<html>`, `<head>` e `<main>` são do shell
+ --> tests/ui/shell_element_in_view.rs:7:13
+  |
+7 |     let _ = view! { link rel=(rel) href=(href); };
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: this error originates in the macro `view` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unreachable expression
+ --> tests/ui/shell_element_in_view.rs:7:13
+  |
+7 |     let _ = view! { link rel=(rel) href=(href); };
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |             |
+  |             unreachable expression
+  |             any code following this expression is unreachable
+  |
+  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+  = note: this warning originates in the macro `view` (in Nightly builds, run with -Z macro-backtrace for more info)
