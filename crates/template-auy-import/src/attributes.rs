@@ -19,6 +19,12 @@ pub(crate) struct RawAttributes<'a> {
     pub(crate) width: Option<&'a str>,
     pub(crate) height: Option<&'a str>,
     pub(crate) title: Option<&'a str>,
+    pub(crate) rel: Option<&'a str>,
+    pub(crate) target: Option<&'a str>,
+    pub(crate) referrerpolicy: Option<&'a str>,
+    pub(crate) download: Option<&'a str>,
+    pub(crate) hreflang: Option<&'a str>,
+    pub(crate) link_type: Option<&'a str>,
     pub(crate) style: Option<&'a str>,
 }
 
@@ -38,6 +44,12 @@ pub(crate) fn parse(attrs: &[Attribute]) -> (RawAttributes<'_>, Vec<&str>) {
             "width" => raw.width = raw.width.or(Some(value)),
             "height" => raw.height = raw.height.or(Some(value)),
             "title" => raw.title = raw.title.or(Some(value)),
+            "rel" => raw.rel = raw.rel.or(Some(value)),
+            "target" => raw.target = raw.target.or(Some(value)),
+            "referrerpolicy" => raw.referrerpolicy = raw.referrerpolicy.or(Some(value)),
+            "download" => raw.download = raw.download.or(Some(value)),
+            "hreflang" => raw.hreflang = raw.hreflang.or(Some(value)),
+            "type" => raw.link_type = raw.link_type.or(Some(value)),
             "style" => raw.style = raw.style.or(Some(value)),
             other => {
                 if !unknown.contains(&other) {

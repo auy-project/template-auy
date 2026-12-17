@@ -226,3 +226,50 @@ fn button_keeps_type_id_and_class() {
         "<button type=\"button\" class=\"x\" id=\"b\">Abrir</button>"
     );
 }
+
+#[test]
+fn link_keeps_secondary_attributes() {
+    let imported = import(
+        "<a href=\"/doc\" download=\"f.pdf\" hreflang=\"pt-BR\" type=\"application/pdf\" rel=\"external\">Doc</a>",
+    );
+    let html = imported.view().main().as_str();
+    for attr in [
+        "href=\"/doc\"",
+        "download=\"f.pdf\"",
+        "hreflang=\"pt-BR\"",
+        "type=\"application/pdf\"",
+        "rel=\"external\"",
+    ] {
+        assert!(html.contains(attr), "faltou {attr} em {html}");
+    }
+}
+
+#[test]
+fn blank_link_normalizes_rel_and_reports_it() {
+    let imported = import("<a href=\"/doc\" target=\"_blank\" rel=\"external\">Doc</a>");
+    let html = imported.view().main().as_str();
+    assert!(html.contains("target=\"_blank\""));
+    assert!(html.contains("rel=\"external noopener noreferrer\""));
+    assert!(
+        imported
+            .report()
+            .warnings()
+            .iter()
+            .any(|warning| warning.code() == "import.a.rel")
+    );
+}
+
+#[test]
+fn empty_alt_is_explicitly_decorative() {
+    let imported = import("<img src=\"/a.png\" alt=\"\" width=\"1\" height=\"1\">");
+    assert!(imported.view().main().as_str().contains("alt=\"\""));
+}
+
+#[test]
+fn link_keeps_target_and_referrerpolicy() {
+    let imported =
+        import("<a href=\"/doc\" target=\"_parent\" referrerpolicy=\"no-referrer\">Doc</a>");
+    let html = imported.view().main().as_str();
+    assert!(html.contains("target=\"_parent\""), "{html}");
+    assert!(html.contains("referrerpolicy=\"no-referrer\""), "{html}");
+}

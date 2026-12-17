@@ -823,7 +823,7 @@ pub fn integration() -> String {
     let img = Src::parse("/hero.png").map(|src| {
         Img::new(
             src,
-            html_auy::Alt::new("Frota"),
+            html_auy::Alt::new("Frota").expect("alt"),
             WidthPx::new(640),
             HeightPx::new(360),
         )

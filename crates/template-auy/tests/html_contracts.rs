@@ -11,7 +11,7 @@ fn image_exposes_dimensions_and_loading_hints() {
     };
     let img = Img::new(
         src,
-        Alt::new("Frota azul"),
+        Alt::new("Frota azul").expect("alt"),
         WidthPx::new(1200),
         HeightPx::new(630),
     )

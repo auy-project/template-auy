@@ -7,7 +7,8 @@
 
 use html_auy::legacy::{InlineScript, InlineStyle};
 use html_auy::{
-    Alt, ClassList, HeightPx, Id, Lang, List, Markup, Render, Src, Text, View, WidthPx, html,
+    Alt, AttrVal, ClassList, HeightPx, Id, Lang, List, Markup, ReferrerPolicy, Rel, Render, Src,
+    Target, Text, View, WidthPx, html,
 };
 use html5ever::{Attribute, ParseOpts, parse_document};
 use markup5ever_rcdom::{Handle, NodeData, RcDom};
@@ -421,8 +422,23 @@ impl Converter<'_> {
                     href
                 });
                 if let Some(href) = href {
+                    let rel = raw.rel.and_then(|value| self.parse_rel(value));
+                    let target = raw.target.and_then(|value| self.parse_target(value));
+                    let rel = if target == Some(Target::Blank) {
+                        Some(self.ensure_blank_rel(rel))
+                    } else {
+                        rel
+                    };
+                    let referrerpolicy = raw
+                        .referrerpolicy
+                        .and_then(|value| self.parse_referrerpolicy(value));
+                    let download = raw.download.map(AttrVal::new);
+                    let hreflang = raw.hreflang.map(AttrVal::new);
+                    let link_type = raw.link_type.map(AttrVal::new);
                     html! {
-                        a href=(href) id?=(common.id) class?=(common.class) title?=(common.title) {
+                        a href=(href) rel?=(rel) target?=(target) referrerpolicy?=(referrerpolicy)
+                            download?=(download) hreflang?=(hreflang) type?=(link_type)
+                            id?=(common.id) class?=(common.class) title?=(common.title) {
                             (children)
                         }
                     }
@@ -438,7 +454,11 @@ impl Converter<'_> {
             }
             "img" => {
                 let src = raw.src.and_then(Src::parse);
-                let alt = raw.alt.map(Alt::new);
+                let alt = match raw.alt {
+                    Some("") => Some(Alt::decorative()),
+                    Some(value) => Alt::new(value),
+                    None => None,
+                };
                 let width = raw
                     .width
                     .and_then(|value| value.parse::<u32>().ok())
@@ -672,6 +692,59 @@ impl Converter<'_> {
             }
         }
         Ok(items)
+    }
+
+    fn parse_rel<'a>(&mut self, value: &'a str) -> Option<Rel<'a>> {
+        let parsed = Rel::parse(value);
+        if parsed.is_none() {
+            self.report.record(
+                "import.a.rel",
+                "a[rel]",
+                ImportAction::Dropped,
+                "Token de rel inválido, vazio ou opener.",
+            );
+        }
+        parsed
+    }
+
+    fn parse_target(&mut self, value: &str) -> Option<Target> {
+        let parsed = Target::parse(value);
+        if parsed.is_none() {
+            self.report.record(
+                "import.a.target",
+                "a[target]",
+                ImportAction::Dropped,
+                "Use _self, _blank, _parent ou _top.",
+            );
+        }
+        parsed
+    }
+
+    fn parse_referrerpolicy(&mut self, value: &str) -> Option<ReferrerPolicy> {
+        let parsed = ReferrerPolicy::parse(value);
+        if parsed.is_none() {
+            self.report.record(
+                "import.a.referrerpolicy",
+                "a[referrerpolicy]",
+                ImportAction::Dropped,
+                "Política desconhecida ou legada; use uma das restritivas.",
+            );
+        }
+        parsed
+    }
+
+    fn ensure_blank_rel<'a>(&mut self, rel: Option<Rel<'a>>) -> Rel<'a> {
+        let had_noopener = rel.as_ref().is_some_and(|rel| rel.contains("noopener"));
+        let rel = rel.unwrap_or_else(Rel::empty).for_blank();
+        if !had_noopener {
+            self.report.record(
+                "import.a.rel",
+                "a[rel]",
+                ImportAction::Kept,
+                "target=\"_blank\" ganhou rel=\"noopener noreferrer\".",
+            );
+        }
+        rel
     }
 
     fn common<'a>(&mut self, raw: &attributes::RawAttributes<'a>) -> Common<'a> {
