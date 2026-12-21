@@ -7,8 +7,7 @@
 
 ```text
 template-auy ──▶ html-auy   (normal)
-template-auy ──▶ css-auy    (feature document)
-css-auy ───────▶ html-auy   (feature document, já existente)
+template-auy ──✗──▶ css-auy  (sem integração opcional ativa; ADR 0002)
 html-auy ──✗──▶ template-auy
 css-auy ──✗──▶ template-auy
 ```
@@ -35,11 +34,11 @@ componentes. Nenhum atributo `on*`, `<script>` inline, `<style>` ou `srcdoc` é 
 
 ## CSS
 
-- Classes em template são `CssIdent` ou `TwClass` validado pela feature `tailwind` de
-  `css-auy`.
+- Classes na view são `html_auy::Class`/`ClassList` (tokens fechados); `css-auy` não é dependência
+  da template. O composition root resolve folhas, tokens e SRI como artefatos separados.
 - A macro não interpreta declarações CSS e não emite `<style>`.
-- A camada `a11y` da folha tipada continua obrigatória e por último; o template não a
-  desliga.
+- A camada `a11y` da folha tipada continua responsabilidade do `css-auy`/consumidor; a template
+  não a desliga.
 
 ## Semântica e meios de uso
 

@@ -1,6 +1,6 @@
 # Implementação — template-auy
 
-> **Estado:** F-1…F7 implementadas e verificadas; F8 (aceite) em andamento. Contrato normativo: [`../../MODULE.md`](../../MODULE.md).
+> **Estado:** F-1…F7 implementadas e verificadas; F8 com aceite executável coberto por `repo verify --strict` e evidência humana pendente. Contrato normativo: [`../../MODULE.md`](../../MODULE.md). Decisões vigentes: [`../adr/README.md`](../adr/README.md).
 > Histórico: [`../design/`](../design/README.md). Dossiê: [`../ref/`](../ref/README.md).
 > A ordem detalhada, incluindo P0/P1 nos crates irmãos, está em
 > [`11-sequencia-implementacao.md`](11-sequencia-implementacao.md).

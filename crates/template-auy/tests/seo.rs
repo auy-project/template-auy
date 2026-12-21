@@ -63,7 +63,7 @@ fn canonical_is_transported_unchanged() {
     let href = Href::internal(path);
     let data = SeoData::new().canonical(href.clone());
     assert_eq!(data.canonical_href(), Some(&href));
-    assert!(data.alternates().is_empty());
+    assert_eq!(data.alternates(), []);
     assert_eq!(data.graph(), None);
 }
 

@@ -5,7 +5,7 @@
 > `ConfirmationResult`, as operações de aceite/recusa, o mapeamento evento→fragmento e o formulário
 > nativo com CSRF, todos com teste. Transporte, autorização, fechamento do registro no macro e
 > evidência humana continuam fora desta view.
-> **Norma:** [`../../MODULE.md`](../../MODULE.md) e `../../../AIOA-thesis/tese/`; em divergência, o
+> **Norma:** [`../../MODULE.md`](../../MODULE.md) e `MAIA-manifest/manifesto/`; em divergência, o
 > `MODULE.md` prevalece.
 > **Documento de conjunto:** `../../../FRAMEWORK/docs/design/07-integracao-ia-profunda.md` (checkout do `FRAMEWORK` fora deste repositório).
 

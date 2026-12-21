@@ -441,7 +441,7 @@ fn check_escape_expr(expr: Expr, out: &mut Vec<TemplateDiag>) {
         Position::Class => (
             DiagCode::EscapeClassInvalid,
             "Classe exige um tipo de classe.",
-            "Use `CssIdent` ou `TwClass`.",
+            "Use `Class` ou `ClassList` de html-auy.",
         ),
         _ => (
             DiagCode::EscapeTextInvalid,

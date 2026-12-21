@@ -3,9 +3,12 @@
 ## Hierarquia de fontes
 
 1. [`../MODULE.md`](../MODULE.md) — contrato normativo do módulo; prevalece em divergência.
-2. [`implementation/`](implementation/README.md) — ordem executável, gates e DoD; não cria segunda especificação.
-3. [`design/`](design/README.md) — decisões, contexto e rastreabilidade; não é autoridade de implementação.
-4. [`ref/`](ref/README.md) — corpus de referência e verificador de dossiê; evidência, não contrato.
+2. [`adr/`](adr/README.md) — decisões operacionais e de contrato vigentes.
+3. [`usage/`](usage/README.md) e [`ops/`](ops/README.md) — uso público, verificação, release e operação.
+4. [`implementation/`](implementation/README.md) — ordem executável, gates e DoD; não cria segunda especificação.
+5. [`design/`](design/README.md) — decisões históricas, contexto e rastreabilidade; não é autoridade de implementação.
+6. [`ref/`](ref/README.md) — corpus de referência e verificador de dossiê; evidência externa, não contrato.
+7. [`evidence/`](evidence/README.md) — escopo de evidência interna versus evidência humana do consumidor.
 
 ## Leitura mínima
 

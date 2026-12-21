@@ -544,19 +544,15 @@ impl Parser<'_> {
             return None;
         }
         let mut inner = Cursor::new(group.stream());
-        let key = match inner.bump() {
-            Some(TokenTree::Literal(literal)) => {
-                AssetKey::owned(unquote_literal(&literal.to_string()))
-            }
-            _ => {
-                self.error(
-                    coord,
-                    "`@asset` sem chave literal.",
-                    "Use `@asset(\"chave\", head);`.",
-                );
-                return None;
-            }
+        let Some(TokenTree::Literal(literal)) = inner.bump() else {
+            self.error(
+                coord,
+                "`@asset` sem chave literal.",
+                "Use `@asset(\"chave\", head);`.",
+            );
+            return None;
         };
+        let key = AssetKey::owned(unquote_literal(&literal.to_string()));
         if !matches!(inner.bump(), Some(TokenTree::Punct(punct)) if punct.as_char() == ',') {
             self.error(
                 coord,
@@ -565,26 +561,21 @@ impl Parser<'_> {
             );
             return None;
         }
-        let position = match inner.bump() {
-            Some(TokenTree::Ident(ident)) => match asset_position(&ident.to_string()) {
-                Some(position) => position,
-                None => {
-                    self.error(
-                        coord,
-                        "Posição de asset desconhecida.",
-                        "Use `head` ou `body_end`.",
-                    );
-                    return None;
-                }
-            },
-            _ => {
-                self.error(
-                    coord,
-                    "`@asset` sem posição.",
-                    "Use `@asset(\"chave\", head);`.",
-                );
-                return None;
-            }
+        let Some(TokenTree::Ident(ident)) = inner.bump() else {
+            self.error(
+                coord,
+                "`@asset` sem posição.",
+                "Use `@asset(\"chave\", head);`.",
+            );
+            return None;
+        };
+        let Some(position) = asset_position(&ident.to_string()) else {
+            self.error(
+                coord,
+                "Posição de asset desconhecida.",
+                "Use `head` ou `body_end`.",
+            );
+            return None;
         };
         if inner.bump().is_some() {
             self.error(

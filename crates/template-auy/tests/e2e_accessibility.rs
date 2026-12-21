@@ -9,9 +9,9 @@
 )]
 
 use html_auy::{
-    Action as FormAction, AttrVal, Autocomplete, ChoiceOption, ColorValue, CsrfToken, Field,
-    FieldName, FieldState, InputType, LUrl, Label, Lang, Method, Msg, Page, RangeValue, Regions,
-    SelectOption, ShellData, Text, View as HtmlView, audit, html,
+    Accept, Action as FormAction, AttrVal, Autocomplete, ChoiceOption, ColorValue, CsrfToken,
+    Field, FieldName, FieldState, InputType, LUrl, Label, Lang, Method, Msg, Page, RangeValue,
+    Regions, SelectOption, ShellData, Text, View as HtmlView, audit, html,
 };
 use template_auy::prelude::*;
 
@@ -148,7 +148,7 @@ fn form() -> Markup {
     let file = Field::file(
         FieldName::new("anexo"),
         M,
-        Some(AttrVal::new("image/png, application/pdf")),
+        Accept::IMAGES_AND_PDF,
         true,
         &FieldState::new(AttrVal::new("ignorado")).required(true),
     );

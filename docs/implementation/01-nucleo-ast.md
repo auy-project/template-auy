@@ -39,7 +39,7 @@ Nós imutáveis, construtores fechados:
 | `literal` | `text: &'static str` | texto estático; nenhuma interpolação dentro |
 | `element` | `name: Name`, `attrs: Vec<Attr>`, `children: Vec<Node>` | nome literal conhecido da spec |
 | `attr` | `name: AttrName`, `value: AttrValue`, `span: SpanCoord` | valor tipado ou enum literal |
-| `expr` | `ty: ExprTy`, `pos: Position`, `span: SpanCoord` | `Msg`/`Text`/`SemanticNode`/`Href`/`Alt`/`CssIdent` |
+| `expr` | `ty: ExprTy`, `pos: Position`, `span: SpanCoord` | `Msg`/`Text`/`SemanticNode`/`Href`/`Alt`/`Class` (ExprTy::CssIdent interno) |
 | `block` | `kind: BlockKind`, `bindings: Vec<Binding>`, `body: Vec<Node>`, `span` | `@if`/`@else`/`@for`/`@match` |
 | `component` | `path: ComponentPath`, `shape: ComponentShape`, `props: Vec<Prop>`, `children: Vec<Node>`, `span` | chamada Rust, sem registro dinâmico |
 | `slot` | `name: SlotName`, `children: Vec<Node>`, `span` | slot nomeado; vazio não emite wrapper |

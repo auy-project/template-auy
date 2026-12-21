@@ -38,14 +38,14 @@ dependencies = [
 
 [[package]]
 name = "css-auy"
-version = "0.2.0"
+version = "0.2.2"
 dependencies = [
  "css-auy-macros",
 ]
 
 [[package]]
 name = "css-auy-macros"
-version = "0.2.0"
+version = "0.2.2"
 dependencies = [
  "css-auy-macros-core",
  "proc-macro2",
@@ -54,7 +54,7 @@ dependencies = [
 
 [[package]]
 name = "css-auy-macros-core"
-version = "0.2.0"
+version = "0.2.2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -82,21 +82,21 @@ dependencies = [
 
 [[package]]
 name = "html-auy"
-version = "0.2.0"
+version = "0.2.3"
 dependencies = [
  "html-auy-macros",
 ]
 
 [[package]]
 name = "html-auy-macros"
-version = "0.2.0"
+version = "0.2.3"
 dependencies = [
  "html-auy-macros-core",
 ]
 
 [[package]]
 name = "html-auy-macros-core"
-version = "0.2.0"
+version = "0.2.3"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -139,7 +139,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "html-auy",
  "template-auy-macros",
@@ -157,7 +157,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy-macros"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "html-auy",
  "proc-macro2",
@@ -167,7 +167,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy-macros-core"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "proc-macro2",
  "quote",

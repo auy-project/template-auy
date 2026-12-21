@@ -1,8 +1,8 @@
 # 00 — Princípios de forma
 
 > Direção aprovada no planejamento e já prototipada em código; o aceite humano segue pendente. Toda decisão que entra aqui precisa de registro em
-> [`02-decisoes.md`](02-decisoes.md) e de uma prova ligada ao diff. Fonte de forma:
-> `../AIOA-thesis/tese/`.
+> [`../adr/`](../adr/README.md) e de uma prova ligada ao diff. Fonte de forma:
+> `MAIA-manifest/manifesto/` e `project-guidelines/` no workspace AUY.
 
 ## A frase de forma
 
@@ -29,8 +29,8 @@ compilado, não fonte interpretada em runtime; o resultado é um artefato, não 
 ## Fronteiras com a família auy
 
 ```text
-template-auy ──▶ html-auy         (emite expressões do vocabulário tipado)
-template-auy ──▶ css-auy          (opcional: classes e tokens tipados)
+template-auy ──▶ html-auy         (emite expressões do vocabulário tipado; inclui Class/ClassList)
+template-auy ──✗──▶ css-auy       (artefatos CSS resolvidos no composition root; ADR 0002)
 template-auy ──✗──▶ runtime       (nenhum interpretador na árvore de dependências)
 html-auy     ──✗──▶ template-auy  (o artefato HTML não depende da sintaxe autoral)
 ```
@@ -40,7 +40,7 @@ html-auy     ──✗──▶ template-auy  (o artefato HTML não depende da s
 1. **Um dono, um token, uma fronteira** por crate publicado.
 2. Nenhum `unsafe`; lints proíbem `unwrap`, `expect`, `panic`, indexação e aritmética não
    verificada no código de biblioteca.
-3. `no_std` + `alloc` no crate público, sem dependências normais além de `html-auy` (e `css-auy` apenas na feature `document`);
+3. `no_std` + `alloc` no crate público, sem dependências normais além de `html-auy` (CSS é resolvido fora da template; ADR 0002);
 4. Saída canônica: nenhuma ordenação dependente de `HashMap`, locale ou ordem de escrita.
 5. Toda regra é erro de compilação, teste que falha ou gate explícito. Não existe camada
    advisory.

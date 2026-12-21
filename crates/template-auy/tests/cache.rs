@@ -62,7 +62,7 @@ fn removing_every_vary_dimension_is_empty_and_idempotent() {
     let plan = CachePlan::new(CacheClass::Public, etag)
         .without_vary(VaryKey::AcceptEncoding)
         .without_vary(VaryKey::AcceptEncoding);
-    assert!(plan.vary_keys().is_empty());
+    assert_eq!(plan.vary_keys(), []);
     assert_eq!(plan.vary_header(), "");
 }
 

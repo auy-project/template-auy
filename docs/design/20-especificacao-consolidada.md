@@ -30,8 +30,9 @@ Requisito de frente: atingir ou superar, em um projeto Rust novo, os contratos o
 `template-auy-release` é ferramenta de build fora do workspace: minificação medida, compressão e
 manifesto nunca entram no caminho de request nem ganham `token` de crate publicado.
 
-Dependências: `template-auy → html-auy` (normal), `template-auy → css-auy` (feature `document`),
-nunca a inversa. Nenhuma crate pública carrega `html5ever`, sanitizador ou segundo emissor.
+Dependências: `template-auy → html-auy` (normal). `css-auy` não é dependência da template; classes
+usam `html_auy::Class` e artefatos CSS ficam no root (ADR 0002). Nunca a inversa. Nenhuma crate
+pública carrega `html5ever`, sanitizador ou segundo emissor.
 
 ## 3. Requisitos funcionais
 
@@ -47,7 +48,7 @@ nunca a inversa. Nenhuma crate pública carrega `html5ever`, sanitizador ou segu
 
 1. Texto aceita `Msg`, `Text` e `SemanticNode`; `String`/`&str` crus falham.
 2. Atributo usa `Alt`, `AttrVal`, `Href`, `LUrl`; URL arbitrária falha.
-3. Classe usa `CssIdent` ou `TwClass` validado; lista livre falha.
+3. Classe usa `html_auy::Class`/`ClassList` validado; lista livre falha. Artefatos CSS ficam em `css-auy`/root.
 4. `Raw`, `|safe`, `raw!`, `From<String>` para markup não existem na API.
 5. Nenhuma diretiva `include`, `extends` ou `import` por string; composição é chamada Rust.
 6. Nenhum nome de elemento ou atributo interpolado.
@@ -121,7 +122,7 @@ nunca a inversa. Nenhuma crate pública carrega `html5ever`, sanitizador ou segu
 3. HTML autenticado/formulário: `private, no-cache` + `ETag`; `no-store` é proibido em página navegável.
 4. Asset com hash: `public, max-age=31536000, immutable`.
 5. Partial GET é cacheável por `PartialId + contexto fechado`; partial POST não é cacheado publicamente.
-6. Minificação de HTML é opcional, no build, medida e provada equivalente por DOM/AIOA; nunca por request.
+6. Minificação de HTML é opcional, no build, medida e provada equivalente por DOM/MAIA; nunca por request.
 7. Compressão `.br`/`.gz` é no build; ofuscação de HTML foi removida do escopo.
 8. Invalidação é por escopo de módulo; nenhum `Cache::flush()` global.
 

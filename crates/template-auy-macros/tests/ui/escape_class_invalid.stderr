@@ -1,5 +1,5 @@
 error: escape.class.invalid: Classe exige um tipo de classe.
-         = hint: Use `CssIdent` ou `TwClass`.
+         = hint: Use `Class` ou `ClassList` de html-auy.
          = reproduce: cargo test -p template-auy-macros-core
  --> tests/ui/escape_class_invalid.rs:5:32
   |

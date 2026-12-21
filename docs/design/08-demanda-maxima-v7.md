@@ -113,7 +113,7 @@ request:
 - a view não faz I/O e não decide autoridade.
 
 Isso preserva ADR-001 do Maxima (determinístico, previsível, padronizado) e a regra da tese
-AIOA: contrato nomeia a operação; adaptador valida; destino autoriza.
+MAIA: contrato nomeia a operação; adaptador valida; destino autoriza.
 
 ## 6. Critérios de viabilidade para um novo projeto
 

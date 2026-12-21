@@ -1,5 +1,5 @@
 # 11 — Sequência detalhada de implementação
-> **Estado:** plano executável; nenhuma crate foi publicada e nenhum código do núcleo foi escrito.
+> **Estado:** F-1…F7 implementadas e verificadas; F8 tem o aceite executável coberto por `verify` e mantém evidência humana (navegador/AT/contraste) pendente. Nenhuma crate desta versão foi publicada ainda.
 > Contrato normativo: [`../../MODULE.md`](../../MODULE.md). Índice de fases:
 > [`README.md`](README.md). Auditoria das skills: [`10-skills.md`](10-skills.md).
 > Este documento dá a **ordem e o checklist operacional**; `00`–`09` continuam sendo a especificação
@@ -396,17 +396,18 @@ candidato.
 3. Rebaixar a candidato todo gate cuja remoção não muda diff, erro, custo ou uso.
 4. Registrar `browser.evidence`, foco, teclado, leitor de tela e contraste composto como
    `manual`/`pending` até evidência real.
-5. Atualizar `MODULE.md` com o estado implementado e publicar `0.1.0` apenas se os critérios
+5. Atualizar `MODULE.md` com o estado implementado e publicar `0.1.2` apenas se os critérios
    1–11 estiverem verdes.
 
 **Saída/gate:** `repo verify module=template-auy --strict` verde duas vezes; nenhuma promessa manual
 aprovada por gate interno.
 
-**Estado observado (2026-12-16):** aceite executável rodado 2× para workspace, clippy, MSRV,
-docs, `deny`, `audit`, `machete`, links e ferramenta de release. O `cargo package` do crate
-público e da ponte está bloqueado até `html-auy 0.2.0` existir no registry; o núcleo empacota.
-O CLI `repo` deste módulo não existe; o dossiê segue `pending` por corpus incompleto; evidência
-de navegador/AT/contraste composto permanece humana.
+**Estado observado (2026-12-21):** aceite executável rodado 2× para workspace, clippy, MSRV,
+docs, `deny`, `audit`, `machete`, links, exemplos e ferramenta de release. O núcleo empacota; a
+ordem de publicação `template-auy-macros-core → template-auy-macros → template-auy` é exercitada
+pelo workflow de release com `--dry-run`/`--locked`. O CLI `repo` existe e emite `gate-report/1`.
+O dossiê de referência depende do corpus externo `_ref/` (não versionado) e não é gate do módulo;
+evidência de navegador/AT/contraste composto permanece humana.
 
 **Rollback:** não publicar; reabrir a fase que falhou com ADR ligada ao diff.
 
@@ -437,13 +438,13 @@ teste de remoção; `manual` nunca é aprovado por gate interno.
 | F5 | `template.assets.declared`, `asset.missing`, `asset.live`, `template.third_party.isolated` | derivado | ativo em F5; `sri.external`/`cache.asset` em F6 |
 | F6 | `template.cache.metadata_only`, `cache.canonical`, `cache.partial`, `sri.external`, `cache.asset`, `seo.graph` | candidato → ativo | promovidos em F6 com golden/headers; `focus.preserved` e `a11y.field` seguem para F8 |
 | F7 | `build.deterministic`, `response.canonical`, `no.obfuscation`, `parity.dom`, `parity.bytes`, `minify.measured`, `css.sri.derived` | derivado/candidato | `build.deterministic`/`response.canonical`/`no.obfuscation` ativos; `parity.*` por ADR de rota; `minify.measured` só se perfil produzido |
-| F8 | `focus.preserved`, `a11y.field`, `browser.evidence`, `headers.complete`, `cwv.*` | manual/candidato | evidência real do consumidor; nenhum aprovado por gate interno |
+| F8 | `template.gates.measured`, `manifest.identity`, `adr.linked`, `pkg.check` | ativo | aceite executável via `repo verify --strict`; evidência de navegador/AT/contraste permanece manual do consumidor |
 
 ## 8. Pendências com dono
 
 | Pendência | Dono | Critério de fechamento |
 |---|---|---|
-| CLI `repo verify module=template-auy --strict` | ferramenta `repo` | comando existe e roda 2×; até lá, fallback `cargo test --workspace --all-features` + `repo gen --check` |
+| CLI `repo verify module=template-auy --strict` | ferramenta `repo` | concluído: comando existe, emite `gate-report/1` e roda 2×; fallback `cargo test --workspace --all-features` + `repo gen --check` |
 | Restauração de `_ref/` | consumidor do verificador | corpus conforme [`../ref/CORPUS.md`](../ref/CORPUS.md); sem ele `verify_dossier.py` fica `pending` |
 | `JsonForScript<T>` | F5 | resolvido: dado tipado/asset versionado; nenhum script executável na view |
 | Whitespace canônico | F0/F1/F2 | regra pura e golden de `<pre>`/`<textarea>` com caso negativo |

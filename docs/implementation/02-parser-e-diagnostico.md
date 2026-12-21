@@ -71,7 +71,7 @@ atributo ou ordem que aparecer em `macros/src/lib.rs` é regressão de fronteira
 | `children.invalid` | `img { p { } }` | "elemento void não aceita filhos" |
 | `escape.text.invalid` | `p { String::new() }` | "texto exige Msg/Text/SemanticNode" |
 | `escape.url.invalid` | `a href="/x"` | "URL literal livre; use Href" |
-| `escape.class.invalid` | `div class="foo bar"` | "classe exige CssIdent/TwClass" |
+| `escape.class.invalid` | `div class="foo bar"` | "classe exige Class/ClassList" |
 | `effect.present` | `@if SystemTime::now() { … }` | "relógio não é permitido na view" |
 | `api.removed` | `Raw::new("...")` | "`Raw` foi removido" |
 | `ast.version` | replay `template-ast/2` | "versão de AST desconhecida" |

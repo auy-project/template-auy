@@ -46,7 +46,7 @@ doc-valid-idents = [
   "CLDR",
   "TOML",
   "MSRV",
-  "AIOA",
+  "MAIA",
   "SSR",
   "AST",
   "CSRF",

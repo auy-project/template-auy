@@ -297,7 +297,7 @@ tabela disser “F3 + `html-auy`”, o tipo novo entra primeiro em `html-auy`; a
 |---|---|---|---|
 | Links internos/externos | `Href`, `LUrl`, `Path` registrado, R2/R7 | política fechada de `rel`, `target`, `download`, `mailto`/`tel` e fragmento de âncora | F3 + `html-auy` |
 | Tags/elementos | spec de `html-auy`, `element.known` | distinguir tag HTML de taxonomia de conteúdo; taxa é dado, não elemento | F3 |
-| Personalização avançada de elemento | `CssIdent`, `TwClass`, `AttrVal`, escada `strict → policy → dynamic` | `AttributeSet` fechado, `DataAttr` tipado, ARIA derivado e proibição explícita de `style=` | F3 + `html-auy` |
+| Personalização avançada de elemento | `Class`, `ClassList`, `AttrVal`, escada `strict → policy → dynamic` | `AttributeSet` fechado, `DataAttr` tipado, ARIA derivado e proibição explícita de `style=` | F3 + `html-auy` |
 | Vídeo e áudio | `Mime`, `Controls`, `Transcript`, `Track` com `Lang` em `html-auy` | tabela de projeção `view! → html!` e política de autoplay/muted/poster | F3 |
 | Imagem | `Src`, `Alt`, `SrcSet` ordenado | `alt` obrigatório, dimensões tipadas, `Loading`/`FetchPriority`, regra de LCP sem lazy | F3 + F5 |
 | `<picture>` com múltiplos src | `Picture`/`Source`/`SrcSet` em `html-auy` | hierarquia fechada com `Media`/`Mime` resolvidos pelo manifesto, sem URL livre | F3 |

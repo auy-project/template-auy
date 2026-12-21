@@ -7,8 +7,13 @@ readme = "../../README.md"
 license.workspace = true
 repository.workspace = true
 description = "Núcleo puro do template-auy: AST, validadores e codegen sem proc_macro."
+documentation = "https://docs.rs/template-auy-macros-core"
 keywords = ["ssr", "template", "ast", "no-std"]
 categories = ["template-engine", "no-std"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE-*", "CHANGELOG.md"]
+
+[package.metadata.docs.rs]
+all-features = true
 
 [lib]
 name = "template_auy_macros_core"

@@ -1,0 +1,89 @@
+# template-auy — pacote único de contexto para LLM
+
+## Identidade
+
+- módulo: `template-auy`; token: `view`; owner: `st-all-one`; adoção: `critical`; waivers: `[]`
+- três crates publicáveis: `template-auy-macros-core`, `template-auy-macros`, `template-auy`
+- ferramenta não publicável: `template-auy-import`; ferramenta de build fora do workspace:
+  `tools/template-auy-release`
+- dependência de runtime: `html-auy` (0.2.3); não depende de `css-auy` (ADR 0002)
+
+## Contrato em uma página
+
+`template-auy` transforma `view! { ... }` em uma expressão Rust tipada que devolve
+`html_auy::Markup`. O template é código compilado; não existe interpretador nem `render(template,
+context)`. A macro valida elemento/atributo contra a spec de `html-auy`, posição de escape, tipo
+de valor e efeitos proibidos antes do binário. O crate é `no_std + alloc`, não lê request, sessão,
+arquivo, relógio, ambiente ou rede.
+
+A superfície pública é a de `crates/template-auy/src/lib.rs`; `public.contracts` no `MODULE.md` é
+conferido por `tools/check_surface.py` (73 nomes). O prelude reexporta o vocabulário de `html-auy`
+e os tipos de contrato. CSS não é reexportado: classes usam `html_auy::Class`/`ClassList`; folhas e
+tokens ficam em `css-auy` no composition root.
+
+## Como escrever
+
+```rust
+use template_auy::prelude::*;
+
+fn card(title: &str, href: Href<'static>) -> View {
+    view! {
+        article(class=(Class::new("card"))) {
+            h1 { Text::new(title) }
+            a href=(href) { Text::new("Abrir") }
+        }
+    }
+}
+```
+
+- Texto estático/dinâmico: `Msg` ou `Text::new(&str)`; `String` cru falha.
+- URLs/classes/mídia: `Href`/`LUrl`, `Class`/`ClassList`, `Img`/`Picture`/`Video`/`Audio` de
+  `html-auy`. `Img` renderiza via `Picture::new(img).render()`.
+- Blocos Rust: `@if`, `@for`, `@match` com valores tipados; sem I/O, relógio, random, env ou path.
+- Componentes: struct + `Component`; props explícitas; filhos são `Markup`.
+- Partial: `Partial`/`PartialId`/`Swap` na mesma AST; POST mutante usa 303 por padrão.
+- Assets: `@asset("app.js", head);` na raiz; URL/hash/SRI/prioridade no root via
+  `AssetPlan`/`AssetManifest`/`SiteAssets`.
+- Cache/CSP/SEO: `CachePlan`, `CspPlan`, `Sha256`, `VaryKey`, `SeoData`, `Rendered` são metadados
+  para headers do adaptador; `CspPlan::self_only()` é default sem nonce.
+- Terceiros: `ExternalFrame` com sandbox mínimo e `TrustedMarkup` só via `RenderRegistry` com
+  `RenderPolicy` nomeada; JSON por `JsonForScript::try_graph`.
+- Operação/rota: `Operation`, `Path`, `Permission`, `ServerFn`, `PartialId` são metadados;
+  `Request`/`Response`/`Session`/`Principal`/`Router` nunca entram na view.
+
+## Fronteira de confiança
+
+A view compõe valores já resolvidos pelo composition root; autorização, CSRF, sessão, locale,
+tema e cache são decididos fora dela. Conteúdo de terceiro é hostil por padrão. CSP/ETag/Vary são
+escritos pelo adaptador, nunca pelo handler/template. Evidência humana (navegador, foco, teclado,
+leitor de tela, contraste composto) é do consumidor; o crate entrega tipos e metadados
+determinísticos.
+
+## Decisões vigentes
+
+- ADR 0001: `repo verify` emite `gate-report/1` com `claim`/`not_proven`/tempo, `--strict` bloqueia
+  `fail`/`not_verified`/`waived`; `evidence.semantic`/`agent.measure` não são gates desta
+  biblioteca sem população final (ver `docs/evidence/README.md`).
+- ADR 0002: `css-auy` fora da superfície; classes via `html_auy::Class`.
+- ADR 0003: publicação ordenada dos três crates; `include` com licenças/changelog; CI/release com
+  Cargo `--locked`, exemplos testados, dossiê externo não é gate silencioso.
+
+## Qualidade, testes e comandos
+
+- Lints: `unsafe_code = forbid`; clippy nega `unwrap_used`, `expect_used`, `panic`, indexação,
+  aritmética não verificada, casts, `HashMap`/`HashSet`, relógio, env e I/O no núcleo.
+- Provas: `crates/template-auy/tests/` (composição, canonical, cache, assets, partial, third_party,
+  e2e, client, config), `crates/template-auy-macros/tests/ui/` (diagnósticos `trybuild`),
+  `crates/template-auy-macros-core/tests/` (AST golden, escape, exaustão, parser),
+  `crates/template-auy-import/tests/` (importador legado).
+- Comandos: `cargo test --workspace --all-features --locked`,
+  `cargo check --manifest-path examples/Cargo.toml --locked`,
+  `python3 tools/check_manifest.py MODULE.md`, `python3 tools/check_surface.py`,
+  `./repo verify module=template-auy --strict`, `./repo verify --self-test`.
+
+## Limites conhecidos
+
+O dossiê em `docs/ref/` exige o corpus externo `_ref/` (não versionado) e é evidência, não gate.
+Acessibilidade real, contraste composto e comportamento em navegador/AT permanecem verificação
+humana. Desenho histórico em `docs/design/`; decisões operacionais em `docs/adr/`; operação em
+`docs/ops/`; uso detalhado em `docs/usage/`.

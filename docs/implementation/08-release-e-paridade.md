@@ -7,7 +7,7 @@
 ## Objetivo
 
 Otimizar transporte sem tocar na verdade canônica. HTML canônico é a fonte; compactação é build;
-minificação só entra quando medição mostrar ganho e equivalência DOM/AIOA for provada. Ofuscação
+minificação só entra quando medição mostrar ganho e equivalência DOM/MAIA for provada. Ofuscação
 não existe.
 
 ## Ferramenta, não quarto crate
@@ -29,7 +29,7 @@ emite artefatos versionados.
 | Perfil | Regra | Gate |
 |---|---|---|
 | `canonical` | default; bytes do golden, ETag `sha256` | `template.canonical_bytes` |
-| `minified` | opcional; só no build; equivalência DOM/AIOA provada; ETag próprio estável | `parity.dom` + `response.canonical` |
+| `minified` | opcional; só no build; equivalência DOM/MAIA provada; ETag próprio estável | `parity.dom` + `response.canonical` |
 | `compressed` | `.br`/`.gz` no build; `Vary: Accept-Encoding` no adaptador | `cache.canonical` |
 | `obfuscated` | removido do escopo (D9) | nenhum |
 
@@ -102,7 +102,7 @@ explícita; diff de manifesto sem diff de fonte é erro.
 
 - [ ] Ferramenta de release fora do workspace, sem dependência das três crates.
 - [ ] Manifesto byte-idêntico em duas execuções; sem timestamp/path/id/flutuante.
-- [ ] Perfil `minified` só com medição e equivalência DOM/AIOA anexadas; ausência de ofuscação.
+- [ ] Perfil `minified` só com medição e equivalência DOM/MAIA anexadas; ausência de ofuscação.
 - [ ] `parity` por rota, com ADR e fixtures; nenhum relaxamento de `template.canonical_bytes`.
 - [ ] Gates candidatos permanecem candidatos até ADR de rota; `response.canonical` promovido;
       `minify.measured` só ativo se o perfil `minified` for produzido e medido.

@@ -373,7 +373,7 @@ checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 
 [[package]]
 name = "html-auy"
-version = "0.2.0"
+version = "0.2.3"
 dependencies = [
  "html-auy-macros",
  "html5ever",
@@ -382,14 +382,14 @@ dependencies = [
 
 [[package]]
 name = "html-auy-macros"
-version = "0.2.0"
+version = "0.2.3"
 dependencies = [
  "html-auy-macros-core",
 ]
 
 [[package]]
 name = "html-auy-macros-core"
-version = "0.2.0"
+version = "0.2.3"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -929,7 +929,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "criterion",
  "html-auy",
@@ -940,7 +940,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy-import"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "html-auy",
  "html5ever",
@@ -953,7 +953,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy-macros"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "html-auy",
  "proc-macro2",
@@ -964,7 +964,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy-macros-core"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "proc-macro2",
  "quote",

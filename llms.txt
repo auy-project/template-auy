@@ -1,0 +1,17 @@
+# template-auy — contexto curto
+
+Biblioteca Rust `no_std + alloc` para views SSR compiladas: `view!` valida AST no build e emite
+`html_auy::Markup` + metadados determinísticos. Contrato: `MODULE.md`; uso: `USAGE.md`,
+`docs/usage/README.md`; decisões: `docs/adr/README.md`.
+
+Comandos:
+- `./repo ctx module=template-auy --brief`
+- `./repo verify module=template-auy --strict`
+- `./repo verify --self-test`
+- `cargo test --workspace --all-features --locked`
+- `cargo check --manifest-path examples/Cargo.toml --locked`
+
+Regras: sem `render(template, context)`, sem `Raw`/`|safe`, sem I/O/relógio na view; classes via
+`html_auy::Class` (sem dependência `css-auy`); terceiros via `ExternalFrame`/`RenderRegistry`;
+evidência humana (navegador/AT/contraste) é do consumidor. Release publica em ordem
+`template-auy-macros-core → template-auy-macros → template-auy`.

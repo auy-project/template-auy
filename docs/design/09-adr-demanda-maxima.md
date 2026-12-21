@@ -46,7 +46,7 @@ opção de reescrita manual "big bang" e de tradução automática de `@php`/`{!
 - **Substituir o public-v7 agora** — fora do momento do projeto; o Maxima é referência de nível,
   não backlog de migração.
 - **Parser de Blade em Rust + tradução de `@php`/`{!! !!}`** — importa o passivo que a tese
-  AIOA e a família auy eliminam: lógica opaca na view e markup cru por valor.
+  MAIA e a família auy eliminam: lógica opaca na view e markup cru por valor.
 - **Ofuscação de HTML** — degrada acessibilidade e cache sem entregar sigilo de código
   entregue ao cliente; engenharia desnecessária hoje.
 - **Minificação em runtime / resolução de assets no cliente** — quebra `ETag` determinístico,

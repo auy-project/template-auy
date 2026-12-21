@@ -46,11 +46,11 @@ fn schema() -> Schema {
     Schema::new(ELEMENTS, &[])
 }
 
-fn any_asset_key(_: &str) -> bool {
+const fn any_asset_key(_: &str) -> bool {
     true
 }
 
-fn no_asset_key(_: &str) -> bool {
+const fn no_asset_key(_: &str) -> bool {
     false
 }
 

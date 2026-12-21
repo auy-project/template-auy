@@ -64,7 +64,7 @@ sessão, relógio ou id aleatório.
 
 ### Erro compatível com middleware
 
-Todo erro da engine segue o envelope AIOA. Isso permite que middleware traduza falha em 400,
+Todo erro da engine segue o envelope MAIA. Isso permite que middleware traduza falha em 400,
 403, 422 ou 500 sem inspecionar string de erro.
 
 ## 3. Onde a engine não entra
@@ -93,7 +93,7 @@ route(Operation::CreateItem)
 ```
 
 A engine participa apenas em `.render(...)` e no contrato de `Operation`. A ordem dos
-middlewares é responsabilidade do consumidor, preferencialmente seguindo a tese AIOA:
+middlewares é responsabilidade do consumidor, preferencialmente seguindo a tese MAIA:
 
 ```text
 autenticação → CSRF/origem → validação → autorização → domínio → render → cache/headers
@@ -122,7 +122,7 @@ A otimização de borda é propriedade do **contrato de bytes**, não do roteado
 
 ## 7. Relação com decisões anteriores
 
-- AIOA: contrato nomeia a operação; adaptador valida; destino autoriza.
+- MAIA: contrato nomeia a operação; adaptador valida; destino autoriza.
 - html-auy/css-auy: o crate não é camada HTTP.
 - D14: interatividade por operação tipada e partial nomeado.
 - D15: interatividade como costura de primeira classe, mas ainda dentro da engine.

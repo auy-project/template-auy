@@ -112,7 +112,7 @@ Estes comandos são contrato de verificação futuro, não execução realizada 
 
 - Otimizações de macro, compressão e ofuscação ainda não foram medidas; não há binário nem
   benchmark neste repositório.
-- Equivalência DOM/AIOA entre canônico e minificado é requisito de gate, não prova de uso real
+- Equivalência DOM/MAIA entre canônico e minificado é requisito de gate, não prova de uso real
   por leitores de tela.
 - Estratégia de CDN/edge é do consumidor; esta engine entrega manifesto e contrato de assets,
   não configuração de infraestrutura.

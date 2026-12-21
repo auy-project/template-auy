@@ -2,7 +2,7 @@
 
 use template_auy::prelude::*;
 
-fn key(text: &'static str) -> Option<AssetKey<'static>> {
+const fn key(text: &'static str) -> Option<AssetKey<'static>> {
     AssetKey::new(text)
 }
 

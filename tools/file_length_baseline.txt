@@ -1,0 +1,10 @@
+# Dívida legada rastreada do gate size.file_length.
+# Formato: <caminho relativo à raiz> <linhas na linha de base>.
+# Qualquer arquivo não listado deve ter <= 500 linhas; arquivos listados não podem crescer
+# e saem da lista quando forem separados por responsabilidade.
+crates/template-auy-macros-core/src/parse.rs 1057
+examples/src/pages.rs 1030
+crates/template-auy-import/src/convert.rs 842
+crates/template-auy-macros-core/src/ast.rs 780
+crates/template-auy-macros-core/src/validate.rs 603
+crates/template-auy-macros-core/src/project.rs 537

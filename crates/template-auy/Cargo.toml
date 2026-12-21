@@ -7,8 +7,13 @@ readme = "../../README.md"
 license.workspace = true
 repository.workspace = true
 description = "Composição SSR compilada com AST validada e saída HTML canônica."
+documentation = "https://docs.rs/template-auy"
 keywords = ["ssr", "template", "html", "no-std", "a11y"]
 categories = ["template-engine", "web-programming", "no-std"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE-*", "CHANGELOG.md"]
+
+[package.metadata.docs.rs]
+all-features = true
 
 [lib]
 name = "template_auy"
@@ -17,11 +22,11 @@ name = "template_auy"
 workspace = true
 
 [dependencies]
-html-auy = { version = "0.2.0", path = "../../../html-auy/crates/html-auy" }
-template-auy-macros = { version = "0.1.0", path = "../template-auy-macros" }
+html-auy = { version = "0.2.3", path = "../../../html-auy/crates/html-auy" }
+template-auy-macros = { version = "0.1.2", path = "../template-auy-macros" }
 
 [dev-dependencies]
-html-auy = { version = "0.2.0", path = "../../../html-auy/crates/html-auy", features = ["audit"] }
+html-auy = { version = "0.2.3", path = "../../../html-auy/crates/html-auy", features = ["audit"] }
 sha2 = "0.10"
 trybuild = "1"
 criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }

@@ -1,7 +1,7 @@
 # 01 — Arquitetura e pipeline
 
 > Direção aprovada no planejamento. A sequência abaixo é o contrato de trabalho; a implementação deve seguir a
-> hierarquia de dependências de `../AIOA-thesis/AGENTS.md`.
+> hierarquia de dependências de `MAIA-manifest/manifesto/` e `project-guidelines/`.
 
 ## Três crates
 
@@ -77,7 +77,7 @@ Nenhuma saída reconstrói a regra; cada uma chama o mesmo `walk()`.
 | texto | `Msg`, `Text`, `SemanticNode` | `html-auy` escolhe escape |
 | atributo | `Href`, `Src`, `Alt`, `Class`, `AttrVal` | tipo carrega regra de escape |
 | URL | `LUrl`/`Href` validado | rota literal é validada na macro |
-| classe | `CssIdent`/`TwClass` | `css-auy` fechado; string crua não compila |
+| classe | `Class`/`ClassList`/`ClassToken` | `html-auy` fechado; string crua não compila; CSS fora da template (ADR 0002) |
 | markup | tipo explícito de componente | nenhum `Raw`/`\|safe`/equivalente |
 
 ## Flexibilidade controlada

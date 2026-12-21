@@ -60,7 +60,7 @@ que o autor escreveu.
 
 O golden do gerador é normalizado: sem caminhos absolutos, timestamps, ids aleatórios ou
 nomes de variáveis gerados a partir de contador não estável. Nomes sintéticos seguem ordem
-de traversada da AST, nunca `HashMap`. O sidecar segue o formato `golden.meta/1` da tese AIOA.
+de traversada da AST, nunca `HashMap`. O sidecar segue o formato `golden.meta/1` da tese MAIA.
 
 ## Prova planejada
 

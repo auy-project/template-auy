@@ -15,7 +15,7 @@ paralelo de acessibilidade. Se uma forma nativa faltar, esta fase falha antes de
 | Forma | Tipo/contrato | Rejeição |
 |---|---|---|
 | Elemento | nome literal da spec de `html-auy` | nome interpolado, elemento customizado sem registro |
-| Atributo calculado | `(expr)` com `Href`, `Src`, `Alt`, `AttrVal`, `CssIdent` | `String`, `&str`, URL arbitrária |
+| Atributo calculado | `(expr)` com `Href`, `Src`, `Alt`, `AttrVal`, `Class` | `String`, `&str`, URL arbitrária |
 | Atributo enumerado | `"post"`, `"module"` quando a spec declara enum | literal fora do enum |
 | Texto | `Msg`, `Text`, `SemanticNode` | `String`, `Display` livre |
 | Fluxo | `@if`, `@else if`, `@else`, `@for`, `@match` | `while`, `loop`, `await`, I/O |
@@ -110,7 +110,7 @@ lista de artigos com `ArticleCard props(title: title, href: href)`, condicional 
 ## DoD
 
 - [ ] Caso de uso de aceite compila e gera golden estável duas vezes.
-- [ ] `Msg`, `Text`, `SemanticNode`, `Href`, `Alt`, `CssIdent`, `Field`, `Label` e `FocusRegion`
+- [ ] `Msg`, `Text`, `SemanticNode`, `Href`, `Alt`, `Class`, `Field`, `Label` e `FocusRegion`
       são os únicos caminhos de interpolação e campo.
 - [ ] `Page`/`Shell` continuam fora da macro; nenhum documento é emitido por `view!`.
 - [ ] Configuração muda só dados; nenhuma feature muda API ou estrutura compilada.

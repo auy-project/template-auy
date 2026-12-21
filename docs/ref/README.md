@@ -12,7 +12,8 @@ descrevem mecanismos observados no código, não recomendações isoladas:
   teste de suficiência e orçamento da spec.
 - [`92-sintese.md`](92-sintese.md) — eixos 1–6 e matriz final de adoção, ligando o dossiê ao `docs/design/`.
 - [`MAXIMA-AUDIT.md`](MAXIMA-AUDIT.md) — contagens reproduzíveis do checkout public-v7 que originou a demanda.
-Verificação mecânica, da raiz do repositório:
+Verificação mecânica (evidência externa; não é gate de contrato do módulo
+nem roda no CI sem o corpus `_ref/`), da raiz do repositório:
 
 ```bash
 python3 docs/ref/verify_dossier.py

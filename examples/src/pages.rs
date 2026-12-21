@@ -8,8 +8,8 @@ use html_auy::{
     Action as FormAction, AttrVal, Caption, CrossOrigin, DataCell, Decoding, ExternalUrl,
     FetchPriority, Field, FieldName, FieldState, HeaderCell, HeightPx, Href, Id, Img, Integrity,
     JsonForScript, JsonGraph, JsonGraphError, LUrl, Label, Lang, Markup, Msg, Page, Phrasing,
-    Regions, Render, Row, ShellData, Src, Table, TableBody, TableHead, Text, View as HtmlView,
-    WidthPx, html,
+    Picture, Regions, Render, Row, ShellData, Src, Table, TableBody, TableHead, Text,
+    View as HtmlView, WidthPx, html,
 };
 use template_auy::prelude::*;
 use template_auy::{
@@ -821,15 +821,17 @@ pub fn integration() -> String {
             .map(|frame| frame.sandbox(Sandbox::empty()).render())
     });
     let img = Src::parse("/hero.png").map(|src| {
-        Img::new(
-            src,
-            html_auy::Alt::new("Frota").expect("alt"),
-            WidthPx::new(640),
-            HeightPx::new(360),
+        Picture::new(
+            Img::new(
+                src,
+                html_auy::Alt::new("Frota").expect("alt"),
+                WidthPx::new(640),
+                HeightPx::new(360),
+            )
+            .lazy()
+            .decoding(Decoding::Async)
+            .fetchpriority(FetchPriority::Low),
         )
-        .lazy()
-        .decoding(Decoding::Async)
-        .fetchpriority(FetchPriority::Low)
         .render()
     });
     let external = ExternalUrl::parse("https://example.com").map(|url| {

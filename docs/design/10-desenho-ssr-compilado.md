@@ -1,6 +1,6 @@
 # 10 — Desenho adotado: SSR gate compilado
 
-> Este documento consolida o desenho respondido após a leitura do AIOA, html-auy, css-auy,
+> Este documento consolida o desenho respondido após a leitura do MAIA, html-auy, css-auy,
 > do corpus de engines e da demanda do Maxima v7. Não é implementação; é o contrato que o
 > primeiro protótipo precisa satisfazer.
 

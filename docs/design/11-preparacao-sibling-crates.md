@@ -1,15 +1,17 @@
 # 11 — Preparação dos crates irmãos
 
-> **Status:** inventário verificado em 2026-12-15. Esta é a fonte de verdade para o que já existe em
-> `html-auy`/`css-auy` e para o que ainda precisa mudar **neles** antes de virar projeção na template.
-> A ordem executável está em
+> **Status:** inventário histórico verificado em 2026-12-15; decisão vigente em
+> [`../adr/0002-css-fora-da-superficie.md`](../adr/0002-css-fora-da-superficie.md): a template não
+> depende de `css-auy` e usa apenas `html_auy::Class`/`ClassList`. O único crate irmão usado na
+> projeção é `html-auy`. A ordem executável está em
 > [`../implementation/11-sequencia-implementacao.md`](../implementation/11-sequencia-implementacao.md).
 
 ## 1. Princípio
 
-`template-auy` não reimplementa `Asset`, `Assets`, `Markup`, `Page`, `Field`, `Href`, `Img`, `Track`,
-`CssIdent`, `TwClass` ou `LayerOrder`. Se uma forma nova for necessária, a decisão e o teste começam
-no crate dono; a template só ganha uma projeção na AST.
+`template-auy` não reimplementa `Asset`, `Assets`, `Markup`, `Page`, `Field`, `Href`, `Img`, `Track`
+ou `Class`. Se uma forma nova for necessária, a decisão e o teste começam no crate dono; a template
+só ganha uma projeção na AST. `CssIdent`/`TwClass`/`LayerOrder` pertencem ao `css-auy` e não são
+reexportados como contrato da template (ADR 0002).
 
 A escada de rigor permanece:
 

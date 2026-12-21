@@ -36,7 +36,7 @@ crates/template-auy/tests/snapshots/*.golden        # AST + código normalizado 
 ## Ordem canônica
 
 1. Atributos: ordem da spec de `html-auy`, não ordem de escrita no template.
-2. Classes: ordem estável de `CssIdent`/`TwClass`, deduplicadas pelo tipo.
+2. Classes: ordem estável de `Class`/`ClassList`, deduplicadas pelo tipo.
 3. Assets: ordem do `AssetPlan::strict()`, deduplicada por `AssetKey`.
 4. Slots: ordem de declaração do shell; slot vazio não emite wrapper.
 5. `@for`: ordem do iterador; nenhuma ordenação implícita.

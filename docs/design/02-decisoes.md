@@ -1,6 +1,8 @@
-# 02 — Decisões
+# 02 — Decisões históricas
 
-> Registro vivo. Uma decisão nova substitui a antiga; a entrada anterior não é editada.
+> Registro histórico D1…D20 do desenho. Decisões novas e gates vigentes ficam em
+> [`../adr/README.md`](../adr/README.md); em divergência, `MODULE.md` e a ADR vigente prevalecem.
+> Uma decisão nova não reescreve a entrada histórica.
 > Formato: **D**ecisão, **C**ontexto, **A**lternativas, **C**onsequências, **R**evisitar.
 > Status: protótipo executável; decisões revisadas contra o código e o aceite humano pendente.
 
@@ -22,7 +24,7 @@
 
 - **Status:** aceita como direção (depende de protótipo para virar contrato de código).
 - **Decisão:** a engine gera código Rust e não possui caminho de `render()` em runtime.
-- **Contexto:** AIOA e a família auy tratam artefato como contrato; runtime de template
+- **Contexto:** MAIA e a família auy tratam artefato como contrato; runtime de template
   introduz dados dinâmicos, erro tardio e dependência extra.
 - **Alternativas:** AST interpretada como Jinja/Tera (rejeitada: erro e escape tardios);
   híbrido com cache (rejeitado: dois caminhos para a mesma verdade).
@@ -107,7 +109,7 @@ engine quando aplicável, no texto da decisão, antes de sair do status `propost
 
 - **Status:** aceita como direção (depende de protótipo e medição).
 - **Decisão:** HTML canônico é a verdade; compressão no build sempre, minificação estável apenas
-  quando medição mostrar ganho e equivalência DOM/AIOA for provada. Nenhuma minificação acontece
+  quando medição mostrar ganho e equivalência DOM/MAIA for provada. Nenhuma minificação acontece
   em runtime.
 - **Contexto:** `html-auy` proíbe minificação em runtime por `ETag` instável e perda de depuração;
   ADR-022 do Maxima também a descarta (bug histórico com comentários `//`) e confia em

@@ -1,0 +1,12 @@
+# Normalização de finais de linha para texto
+* text=auto eol=lf
+*.rs text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.lock text eol=lf
+*.stderr text eol=lf

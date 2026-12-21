@@ -135,7 +135,7 @@ strip = "symbols"
 | `supply-chain` | `cargo deny check`, `cargo audit`, `cargo machete` | licença, advisory, dependência morta |
 | `miri` | `cargo +nightly miri test -p template-auy-macros-core` | UB no núcleo puro |
 | `fuzz` | `cargo +nightly fuzz run parser` (smoke 30 s) | `TokenStream` adverso causando pânico |
-| `docs` | `python3 docs/ref/verify_dossier.py` e `python3 tools/check_links.py` | citação pinada, link quebrado |
+| `check` | `python3 tools/check_links.py`, `python3 tools/check_manifest.py MODULE.md`, `python3 tools/check_surface.py`, `./repo verify --strict` | link quebrado, contrato/superfície divergentes, gates MAIA |
 
 ## Política de exceção
 

@@ -1,0 +1,41 @@
+# Corpus bilíngue: documentação normativa em pt-BR, material de agente em inglês.
+# O dicionário do typos é inglês; o corpus em pt-BR fica fora do dicionário e o material
+# técnico em inglês/configurações é verificado.
+[files]
+extend-exclude = [
+  "target", "**/target", "Cargo.lock", "examples/Cargo.lock", "_ref", ".knudge",
+  "docs", "README.md", "MODULE.md", "USAGE.md", "SKILL.md", "CHANGELOG.md", "llms.txt", "llms-full.txt",
+  "repo", "tools", "examples", "assets", "crates",
+  "clippy.toml", "deny.toml", "rustfmt.toml", "rust-toolchain.toml", "sonar-project.properties",
+]
+
+[default]
+locale = "en"
+extend-ignore-identifiers-re = ["^[A-Za-z]+_[a-z].*$"]
+
+[default.extend-words]
+auy = "auy"
+maia = "maia"
+html = "html"
+css = "css"
+ssr = "ssr"
+a11y = "a11y"
+oklch = "oklch"
+rfc = "rfc"
+utf = "utf"
+srcdoc = "srcdoc"
+srcset = "srcset"
+aria = "aria"
+html5ever = "html5ever"
+markup5ever = "markup5ever"
+rustc = "rustc"
+rustdoc = "rustdoc"
+rustfmt = "rustfmt"
+clippy = "clippy"
+codegen = "codegen"
+noopener = "noopener"
+noreferrer = "noreferrer"
+autocomplete = "autocomplete"
+autofill = "autofill"
+no_std = "no_std"
+trybuild = "trybuild"

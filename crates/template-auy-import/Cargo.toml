@@ -12,8 +12,8 @@ publish = false
 workspace = true
 
 [dependencies]
-html-auy = { version = "0.2.0", path = "../../../html-auy/crates/html-auy" }
-template-auy = { version = "0.1.0", path = "../template-auy" }
+html-auy = { version = "0.2.3", path = "../../../html-auy/crates/html-auy" }
+template-auy = { version = "0.1.2", path = "../template-auy" }
 html5ever = "0.27"
 markup5ever_rcdom = "0.3"
 tendril = "0.4"

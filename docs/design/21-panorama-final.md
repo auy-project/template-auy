@@ -88,7 +88,7 @@ Conteúdo hostil entra por `ExternalFrame` com iframe estrito. Quando precisa pa
 | Autoria | projeto consumidor | componentes/páginas Rust | I/O na view |
 | Núcleo | `template-auy-macros-core` | AST, validação, codegen | `proc_macro`, I/O, manifesto |
 | Ponte | `template-auy-macros` | `view!` com span | regra de linguagem |
-| Contrato | `template-auy` | projeta tipos de `html-auy`/`css-auy`; reexport em `prelude`, `no_std + alloc` | framework HTTP, posse dos tipos de domínio |
+| Contrato | `template-auy` | projeta tipos de `html-auy`; reexport em `prelude`, `no_std + alloc`; CSS no root (ADR 0002) | framework HTTP, posse dos tipos de domínio |
 | Release | ferramenta de build | minificação medida, `.br/.gz`, manifesto | minificar por request |
 | Consumidor | adaptador HTTP | middleware, rota, headers, CDN | escrever HTML na view |
 
@@ -97,7 +97,7 @@ Crates e direção:
 ```text
 template-auy-macros-core ← template-auy-macros ← template-auy
 template-auy → html-auy
-template-auy → css-auy (feature document)
+template-auy ↛ css-auy (artefatos CSS no root; ADR 0002)
 html-auy/css-auy ↛ template-auy
 ```
 

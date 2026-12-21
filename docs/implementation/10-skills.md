@@ -116,7 +116,7 @@ novo tipo ou regra, o dono é:
 | Campo, `autocomplete`, restrição nativa, `pattern`, `label` | `html-auy` | projeta `Field`/`FieldState`/`InputType`/`Autocomplete` |
 | Imagem, `picture`, `srcset`, vídeo, áudio, `track`, legenda | `html-auy` | declara `AssetKey` e escolhe posição; não cria tipo de mídia |
 | Documento base, skip link, região viva, `id` | `html-auy`/`Page` | garante que a view chama o shell; não reescreve `<html>` |
-| Tokens, `@layer`, folha `a11y`, SRI de CSS, CSS crítico | `css-auy` | passa `CssIdent`/`TwClass` ou `AssetKey` |
+| Tokens, `@layer`, folha `a11y`, SRI de CSS, CSS crítico | `css-auy` | passa `Class`/`ClassList` ou `AssetKey` |
 | Escape, ordem de atributos, semântica | `html-auy` | consome os tipos; nunca reimplementa |
 
 Se alguma dessas crates não tiver o tipo necessário, a mudança começa nela — spec, tipo, validador,
