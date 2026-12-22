@@ -79,7 +79,7 @@ pelo pipeline normal do consumidor; hash no nome de asset é versionamento, não
 |---|---|---|
 | asset com hash no nome | `public, max-age=31536000, immutable` | o nome muda com o conteúdo; `html-auy` 09 §2.1 |
 | HTML público | `public, no-cache` + `ETag sha256` | revalida barato; `304` estável |
-| HTML autenticado/formulário | `private, no-cache` + `ETag` | revalidação privada; `no-store` proibido em página navegável porque mata `bfcache` |
+| HTML autenticado/formulário | `private, no-cache` + `ETag` | revalidação privada; `no-store` proibido em página navegável porque mata `bfcache`; resposta de upload/segredo efêmero usa `CacheClass::NoStore` (sem `304`) |
 | `/sw.js`, `/manifest.webmanifest` | URL fixa, `no-cache` + `ETag` | protocolo exige URL estável |
 | fragmento de swap | herda política da página de origem | não inventa regime novo |
 

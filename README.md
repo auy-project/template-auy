@@ -1,6 +1,6 @@
 # template-auy
 
-> **Estado:** versão 0.2.0; o contrato está em [`MODULE.md`](MODULE.md) e o uso em
+> **Estado:** versão 0.3.0; o contrato está em [`MODULE.md`](MODULE.md) e o uso em
 > [`USAGE.md`](USAGE.md). A sequência de implementação e o aceite executável estão em
 > [`docs/implementation/`](docs/implementation/README.md).
 
@@ -21,8 +21,8 @@ adaptador HTTP. O template é código-fonte; não existe `render(template, conte
 
 ## Estado atual
 
-Versão 0.2.0 com aceite interno coberto por `./repo verify module=template-auy --strict`. A
-publicação dos três crates é feita em ordem pelo workflow de release a partir da tag `v0.2.0`,
+Versão 0.3.0 com aceite interno coberto por `./repo verify module=template-auy --strict`. A
+publicação dos três crates é feita em ordem pelo workflow de release a partir da tag `v0.3.0`,
 `template-auy-macros-core → template-auy-macros → template-auy`; o importador de legado e a
 ferramenta de build não são publicados. Evidência de navegador real, leitor de tela e contraste
 composto é manual e pertence ao consumidor.
@@ -64,7 +64,7 @@ que permite span do autor, golden de código gerado e bytes canônicos.
 
 O workspace fixa pin `1.100`, MSRV `1.92`, `resolver = "3"`, `unsafe_code = "forbid"` e
 `clippy.toml`/`rustfmt.toml`/`deny.toml` equivalentes aos de
-[`html-auy`](https://github.com/st-all-one/html-auy). Format, clippy com
+[`html-auy`](https://github.com/auy-project/html-auy). Format, clippy com
 `-D warnings`, testes, `deny`, `audit`, docs e MSRV rodam no CI. Gate novo entra com sinal,
 medição, ADR e teste de remoção; até lá ele é candidato, nunca obrigatório em `verify`.
 
@@ -74,7 +74,7 @@ continua disponível: `cargo test --workspace --all-features --locked` mais
 
 ## Limites
 
-A versão 0.2.0 está implementada e verificada pelos gates internos; a publicação dos três crates
+A versão 0.3.0 está implementada e verificada pelos gates internos; a publicação dos três crates
 (`template-auy-macros-core → template-auy-macros → template-auy`) é feita pelo release quando a
 tag correspondente for criada. Comparações com outras engines descrevem mecanismos lidos no
 dossiê, não desempenho de campo. Conformidade de A11y, teclado, leitor de tela e resistência a

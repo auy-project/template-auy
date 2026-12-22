@@ -14,6 +14,8 @@ pub enum CacheClass {
     PartialGet,
     /// Mutação: sem cache público; `303` por padrão.
     Mutation,
+    /// Resposta que não pode ser armazenada em cache algum (upload, segredo efêmero).
+    NoStore,
 }
 
 impl CacheClass {
@@ -23,14 +25,14 @@ impl CacheClass {
         match self {
             Self::Public | Self::PartialGet => "public, no-cache",
             Self::Private => "private, no-cache",
-            Self::Mutation => "no-store",
+            Self::Mutation | Self::NoStore => "no-store",
         }
     }
 
     /// `true` quando a resposta pode usar `304`.
     #[must_use]
     pub const fn allows_304(self) -> bool {
-        !matches!(self, Self::Mutation)
+        !matches!(self, Self::Mutation | Self::NoStore)
     }
 }
 

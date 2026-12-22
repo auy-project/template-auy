@@ -94,6 +94,7 @@ public:
     - ThirdPartyError
     - Trigger
     - TrustedMarkup
+    - UploadMethod
     - VaryKey
     - view
     - View
@@ -187,7 +188,7 @@ invariants:
 
 # Composição SSR compilada
 
-> **Estado:** versão 0.2.0; publicação pelo release (tag `v0.2.0`), sem publicar importador nem
+> **Estado:** versão 0.3.0; publicação pelo release (tag `v0.3.0`), sem publicar importador nem
 > ferramenta de build. Sinal: `repo verify module=template-auy --strict`. Evidência de
 > navegador/leitor de tela/contraste é `manual`/`pending`. Sequência em
 > [`docs/implementation/`](docs/implementation/README.md); este arquivo é o contrato; histórico em
@@ -235,11 +236,11 @@ expressão no cliente. Reutilização é composição Rust. Exemplo:
 - Nova forma de autoria: ADR ligada ao diff, caso `trybuild`, golden e invariant em `invariants`.
 - Nova política de CSP/cache: muda `CachePlan`/metadados no root, com ADR e população afetada.
 - Novo tipo de link/mídia/campo/semântica: muda `html-auy`; a template só projeta o tipo da AST. Ver
-  [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](https://github.com/st-all-one/html-auy/blob/main/docs/design/20-fronteira-de-aplicacao.md).
+  [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](https://github.com/auy-project/html-auy/blob/main/docs/design/20-fronteira-de-aplicacao.md).
 - Novo token/regra/folha CSS: muda `css-auy`; a template não depende dele, não reexporta
   `CssIdent`/`TwClass` e usa `html_auy::Class`/`ClassList` (ADR 0002); integração futura exige ADR,
   feature explícita e golden. Ver
-  [`css-auy/docs/design/10-integracoes.md`](https://github.com/st-all-one/css-auy/blob/main/docs/design/10-integracoes.md).
+  [`css-auy/docs/design/10-integracoes.md`](https://github.com/auy-project/css-auy/blob/main/docs/design/10-integracoes.md).
 - Novo gate: preencher a matriz de [`docs/implementation/00-rigor-e-gates.md`](docs/implementation/00-rigor-e-gates.md) antes de entrar em `verify`.
 - Novo crate: são três (`macros-core`, `macros`, `template-auy`); release é ferramenta de build fora do workspace.
 

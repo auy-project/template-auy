@@ -10,10 +10,11 @@ pub use crate::{
     ParityReport, Partial, PartialId, PartialResponse, Path, Permission, RenderPolicy,
     RenderRegistry, Rendered, Sandbox, SandboxToken, SeoData, ServerFn, Sha256, SiteAssets,
     StrictPlan, SubmitKey, Swap, TemplatePage, TemplatePageError, ThirdPartyError, Trigger,
-    TrustedMarkup, VaryKey, View, compare_bytes, compare_dom, confirmation_form,
+    TrustedMarkup, UploadMethod, VaryKey, View, compare_bytes, compare_dom, confirmation_form,
 };
 pub use html_auy::{
-    Alt, AttrVal, Audio, Autocomplete, Class, Controls, ExternalUrl, Field, FieldName, FieldState,
-    HeightPx, Href, Img, InputType, JsonForScript, Label, Lang, Loading, Markup, Msg, Picture,
-    ProjectionKind, Render, SemanticNode, Source, Text, Track, Video, html,
+    Accept, Alt, AttrVal, Audio, Autocomplete, Class, Controls, ExternalUrl, Field, FieldName,
+    FieldState, HeightPx, Href, Img, InputType, JsonForScript, Label, Lang, Loading, Markup,
+    MediaSource, Mime, Msg, Picture, ProjectionKind, Render, SemanticNode, Source, Text, Track,
+    Video, html,
 };

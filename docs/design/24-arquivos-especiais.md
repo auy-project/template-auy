@@ -19,7 +19,7 @@ metadados determinísticos ao adaptador. A divisão completa:
 | Quem resolve o valor tipado e monta `Rendered`? | `template-auy` |
 
 O documento irmão no router é
-[`router-auy/docs/design/09-arquivos-especiais.md`](https://github.com/st-all-one/router-auy/blob/main/docs/design/09-arquivos-especiais.md).
+[`router-auy/docs/design/09-arquivos-especiais.md`](https://github.com/auy-project/router-auy/blob/main/docs/design/09-arquivos-especiais.md).
 
 ## 2. O que já existe hoje
 
@@ -44,7 +44,7 @@ precisa de uma regra: nenhum path especial aparece como literal na AST ou no có
 
 1. **Valor tipado, nunca string de path.** `"/llms.txt"` não existe em template, view ou exemplo.
    O caminho chega como tipo do router pelo root (`router_auy::SpecialPath` →
-   `html_auy::LUrl`/`Href`, a mesma ponte de [`01-root-auy`](https://github.com/st-all-one/router-auy/blob/main/docs/integration/01-root-auy.md)).
+   `html_auy::LUrl`/`Href`, a mesma ponte de [`01-root-auy`](https://github.com/auy-project/router-auy/blob/main/docs/integration/01-root-auy.md)).
 2. **Documento completo, não fragmento.** Referências de `<head>` só existem em `Page`; um partial
    nunca carrega `link`/`meta` de identidade do site.
 3. **Canonical vem da rota, não do request.** `Request`, `Host` e `Session` não entram na view

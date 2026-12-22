@@ -5,7 +5,7 @@ description: >
   typed HTML values from html-auy, deterministic meta for adapters, assets/cache/SEO,
   partials, third-party isolation, and MAIA gate verification.
 category: rust
-version: "0.2.0"
+version: "0.3.0"
 tags: [rust, ssr, template, html]
 license: "MIT OR Apache-2.0"
 ---
@@ -107,7 +107,8 @@ para JSON em script. Nunca interpole markup cru.
 ## Armadilhas comuns
 
 - `Img` não tem `render` público direto: use `Picture::new(img).render()`.
-- `Field::file` aceita `html_auy::Accept` (ex.: `Accept::IMAGES_AND_PDF`), não `Some(AttrVal)`.
+- `Field::file` aceita `Accept` (ex.: `Accept::ALL`, `Accept::IMAGES_AND_PDF`), não `Some(AttrVal)`.
+- Upload usa `Form::upload`/`upload_with_submit` com `UploadMethod::{Post, Put, Patch}(token)`; `GET`/`DELETE` não compilam. Resposta de upload/segredo efêmero usa `CacheClass::NoStore` (`no-store`, sem `304`).
 - `Class::of` recebe `&[T]` onde `T: html_auy::ClassToken`; para constante use `Class::new`.
 - Região de `TemplatePage` é `View`, não `Markup` nem `String`; o plano de assets precisa ser
   `AssetPlan<StrictPlan>`. `h1_count` conta apenas `h1` literais da AST; componentes dinâmicos

@@ -15,11 +15,11 @@ members = [
 resolver = "3"
 
 [workspace.package]
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.92"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/st-all-one/template-auy"
+repository = "https://github.com/auy-project/template-auy"
 
 # Níveis (deny/warn) ficam aqui; valores (limiares, allowlists) ficam em `clippy.toml`.
 # Cada crate precisa de `[lints] workspace = true`, senão o gate vira ficção.

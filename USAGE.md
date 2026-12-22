@@ -39,9 +39,9 @@ fn page(title: &str) -> View {
 | Fragmento | `Partial`, `PartialId`, `Swap`, `PartialResponse` | mesma AST para documento e fragmento |
 | Assets | `AssetKey`, `AssetPlan`, `AssetPolicy`, `AssetManifest`, `SiteAssets` | declaração na view; resolução no root |
 | Página | `TemplatePage`, `TemplatePageError` | compõe main + regiões tipadas e delega bytes ao `Page` |
-| Cache/CSP/SEO | `CachePlan`, `CspPlan`, `Sha256`, `VaryKey`, `Rendered`, `SeoData` | metadados para headers do adaptador |
+| Cache/CSP/SEO | `CachePlan`, `CacheClass` (`NoStore` para upload), `CspPlan`, `Sha256`, `VaryKey`, `Rendered`, `SeoData` | metadados para headers do adaptador |
 | Terceiros/JSON | `ExternalFrame`, `RenderRegistry`, `TrustedMarkup`, `JsonForScript` | isolamento de conteúdo hostil |
-| Agente/forms | `AgentFragment`, `AgentStreamEvent`, `Form`, `CsrfField` | partials e formulários tipados |
+| Agente/forms | `AgentFragment`, `AgentStreamEvent`, `Form`, `CsrfField`, `UploadMethod` | partials, formulários e upload multipart tipados |
 
 ## Composição de página
 

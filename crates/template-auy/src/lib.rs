@@ -35,7 +35,7 @@ pub use asset::{
 };
 pub use cache::{CacheClass, CachePlan, CspPlan, CspSource, Sha256, VaryKey};
 pub use component::Component;
-pub use form::{CsrfField, CsrfToken, Form, Method, SubmitKey};
+pub use form::{CsrfField, CsrfToken, Form, Method, SubmitKey, UploadMethod};
 pub use interaction::{Action, Operation, Path, Permission, ServerFn};
 pub use metadata::{AssetMeta, AssetPosition, OperationMeta, View};
 pub use page::{TemplatePage, TemplatePageError};

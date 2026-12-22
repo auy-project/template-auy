@@ -20,7 +20,7 @@ escreve `Cache-Control`, `CSP` ou `Vary` como texto.
 
 | Tipo | Valores | Header derivado |
 |---|---|---|
-| `CacheClass` | `Public`/`PartialGet` → `public, no-cache`; `Private` → `private, no-cache`; `Mutation` → `no-store` | `Cache-Control` |
+| `CacheClass` | `Public`/`PartialGet` → `public, no-cache`; `Private` → `private, no-cache`; `Mutation`/`NoStore` → `no-store` | `Cache-Control` |
 | `VaryKey` | `AcceptEncoding`, `ConfigVersion`, `Locale`, `Theme`, `Contrast`, `Motion`, `TextScale` | `Vary` |
 | `CachePlan` | classe + `Sha256` + `Vec<VaryKey>` + `CspPlan` | `ETag`, `Vary`, CSP |
 | `CspPlan` | `script-src`, `style-src`, `object-src`, `base-uri` | `Content-Security-Policy` |
@@ -36,6 +36,7 @@ não existe dimensão arbitrária, `User-Agent` ou `Vary: *`.
 | `CacheClass::Public` | `Cache-Control: public, no-cache` | router | passa; CDN pode aplicar `s-maxage` |
 | `CacheClass::Private` | `private, no-cache` | router | não cachear |
 | `CacheClass::Mutation` | `no-store` | router | não cachear |
+| `CacheClass::NoStore` | `no-store` | router | upload/segredo efêmero; nunca `304` |
 | `CacheClass::PartialGet` | `public, no-cache` | router | fragmento GET; contexto fechado no `Vary` |
 | `Sha256` dos bytes | `ETag` | router | passa; `304` antes do handler |
 | `VaryKey::AcceptEncoding` | `Vary: Accept-Encoding` | router | só se a origem varia o encoding |
@@ -69,7 +70,7 @@ não existe dimensão arbitrária, `User-Agent` ou `Vary: *`.
 | Garantia | Regra | Teste |
 |---|---|---|
 | `vary.closed_set` | `Vary` só aceita `VaryKey`; o header é determinístico e sem repetição | `tests/cache.rs::classes_derive_cache_control_and_304`, `::vary_is_sorted_unique` |
-| `cache.class_mapping` | cada classe mapeia para um único `Cache-Control`; mutação não usa 304 | `tests/cache.rs::classes_derive_cache_control_and_304` |
+| `cache.class_mapping` | cada classe mapeia para um único `Cache-Control`; mutação/upload não usam 304 | `tests/cache.rs::classes_derive_cache_control_and_304` |
 | `csp.default_static` | o default é `'self'` sem nonce | `tests/cache.rs::csp_has_no_nonce` |
 | `vary.single_owner` | a dimensão `Accept-Encoding` pode ser removida quando o Caddy comprime | `tests/cache.rs::without_vary_removes_only_the_named_dimension`, `::removing_every_vary_dimension_is_empty_and_idempotent` |
 

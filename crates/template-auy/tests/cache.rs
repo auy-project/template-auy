@@ -17,6 +17,19 @@ fn classes_derive_cache_control_and_304() {
     assert_eq!(CacheClass::PartialGet.cache_control(), "public, no-cache");
     assert_eq!(CacheClass::Mutation.cache_control(), "no-store");
     assert!(!CacheClass::Mutation.allows_304());
+    assert_eq!(CacheClass::NoStore.cache_control(), "no-store");
+    assert!(!CacheClass::NoStore.allows_304());
+}
+
+#[test]
+fn no_store_plan_remains_no_store_with_any_etag() {
+    let Some(etag) = Sha256::parse(HASH) else {
+        return;
+    };
+    let plan = CachePlan::new(CacheClass::NoStore, etag);
+    assert_eq!(plan.class(), CacheClass::NoStore);
+    assert_eq!(plan.class().cache_control(), "no-store");
+    assert!(!plan.class().allows_304());
 }
 
 #[test]

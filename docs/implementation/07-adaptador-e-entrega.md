@@ -14,7 +14,7 @@ Nenhum handler decide.header por texto livre e nenhum `HtmlResponse` público ap
 
 ```rust
 pub struct CachePlan {
-    pub class: CacheClass,          // Public | Private | PartialGet | Mutation
+    pub class: CacheClass,          // Public | Private | PartialGet | Mutation | NoStore
     pub etag: Sha256,               // sha256 dos bytes canônicos
     pub vary: &'static [VaryKey],   // Accept-Encoding + dimensões fechadas do root, inclusive config_version
     pub csp: CspPlan,               // estática; sem nonce
@@ -39,6 +39,7 @@ pub struct Rendered {
 | `Private` | `private, no-cache`, `ETag` | autenticado/formulário; `no-store` proibido em página navegável |
 | `PartialGet` | cacheável por `PartialId + contexto fechado` | `Vary` restrito; POST não é cacheado publicamente |
 | `Mutation` | `303` por padrão; sem cache público | CSRF/autorização decididas antes da view |
+| `NoStore` | `Cache-Control: no-store`; sem `304` | upload/segredo efêmero; adaptador não revalida |
 
 - Asset versionado: `public, max-age=31536000, immutable`, `integrity` e `crossorigin`.
 - `304` é calculado antes de gerar o corpo quando o ETag bate; o hash vem do golden canônico de F2

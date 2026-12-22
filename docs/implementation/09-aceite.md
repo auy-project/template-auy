@@ -16,7 +16,7 @@ diff, erro ou custo. Caso contrário, a peça específica sai; a tese não é ad
 | 1 | Rigor verde duas vezes | `fmt`, `clippy -D warnings`, `test`, `deny`, `msrv`, `docs` | verde: fmt/clippy/test e `repo verify` 2× |
 | 2 | Workspace com três crates, nenhum quarto | `Cargo.toml` + `MODULE.md` | três crates, consistente |
 | 3 | Caso de uso de F3 compila e gera golden | `cargo test -p template-auy --test composition` | verde na suíte |
-| 4 | Erros estruturados com span e `reproduce` | `cargo test -p template-auy-macros --test ui` | 11 casos verdes |
+| 4 | Erros estruturados com span e `reproduce` | `cargo test -p template-auy-macros --test ui` | 12 casos verdes |
 | 5 | AST/golden/código/bytes estáveis | `cargo test -p template-auy-macros-core` e `cargo test -p template-auy --test canonical` | verde na suíte |
 | 6 | ETag/304 estáveis por contexto fechado | `cargo test -p template-auy --test cache` | verde na suíte |
 | 7 | Documento e partial equivalentes por DOM | `cargo test -p template-auy --test partial` | bytes verdes; DOM real é manual |
@@ -58,7 +58,7 @@ real com pessoas e tecnologia assistiva.
 
 | Resultado | Ação |
 |---|---|
-| Todos os critérios 1–11 verdes e 12 com evidência real | publicar a versão vigente (`0.2.0`); marcar módulo como implementado em `MODULE.md` |
+| Todos os critérios 1–11 verdes e 12 com evidência real | publicar a versão vigente (`0.3.0`); marcar módulo como implementado em `MODULE.md` |
 | Critérios 1–11 verdes, 12 pendente | publicar protótipo com `manual`/`pending` explícito; não reivindicar A11y/desempenho de campo |
 | Algum gate ativo sem teste de remoção | rebaixar a candidato e reabrir a fase correspondente |
 | Custo de compilação ou monomorphização estourar o orçamento | ADR com medição; reavaliar D1 (três crates) e D18 (sintaxe), não relaxar escape/determinismo |

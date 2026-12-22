@@ -1,5 +1,5 @@
 # 11 — Sequência detalhada de implementação
-> **Estado:** F-1…F7 implementadas e verificadas; F8 tem o aceite executável coberto por `verify` e mantém evidência humana (navegador/AT/contraste) pendente. Nenhuma crate desta versão foi publicada ainda.
+> **Estado:** F-1…F7 implementadas e verificadas; F8 tem o aceite executável coberto por `verify` e mantém evidência humana (navegador/AT/contraste) pendente. A publicação segue a ordem `template-auy-macros-core → template-auy-macros → template-auy`.
 > Contrato normativo: [`../../MODULE.md`](../../MODULE.md). Índice de fases:
 > [`README.md`](README.md). Auditoria das skills: [`10-skills.md`](10-skills.md).
 > Este documento dá a **ordem e o checklist operacional**; `00`–`09` continuam sendo a especificação
@@ -71,10 +71,10 @@ Tipos existentes em `html-auy` e `css-auy` e as decisões já tomadas em
 ### Passos executados
 
 1. Registrar em `html-auy` que links, campos, mídia, documento e Tiptap pertencem ao crate:
-   [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](https://github.com/st-all-one/html-auy/blob/main/docs/design/20-fronteira-de-aplicacao.md) §7.
+   [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](https://github.com/auy-project/html-auy/blob/main/docs/design/20-fronteira-de-aplicacao.md) §7.
 2. Registrar em `css-auy` que CSS crítico, folha `a11y`, `prefers-*`, `forced-colors` e SRI de CSS
    pertencem ao crate:
-   [`css-auy/docs/design/10-integracoes.md`](https://github.com/st-all-one/css-auy/blob/main/docs/design/10-integracoes.md) §6.1.
+   [`css-auy/docs/design/10-integracoes.md`](https://github.com/auy-project/css-auy/blob/main/docs/design/10-integracoes.md) §6.1.
 3. Atualizar os dois `MODULE.md` com a regra “novo tipo muda no dono, template só projeta”.
 4. Atualizar `template-auy/MODULE.md`, `docs/implementation/10-skills.md` e o plano de fases para
    apontar aos donos corretos.
@@ -343,7 +343,7 @@ script executável na view.
 
 **Entrada:** F5 verde. **Produto:** `Rendered` + `CachePlan` aplicados por adaptador de exemplo.
 
-1. Definir `CacheClass ∈ {Public, Private, PartialGet, Mutation}`.
+1. Definir `CacheClass ∈ {Public, Private, PartialGet, Mutation, NoStore}`.
 2. Derivar `ETag sha256`, `Vary` por dimensões fechadas, `304` estável e `immutable` para asset
    versionado.
 3. Manter `Request`, `Response`, `HeaderMap`, `IntoResponse`, `Session` e `Principal` fora da API da
@@ -397,20 +397,22 @@ de `script`/`style`/`pre`/`textarea`; o perfil `minified` ainda não foi produzi
 3. Rebaixar a candidato todo gate cuja remoção não muda diff, erro, custo ou uso.
 4. Registrar `browser.evidence`, foco, teclado, leitor de tela e contraste composto como
    `manual`/`pending` até evidência real.
-5. Atualizar `MODULE.md` com o estado implementado e publicar a versão vigente (`0.2.0`) apenas se os critérios
+5. Atualizar `MODULE.md` com o estado implementado e publicar a versão vigente (`0.3.0`) apenas se os critérios
    1–11 estiverem verdes.
 
 **Saída/gate:** `repo verify module=template-auy --strict` verde duas vezes; nenhuma promessa manual
 aprovada por gate interno.
 
-**Estado observado (2026-12-21, versão 0.2.0):** aceite executável rodado 2× para workspace,
-clippy, MSRV, docs, `deny`, `audit`, `machete`, links, exemplos e ferramenta de release. A
-composição tipada `TemplatePage`/`TemplatePageError` (ADR 0005) e o `minify_document` da
-ferramenta de build foram incluídos; o perfil `minified` ainda não foi produzido nem medido. O
-núcleo empacota; a ordem de publicação `template-auy-macros-core → template-auy-macros →
-template-auy` é exercitada pelo workflow de release com `--dry-run`/`--locked`. O CLI `repo` existe
-e emite `gate-report/1`. O dossiê de referência depende do corpus externo `_ref/` (não versionado)
-e não é gate do módulo; evidência de navegador/AT/contraste composto permanece humana.
+**Estado observado (2026-12-22, versão 0.3.0):** `./repo verify module=template-auy --strict`
+verde 2×, cobrindo workspace, clippy, docs, links, exemplos, ferramenta de release, `cargo deny`,
+`cargo machete` e pacote. A composição tipada `TemplatePage`/`TemplatePageError` (ADR 0005), o
+`minify_document` da ferramenta de build, o upload multipart com `UploadMethod`/`Accept::ALL` e
+`CacheClass::NoStore` (ADR 0006) foram incluídos; o perfil `minified` ainda não foi produzido nem
+medido. O núcleo empacota; a ordem de publicação `template-auy-macros-core →
+template-auy-macros → template-auy` é exercitada pelo workflow de release com
+`--dry-run`/`--locked`. O CLI `repo` existe e emite `gate-report/1`. O dossiê de referência depende
+do corpus externo `_ref/` (não versionado) e não é gate do módulo; evidência de
+navegador/AT/contraste composto permanece humana.
 
 **Rollback:** não publicar; reabrir a fase que falhou com ADR ligada ao diff.
 

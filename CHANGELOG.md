@@ -4,6 +4,25 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-22
+
+### Adicionado
+
+- `CacheClass::NoStore`: `Cache-Control: no-store`, `allows_304() == false`, para respostas de
+  upload ou segredo efêmero; `Mutation` permanece para mutações com `303` (ADR 0006).
+- `UploadMethod` reexportado na raiz e no prelude; o prelude também reexporta `Accept`,
+  `MediaSource` e `Mime` de `html-auy` para escrever upload e mídia com um único import.
+- Receita de upload e URL assinada em `docs/usage/README.md`: formulário multipart interno,
+  `Accept::ALL`, `Form::upload_with_submit` e `CacheClass::NoStore`; URL assinada/`PUT` de bytes
+  continuam no adaptador/`storage-auy`.
+
+### Alterado
+
+- Requer `html-auy` 0.3.0: `Form::upload` usa `UploadMethod` (GET/DELETE não são upload),
+  `Video::/Audio::from_sources` aceitam `MediaSource` e `Mime` cobre vídeo/áudio.
+- `template-auy 0.3.0` acompanha a quebra 0.x de `html-auy`; `CacheClass` ganha variante e
+  consumidores com match exaustivo precisam de `NoStore`.
+
 ## [0.2.0] — 2026-12-21
 
 ### Adicionado

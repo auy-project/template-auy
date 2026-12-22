@@ -97,6 +97,48 @@ plano estrito (`asset.missing`/`asset.plan.*`); posições divergentes da mesma 
 `code`, `message`, `reproduce`, `hint` e `retryable`, sem repetir valores do chamador. Regiões
 definidas apenas no `ShellData` são preservadas.
 
+## Upload de arquivos e URL assinada
+
+A view não abre conexão, não escolhe bucket e não recebe `Request`. O formulário nativo é um
+`POST` multipart para uma rota interna; o composition root valida CSRF/sessão, grava o arquivo no
+`storage-auy` e responde com redirecionamento (`303`) ou renderiza a página de resultado. O upload
+direto por URL assinada é um `PUT` de bytes feito pelo adaptador/navegador fora do `<form>`; a URL
+assinada nunca vira `Action` livre (use `FormAction::new(LUrl::new("/arquivos"))` apenas para a rota
+interna).
+
+```rust
+use template_auy::prelude::*;
+use html_auy::{Action as FormAction, LUrl};
+
+let action = FormAction::new(LUrl::new("/arquivos").expect("rota interna"));
+let token = CsrfToken::new(csrf).expect("csrf");
+let key = SubmitKey::new("upload-2026-12-22-1").expect("chave única");
+
+let fields = view! {
+    (Field::file(
+        FieldName::new("arquivo"),
+        "Arquivo",
+        Accept::ALL,
+        false,
+        &FieldState::new(AttrVal::new("")).required(true),
+    ))
+    button type="submit" { Text::new("Enviar") }
+}
+.into_markup();
+
+let form = Form::upload_with_submit(&action, UploadMethod::Post(token), &key, fields);
+```
+
+- `UploadMethod::{Post, Put, Patch}(token)` é o único método aceito por `Form::upload`; `GET` e
+  `DELETE` não representam upload e não compilam.
+- `Accept::ALL` reúne a allowlist de conteúdo de usuário; o servidor ainda valida bytes, tamanho e
+  antivírus. `Field::file` nunca emite `value`.
+- Para a página/resposta que contém o resultado de upload ou um segredo efêmero, use
+  `CacheClass::NoStore`: `cache_control()` é `no-store` e `allows_304()` é `false`; não reutilize
+  `Public`/`Private` para uma resposta de upload.
+- O adaptador é o dono de `Cache-Control`, `Content-Disposition`, `Content-Type` e URL assinada;
+  a view só entrega `Form`/`Field`/`CachePlan` tipados.
+
 ## Terceiros e JSON
 
 Terceiro entra como dado hostil: `ExternalFrame::new(url, title, height)` nasce com sandbox
@@ -124,7 +166,7 @@ de 12.288 bytes e termina com o comando de verificação.
 ## Publicação e limites
 
 Os três crates são publicados em ordem `template-auy-macros-core → template-auy-macros →
-template-auy` pelo workflow de release a partir da tag `v0.2.0`. O importador legado
+template-auy` pelo workflow de release a partir da tag `v0.3.0`. O importador legado
 `template-auy-import` e a ferramenta de build `tools/template-auy-release` não são publicados.
 
 A ferramenta de build expõe `minify_document(&str) -> Result<String, MinifyError>` para o perfil

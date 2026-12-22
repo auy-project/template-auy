@@ -20,7 +20,7 @@ SSR gate:
 | A11y | baseline obrigatória | não é impedimento — é piso | permanece intocável |
 | Determinismo | nenhum `HashMap`, `mtime`, nonce | também não é impedimento — é contrato de cache | permanece intocável |
 
-O princípio é o mesmo de [`css-auy/docs/design/07-flexibilidade-e-rigor.md:8-11`](https://github.com/st-all-one/css-auy/blob/main/docs/design/07-flexibilidade-e-rigor.md#L8-L11): um
+O princípio é o mesmo de [`css-auy/docs/design/07-flexibilidade-e-rigor.md:8-11`](https://github.com/auy-project/css-auy/blob/main/docs/design/07-flexibilidade-e-rigor.md#L8-L11): um
 vocabulário fechado responde "quais propriedades existem?"; uma invariante responde "quais
 combinações são válidas?". Preferimos invariantes e políticas verificadas a listas que
 crescem para sempre.
@@ -93,9 +93,9 @@ O que não pode ser flexibilizado: escape por contexto, ordem canônica, determi
 
 ## 5. Relação com html-auy e css-auy
 
-- [`html-auy/docs/design/13-decisoes.md:410-450`](https://github.com/st-all-one/html-auy/blob/main/docs/design/13-decisoes.md#L410-L450) D33/D34 já provou que flexibilidade de HTML válido e controle de assets/root não
+- [`html-auy/docs/design/13-decisoes.md:410-450`](https://github.com/auy-project/html-auy/blob/main/docs/design/13-decisoes.md#L410-L450) D33/D34 já provou que flexibilidade de HTML válido e controle de assets/root não
   exigem `Raw`: basta mover a garantia para spec, builder e auditoria.
-- [`css-auy/docs/design/decisoes.md:439-467`](https://github.com/st-all-one/css-auy/blob/main/docs/design/decisoes.md#L439-L467) D39 já provou que álgebra de valores e validação no emissor substituem uma lista
+- [`css-auy/docs/design/decisoes.md:439-467`](https://github.com/auy-project/css-auy/blob/main/docs/design/decisoes.md#L439-L467) D39 já provou que álgebra de valores e validação no emissor substituem uma lista
 - template-auy herda esse padrão e o estende a `AssetPlan`, `ClassPlan`, `ExternalHtml` e
   `SeoData`.
 

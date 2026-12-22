@@ -2,6 +2,16 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
+## [0.3.0] — 2026-12-22
+
+### Alterado
+
+- Versão alinhada ao workspace `template-auy 0.3.0` e à dependência `html-auy 0.3.0`; o contrato
+  de upload (`UploadMethod`) e `CacheClass::NoStore` são registrados nas crates públicas e no
+  `MODULE.md` (ADR 0006).
+- Sem mudança de sintaxe da macro: AST, validadores e golden continuam os mesmos; o código gerado
+  acompanha a superfície de `html-auy 0.3.0`.
+
 ## [0.2.0] — 2026-12-21
 
 ### Adicionado

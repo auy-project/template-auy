@@ -117,9 +117,9 @@ pública carrega `html5ever`, sanitizador ou segundo emissor.
 
 ### R9 — Cache e entrega
 
-1. `CachePlan` declara `public`, `private`, `partial_get` ou `mutation`; o adaptador aplica headers.
+1. `CachePlan` declara `public`, `private`, `partial_get`, `mutation` ou `no_store`; o adaptador aplica headers.
 2. HTML público: `public, no-cache` + `ETag sha256` + `Vary: Accept-Encoding`; `304` estável.
-3. HTML autenticado/formulário: `private, no-cache` + `ETag`; `no-store` é proibido em página navegável.
+3. HTML autenticado/formulário: `private, no-cache` + `ETag`; `no-store` é proibido em página navegável, mas a resposta de upload/segredo efêmero usa `CacheClass::NoStore` (sem `304`).
 4. Asset com hash: `public, max-age=31536000, immutable`.
 5. Partial GET é cacheável por `PartialId + contexto fechado`; partial POST não é cacheado publicamente.
 6. Minificação de HTML é opcional, no build, medida e provada equivalente por DOM/MAIA; nunca por request.

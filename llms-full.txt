@@ -2,12 +2,12 @@
 
 ## Identidade
 
-- versão atual: `0.2.0`
+- versão atual: `0.3.0`
 - módulo: `template-auy`; token: `view`; owner: `st-all-one`; adoção: `critical`; waivers: `[]`
 - três crates publicáveis: `template-auy-macros-core`, `template-auy-macros`, `template-auy`
 - ferramenta não publicável: `template-auy-import`; ferramenta de build fora do workspace:
   `tools/template-auy-release`
-- dependência de runtime: `html-auy` (0.2.4); não depende de `css-auy` (ADR 0002)
+- dependência de runtime: `html-auy` (0.3.0); não depende de `css-auy` (ADR 0002)
 
 ## Contrato em uma página
 
@@ -53,8 +53,9 @@ fn card(title: &str, href: Href<'static>) -> View {
   divergentes falham com `page.asset_position`. `main` sem `h1` mantém o `h1` do shell; mais de um
   `h1` no `main` ou `h1` em região falha com `page.heading`. `View` expõe `h1_count` e
   `has_single_h1()` derivados dos `h1` literais da AST.
-- Cache/CSP/SEO: `CachePlan`, `CspPlan`, `Sha256`, `VaryKey`, `SeoData`, `Rendered` são metadados
-  para headers do adaptador; `CspPlan::self_only()` é default sem nonce.
+- Cache/CSP/SEO: `CachePlan`, `CacheClass` (`NoStore` para upload/segredo efêmero: `no-store`, sem
+  `304`), `CspPlan`, `Sha256`, `VaryKey`, `SeoData`, `Rendered` são metadados para headers do
+  adaptador; `CspPlan::self_only()` é default sem nonce.
 - Terceiros: `ExternalFrame` com sandbox mínimo e `TrustedMarkup` só via `RenderRegistry` com
   `RenderPolicy` nomeada; JSON por `JsonForScript::try_graph`.
 - Operação/rota: `Operation`, `Path`, `Permission`, `ServerFn`, `PartialId` são metadados;
@@ -91,6 +92,9 @@ determinísticos.
 - ADR 0005: `TemplatePage` compõe `main` e regiões como `View` com presença type-state; assets,
   conflito de região e posse do `h1` são validados em `finish`, e `html_auy::Page` continua o
   único emissor do documento.
+- ADR 0006: upload multipart usa `UploadMethod`/`Form::upload`; `CacheClass::NoStore` é no-store
+  sem 304 para respostas de upload/segredo efêmero; `Accept`, `UploadMethod`, `MediaSource` e
+  `Mime` entram no prelude.
 
 ## Qualidade, testes e comandos
 

@@ -11,6 +11,7 @@ Decisões operacionais e de contrato vigentes. O registro histórico do desenho 
 | [`0003-release-e-pacotes.md`](0003-release-e-pacotes.md) | publicação ordenada e tarballs com licença/changelog | aceito |
 | [`0004-file-length-baseline.md`](0004-file-length-baseline.md) | dívida legada rastreada de arquivos > 500 linhas | aceito |
 | [`0005-composicao-tipada-de-pagina.md`](0005-composicao-tipada-de-pagina.md) | `TemplatePage` compõe regiões tipadas com assets e `h1` validados | aceito |
+| [`0006-upload-nostore-e-reexports.md`](0006-upload-nostore-e-reexports.md) | Upload multipart, `CacheClass::NoStore` e reexports de `Accept`/`UploadMethod`/mídia | aceito |
 
 ## Regras de ADR
 

@@ -1,6 +1,6 @@
 {
   "format": "index/1",
-  "manifestsHash": "sha256:73ffcc02b85398c1c90ba087b3d8c42b0dfa228a304782b8d5e8d3d2ea16f2ad",
+  "manifestsHash": "sha256:58e46f00188b8e78d9f0de4d6430b9e8f5287c374ac5bde32e39fd8cda5fcc7d",
   "modules": [
     {
       "commands": {
@@ -104,6 +104,7 @@
         "ThirdPartyError",
         "Trigger",
         "TrustedMarkup",
+        "UploadMethod",
         "VaryKey",
         "view",
         "View"

@@ -1,6 +1,6 @@
 //! Formulário nativo: método fechado e CSRF moram no tipo de `html-auy`.
 
-pub use html_auy::{CsrfToken, Form, Method, SubmitKey};
+pub use html_auy::{CsrfToken, Form, Method, SubmitKey, UploadMethod};
 
 /// Campo CSRF já renderizado pelo shell ou pelo adaptador.
 ///

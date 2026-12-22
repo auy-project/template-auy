@@ -1,7 +1,7 @@
 # F-1 — Rigor de compilação e disciplina de gates
 
 > **Fase zero.** Nenhuma linha de domínio é escrita antes deste chão. Padrão absorvido de
-> [`html-auy/docs/design/22-rigor.md`](https://github.com/st-all-one/html-auy/blob/main/docs/design/22-rigor.md), ajustado para
+> [`html-auy/docs/design/22-rigor.md`](https://github.com/auy-project/html-auy/blob/main/docs/design/22-rigor.md), ajustado para
 > um parser/codegen. Registro: [D20](../design/02-decisoes.md). O dossiê só passa com o corpus
 > `_ref/` restaurado; sem ele o gate de citações fica `pending`.
 

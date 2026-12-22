@@ -67,7 +67,7 @@ O ponto decisivo: Askama compila **texto**, não **contrato de página**. No r-f
 1. `CsrfField` gerado por `Form<Operation>`; nenhum `csrf_token` solto em struct.
 2. `JsonForScript<T>` serializa com escaping de `</` e `<`, substituindo `|json|safe`.
 3. `TrustedMarkup` apenas para HTML sanitizado por renderer registrado (ex.: objeto de contrato); sem string crua.
-4. `CachePlan`: `Public` → `public, no-cache` + `ETag sha256`; `Private` → `private, no-cache` + `ETag`; a engine emite metadado, o adaptador aplica. `no-store` é proibido em página navegável pelo contrato canônico da engine.
+4. `CachePlan`: `Public` → `public, no-cache` + `ETag sha256`; `Private` → `private, no-cache` + `ETag`; a engine emite metadado, o adaptador aplica. `no-store` é proibido em página navegável pelo contrato canônico da engine; resposta de upload/segredo efêmero usa `CacheClass::NoStore` (sem `304`).
 5. Sem nonce no corpo: scripts externos com hash; CSP pode virar `enforce` sem quebrar `304`.
 6. `AssetRef` resolve contra `static-manifest.json` em compilação e falha se hash mudar sem atualização.
 
