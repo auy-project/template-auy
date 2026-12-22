@@ -60,6 +60,43 @@ Metadados como `Rendered`, `PartialResponse`, `SeoData`, `CachePlan`, `CspPlan` 
 não escrevem HTML: o adaptador é o dono dos headers. `CspPlan::self_only()` é o default sem nonce;
 nonce é decisão explícita do adaptador, nunca de HTML cacheável.
 
+## Composição de documento tipada
+
+Para montar o documento inteiro a partir de views, sem concatenar HTML no consumidor, use
+`TemplatePage`. O `main` é obrigatório; cada região (`header`, `before_main`, `after_main`,
+`footer`) só pode ser definida uma vez — a segunda chamada não compila porque a presença é um
+parâmetro `const` booleano:
+
+```rust
+use template_auy::prelude::*;
+
+fn page(
+    shell: &html_auy::ShellData<'_>,
+    cache: CachePlan,
+    seo: SeoData,
+    plan: AssetPlan<StrictPlan>,
+) -> Result<Rendered, TemplatePageError> {
+    let main = view! {
+        @asset("app.js", body_end);
+        h1 { Text::new("Título") }
+        p { Text::new("Conteúdo") }
+    };
+    TemplatePage::new(main)
+        .header(view! { header { p { Text::new("Início") } } })
+        .footer(view! { footer { p { Text::new("Base") } } })
+        .finish(shell, cache, seo, plan)
+}
+```
+
+`finish` delega a emissão ao `html_auy::Page` (ADR 0005): o `h1` do shell só é suprimido quando o
+`main` declara exatamente um `h1`; sem `h1` no `main`, o `h1` do shell é mantido; mais de um `h1`
+no `main` ou qualquer `h1` em região vira `page.heading`. As chaves `@asset` precisam existir no
+plano estrito (`asset.missing`/`asset.plan.*`); posições divergentes da mesma chave viram
+`page.asset_position`; `body_end` vai para o fim do `<body>` (depois de modais) e as demais para o
+`<head>`. Conflitos de região com o `ShellData` retornam `page.region_conflict`; o erro expõe
+`code`, `message`, `reproduce`, `hint` e `retryable`, sem repetir valores do chamador. Regiões
+definidas apenas no `ShellData` são preservadas.
+
 ## Terceiros e JSON
 
 Terceiro entra como dado hostil: `ExternalFrame::new(url, title, height)` nasce com sandbox
@@ -77,6 +114,7 @@ python3 tools/check_manifest.py MODULE.md
 python3 tools/check_surface.py
 cargo test --workspace --all-features --locked
 cargo check --manifest-path examples/Cargo.toml --locked
+cargo check --manifest-path tools/template-auy-release/Cargo.toml --locked
 ./repo verify module=template-auy --strict
 ```
 
@@ -86,7 +124,15 @@ de 12.288 bytes e termina com o comando de verificação.
 ## Publicação e limites
 
 Os três crates são publicados em ordem `template-auy-macros-core → template-auy-macros →
-template-auy` pelo workflow de release. O importador legado `template-auy-import` é ferramenta
-não publicável. Conformidade de acessibilidade real (navegador, teclado, leitor de tela e
-contraste composto) permanece verificação humana do consumidor; o crate garante os tipos e
-metadados, não substitui testes de produto.
+template-auy` pelo workflow de release a partir da tag `v0.2.0`. O importador legado
+`template-auy-import` e a ferramenta de build `tools/template-auy-release` não são publicados.
+
+A ferramenta de build expõe `minify_document(&str) -> Result<String, MinifyError>` para o perfil
+`minified`: preserva byte a byte `script`/`style`/`pre`/`textarea`, colapsa whitespace e quebras de
+atributos fora deles, remove comentários comuns (mantém condicionais) e falha explicitamente em
+entrada malformada. Nada disso roda em request; o perfil `minified` ainda não foi produzido nem
+medido (`minify.measured` segue candidato).
+
+Conformidade de acessibilidade real (navegador, teclado, leitor de tela e contraste composto)
+permanece verificação humana do consumidor; o crate garante os tipos e metadados, não substitui
+testes de produto.

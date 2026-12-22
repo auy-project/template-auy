@@ -1,0 +1,13 @@
+error[E0308]: mismatched types
+ --> tests/ui/page_passes_string_region.rs:7:44
+  |
+7 |     let _ = TemplatePage::new(main).header(String::from("região"));
+  |                                     ------ ^^^^^^^^^^^^^^^^^^^^^^ expected `View`, found `String`
+  |                                     |
+  |                                     arguments to this method are incorrect
+  |
+note: method defined here
+ --> src/page.rs
+  |
+  |     pub fn header(mut self, view: View) -> TemplatePage<true, BEFORE_MAIN, AFTER_MAIN, FOOTER> {
+  |            ^^^^^^

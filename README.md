@@ -1,6 +1,6 @@
 # template-auy
 
-> **Estado:** protótipo executável; o contrato está em [`MODULE.md`](MODULE.md) e o uso em
+> **Estado:** versão 0.2.0; o contrato está em [`MODULE.md`](MODULE.md) e o uso em
 > [`USAGE.md`](USAGE.md). A sequência de implementação e o aceite executável estão em
 > [`docs/implementation/`](docs/implementation/README.md).
 
@@ -21,11 +21,11 @@ adaptador HTTP. O template é código-fonte; não existe `render(template, conte
 
 ## Estado atual
 
-Protótipo executável com aceite interno coberto por `./repo verify module=template-auy --strict`.
-A publicação dos três crates é feita em ordem pelo workflow de release
-`template-auy-macros-core → template-auy-macros → template-auy`; o importador de legado é ferramenta
-não publicável. Evidência de navegador real, leitor de tela e contraste composto é manual e
-pertence ao consumidor.
+Versão 0.2.0 com aceite interno coberto por `./repo verify module=template-auy --strict`. A
+publicação dos três crates é feita em ordem pelo workflow de release a partir da tag `v0.2.0`,
+`template-auy-macros-core → template-auy-macros → template-auy`; o importador de legado e a
+ferramenta de build não são publicados. Evidência de navegador real, leitor de tela e contraste
+composto é manual e pertence ao consumidor.
 
 ## Forma curta
 
@@ -34,8 +34,13 @@ middleware/roteador decide → view!/AST renderiza → adaptador publica
 ```
 
 - **Entra:** DTOs tipados, `Msg`/`Text`/`SemanticNode`, `Href`/`Alt`/`Class`, `Field`, `Operation`,
-  `PartialId`, `AssetKey`, valores de configuração resolvidos no root.
-- **Sai:** `html_auy::Markup`, `CachePlan`, `AssetPlan`, `SeoData`, `PartialResponse`, `TemplateDiag`.
+  `PartialId`, `AssetKey`, `View` de regiões e valores de configuração resolvidos no root.
+- **Compõe:** `TemplatePage` monta `main` + `header`/`before_main`/`after_main`/`footer` como
+  `View` com presença type-state e `finish` valida `AssetPlan<StrictPlan>`, posição de assets,
+  conflito de região e posse do `h1`; `html_auy::Page` continua o único emissor do documento.
+- **Sai:** `html_auy::Markup`, `View` (markup, operações, assets e `h1_count`), `Rendered`,
+  `CachePlan`, `AssetPlan`, `SeoData` e `PartialResponse`; `TemplateDiag` é diagnóstico de
+  compilação de `template-auy-macros-core`, não dado de runtime.
 - **Não entra:** `Request`/`Response`/`Session`, VDOM, hidratação, ilhas com estado, `Raw`/`|safe`,
   URL livre, arquivo/include por string, nonce em HTML cacheável, segundo emissor de HTML/CSS.
 
@@ -49,9 +54,11 @@ template-auy-macros        ponte proc_macro ↔ AST; converte span, não contém
 template-auy               contrato público; no_std + alloc; depende de html-auy (CSS no root, ADR 0002)
 ```
 
-Minificação medida, compressão e manifesto são ferramenta de build (`template-auy-release`), fora
-do workspace e fora do caminho de request. Askama e maud são inspiração/interop opcional, nunca o
-motor padrão: a AST própria é o que permite span do autor, golden de código gerado e bytes canônicos.
+Minificação (`minify_document`/`MinifyError`), compressão e manifesto são ferramenta de build
+(`template-auy-release`), fora do workspace e fora do caminho de request; o perfil `minified` está
+implementado na ferramenta, mas ainda não é produzido nem medido (`minify.measured` segue
+candidato). Askama e maud são inspiração/interop opcional, nunca o motor padrão: a AST própria é o
+que permite span do autor, golden de código gerado e bytes canônicos.
 
 ## Qualidade medida
 
@@ -67,7 +74,7 @@ continua disponível: `cargo test --workspace --all-features --locked` mais
 
 ## Limites
 
-O protótipo está implementado e verificado pelos gates internos; a publicação dos três crates
+A versão 0.2.0 está implementada e verificada pelos gates internos; a publicação dos três crates
 (`template-auy-macros-core → template-auy-macros → template-auy`) é feita pelo release quando a
 tag correspondente for criada. Comparações com outras engines descrevem mecanismos lidos no
 dossiê, não desempenho de campo. Conformidade de A11y, teclado, leitor de tela e resistência a

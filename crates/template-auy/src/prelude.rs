@@ -9,8 +9,8 @@ pub use crate::{
     ExternalFrame, ExternalHtml, Form, Method, Operation, OperationMeta, ParityMode, ParityOutcome,
     ParityReport, Partial, PartialId, PartialResponse, Path, Permission, RenderPolicy,
     RenderRegistry, Rendered, Sandbox, SandboxToken, SeoData, ServerFn, Sha256, SiteAssets,
-    SubmitKey, Swap, ThirdPartyError, Trigger, TrustedMarkup, VaryKey, View, compare_bytes,
-    compare_dom, confirmation_form,
+    StrictPlan, SubmitKey, Swap, TemplatePage, TemplatePageError, ThirdPartyError, Trigger,
+    TrustedMarkup, VaryKey, View, compare_bytes, compare_dom, confirmation_form,
 };
 pub use html_auy::{
     Alt, AttrVal, Audio, Autocomplete, Class, Controls, ExternalUrl, Field, FieldName, FieldState,

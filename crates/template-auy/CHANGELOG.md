@@ -2,6 +2,18 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
+## [0.2.0] — 2026-12-21
+
+### Adicionado
+
+- `TemplatePage`/`TemplatePageError`: composição de `main` e regiões (`header`, `before_main`,
+  `after_main`, `footer`) como `View` com presença type-state, assets por posição `head`/`body_end`
+  validados contra `AssetPlan<StrictPlan>`, conflito de região e posse do `h1`; a emissão continua
+  exclusivamente em `html_auy::Page` (ADR 0005).
+- `View::h1_count`/`has_single_h1()` derivados da AST; sem `h1` no `main`, o `h1` do shell é
+  mantido; mais de um `h1` no `main` ou `h1` em região falha com `page.heading`.
+- O prelude reexporta `TemplatePage`, `TemplatePageError` e `StrictPlan`.
+
 ## [0.1.2] — 2026-12-21
 
 ### Adicionado

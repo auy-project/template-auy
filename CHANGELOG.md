@@ -2,6 +2,29 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
+## [Unreleased]
+
+## [0.2.0] — 2026-12-21
+
+### Adicionado
+
+- `TemplatePage`/`TemplatePageError`: composição tipada de `main` e regiões (`header`,
+  `before_main`, `after_main`, `footer`) com presença type-state (região duplicada não compila),
+  assets validados contra `AssetPlan<StrictPlan>`, posição `head`/`body_end` e posse do `h1`;
+  `View::h1_count`/`has_single_h1` derivados da AST. Registrado na ADR 0005.
+- `template-auy-release`: `minify_document`/`MinifyError` para o perfil `minified` no build,
+  determinístico, com colapso de whitespace fora de `script`/`style`/`pre`/`textarea`, remoção de
+  comentários comuns e falha explícita em entrada malformada; não é exposto pelas crates
+  publicáveis nem usado em request.
+
+### Alterado
+
+- `View` passou a expor o campo público `h1_count` e o método `has_single_h1()`; o codegen de
+  `template-auy-macros-core` conta os `h1` literais da AST e o prelude exporta `TemplatePage`,
+  `TemplatePageError` e `StrictPlan`.
+- `TemplatePage` mantém o `h1` do shell quando o `main` não declara `h1`; apenas `main` com mais de
+  um `h1` ou `h1` em região falha com `page.heading`.
+
 ## [0.1.2] — 2026-12-21
 
 ### Adicionado

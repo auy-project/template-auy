@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
+## [0.2.0] — 2026-12-21
+
+### Adicionado
+
+- O codegen passa a emitir `h1_count` no `View` produzido pela macro, contando os elementos `h1`
+  literais da AST para a composição de página (`TemplatePage`).
+- Testes de codegen separados em `src/codegen/tests.rs`.
+
 ## [0.1.2] — 2026-12-21
 
 ### Adicionado

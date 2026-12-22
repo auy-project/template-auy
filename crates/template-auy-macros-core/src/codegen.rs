@@ -32,6 +32,7 @@ pub struct CodegenProjector<'a> {
     pending_attrs: Vec<Attr>,
     operations: Vec<Operation>,
     assets: Vec<Asset>,
+    h1_count: usize,
 }
 
 /// Construção aberta: prefixo já emitido e corpo dos filhos acumulado.
@@ -101,6 +102,7 @@ impl<'a> CodegenProjector<'a> {
             pending_attrs: Vec::new(),
             operations: Vec::new(),
             assets: Vec::new(),
+            h1_count: 0,
         }
     }
 
@@ -117,11 +119,13 @@ impl<'a> CodegenProjector<'a> {
         let operations = self.operations.iter().map(operation_meta);
         let deduped_assets = dedup_assets(self.assets);
         let assets = deduped_assets.iter().map(asset_meta);
+        let h1_count = self.h1_count;
         quote! {
             ::template_auy::View {
                 markup: ::html_auy::html! { #markup },
                 operations: &[ #(#operations),* ],
                 assets: &[ #(#assets),* ],
+                h1_count: #h1_count,
             }
         }
     }
@@ -405,6 +409,9 @@ impl Projector for CodegenProjector<'_> {
     }
 
     fn element(&mut self, node: &Element) {
+        if node.name.text() == "h1" {
+            self.h1_count = self.h1_count.saturating_add(1);
+        }
         let tag = Ident::new(node.name.text(), Span::mixed_site());
         self.append(quote! { #tag });
     }
@@ -470,26 +477,4 @@ fn parenthesized(tokens: TokenStream) -> TokenStream {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::ast::{AssetKey, SpanCoord};
-    use alloc::string::ToString;
-
-    #[test]
-    fn asset_position_maps_to_closed_metadata() {
-        for (position, expected) in [
-            (AssetPosition::Head, "AssetPosition :: Head"),
-            (AssetPosition::BodyEnd, "AssetPosition :: BodyEnd"),
-        ] {
-            let asset = Asset {
-                key: AssetKey::new("app.js"),
-                pos: position,
-                span: SpanCoord::new(1, 1),
-            };
-            let tokens = asset_meta(&asset).to_string();
-            assert!(tokens.contains(expected), "{tokens}");
-            assert!(!tokens.contains("\"head\""), "{tokens}");
-            assert!(!tokens.contains("\"body_end\""), "{tokens}");
-        }
-    }
-}
+mod tests;

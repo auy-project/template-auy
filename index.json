@@ -1,6 +1,6 @@
 {
   "format": "index/1",
-  "manifestsHash": "sha256:c290f456546e3a5e933b2f427a70122e2d2e0807e509953d5fd95c2a0fd107ed",
+  "manifestsHash": "sha256:73ffcc02b85398c1c90ba087b3d8c42b0dfa228a304782b8d5e8d3d2ea16f2ad",
   "modules": [
     {
       "commands": {
@@ -26,7 +26,8 @@
         "template.config.values_only",
         "template.cache.metadata_only",
         "template.gates.measured",
-        "template.import_tool"
+        "template.import_tool",
+        "template.page_composition"
       ],
       "name": "Composição SSR compilada",
       "owner": "st-all-one",
@@ -98,6 +99,8 @@
         "StrictPlan",
         "SubmitKey",
         "Swap",
+        "TemplatePage",
+        "TemplatePageError",
         "ThirdPartyError",
         "Trigger",
         "TrustedMarkup",

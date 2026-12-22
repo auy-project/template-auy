@@ -1,0 +1,8 @@
+error[E0599]: no method named `header` found for struct `template_auy::TemplatePage<true>` in the current scope
+  --> tests/ui/page_duplicate_header.rs:10:10
+   |
+ 8 |     let _ = TemplatePage::new(main)
+   |             ----------------------- method `header` is available on `template_auy::TemplatePage`
+ 9 |         .header(region)
+10 |         .header(view! { footer { p { Text::new("b") } } });
+   |          ^^^^^^ private field, not a method

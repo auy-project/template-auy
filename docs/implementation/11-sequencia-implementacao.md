@@ -382,8 +382,9 @@ permanece por rota.
 
 **Estado observado (2026-12-16):** ferramenta `tools/template-auy-release` fora do workspace
 gera manifesto ordenado e gzip determinístico; paridade de bytes é automática e a de DOM é
-`Manual` no contrato. Perfil `minified` e `.br` não foram produzidos: `minify.measured` segue
-candidato.
+`Manual` no contrato. `minify_document` foi implementado na ferramenta com golden e preservação
+de `script`/`style`/`pre`/`textarea`; o perfil `minified` ainda não foi produzido nem medido e
+`minify.measured` segue candidato.
 
 **Rollback:** remover a ferramenta e o manifesto gerado; os golden canônicos permanecem.
 
@@ -396,18 +397,20 @@ candidato.
 3. Rebaixar a candidato todo gate cuja remoção não muda diff, erro, custo ou uso.
 4. Registrar `browser.evidence`, foco, teclado, leitor de tela e contraste composto como
    `manual`/`pending` até evidência real.
-5. Atualizar `MODULE.md` com o estado implementado e publicar `0.1.2` apenas se os critérios
+5. Atualizar `MODULE.md` com o estado implementado e publicar a versão vigente (`0.2.0`) apenas se os critérios
    1–11 estiverem verdes.
 
 **Saída/gate:** `repo verify module=template-auy --strict` verde duas vezes; nenhuma promessa manual
 aprovada por gate interno.
 
-**Estado observado (2026-12-21):** aceite executável rodado 2× para workspace, clippy, MSRV,
-docs, `deny`, `audit`, `machete`, links, exemplos e ferramenta de release. O núcleo empacota; a
-ordem de publicação `template-auy-macros-core → template-auy-macros → template-auy` é exercitada
-pelo workflow de release com `--dry-run`/`--locked`. O CLI `repo` existe e emite `gate-report/1`.
-O dossiê de referência depende do corpus externo `_ref/` (não versionado) e não é gate do módulo;
-evidência de navegador/AT/contraste composto permanece humana.
+**Estado observado (2026-12-21, versão 0.2.0):** aceite executável rodado 2× para workspace,
+clippy, MSRV, docs, `deny`, `audit`, `machete`, links, exemplos e ferramenta de release. A
+composição tipada `TemplatePage`/`TemplatePageError` (ADR 0005) e o `minify_document` da
+ferramenta de build foram incluídos; o perfil `minified` ainda não foi produzido nem medido. O
+núcleo empacota; a ordem de publicação `template-auy-macros-core → template-auy-macros →
+template-auy` é exercitada pelo workflow de release com `--dry-run`/`--locked`. O CLI `repo` existe
+e emite `gate-report/1`. O dossiê de referência depende do corpus externo `_ref/` (não versionado)
+e não é gate do módulo; evidência de navegador/AT/contraste composto permanece humana.
 
 **Rollback:** não publicar; reabrir a fase que falhou com ADR ligada ao diff.
 

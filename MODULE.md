@@ -89,6 +89,8 @@ public:
     - StrictPlan
     - SubmitKey
     - Swap
+    - TemplatePage
+    - TemplatePageError
     - ThirdPartyError
     - Trigger
     - TrustedMarkup
@@ -176,15 +178,20 @@ invariants:
     test: crates/template-auy-import/tests/import.rs
     oracle: derived
     counterexample: "Importador gera String crua, aceita javascript: ou omite descarte no relatório."
+  - id: template.page_composition
+    rule: "TemplatePage compõe regiões View type-state; conflito de região, h1 duplicado no main/região, asset fora do plano estrito ou posição conflitante falha com TemplatePageError; sem h1 no main mantém o do shell; Page é o único emissor."
+    test: crates/template-auy/tests/page.rs
+    oracle: derived
+    counterexample: "TemplatePage aceita header duplicado, asset ausente, posição divergente ou h1 em região; ou emite fora de html_auy::Page."
 ---
 
 # Composição SSR compilada
 
-> **Estado:** protótipo executável; nenhum crate publicado. O sinal do módulo é
-> `repo verify module=template-auy --strict` (CLI em `repo`). Evidência de navegador,
-> leitor de tela e contraste composto segue `manual`/`pending`. A sequência está em
-> [`docs/implementation/`](docs/implementation/README.md); este arquivo é a fonte de verdade do
-> contrato. `docs/design/20` consolida o histórico e `21` é o panorama.
+> **Estado:** versão 0.2.0; publicação pelo release (tag `v0.2.0`), sem publicar importador nem
+> ferramenta de build. Sinal: `repo verify module=template-auy --strict`. Evidência de
+> navegador/leitor de tela/contraste é `manual`/`pending`. Sequência em
+> [`docs/implementation/`](docs/implementation/README.md); este arquivo é o contrato; histórico em
+> `docs/design/20` e `21`.
 
 ## A frase de forma
 
@@ -227,13 +234,11 @@ expressão no cliente. Reutilização é composição Rust. Exemplo:
 - Novo elemento/atributo: muda `spec/elements.toml` de `html-auy`; a macro apenas consome a spec.
 - Nova forma de autoria: ADR ligada ao diff, caso `trybuild`, golden e invariant em `invariants`.
 - Nova política de CSP/cache: muda `CachePlan`/metadados no root, com ADR e população afetada.
-- Novo tipo de link, mídia, campo ou semântica: muda `html-auy` (spec, tipos, validadores e golden);
-  a template só projeta o tipo existente na AST. Ver
+- Novo tipo de link/mídia/campo/semântica: muda `html-auy`; a template só projeta o tipo da AST. Ver
   [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](https://github.com/st-all-one/html-auy/blob/main/docs/design/20-fronteira-de-aplicacao.md).
-- Novo token, regra de cascata, folha ou classe CSS: muda `css-auy`/`spec/css.toml` e o composition
-  root resolve o artefato; a template não depende de `css-auy`, não reexporta `CssIdent`/`TwClass`
-  e só compõe o `html_auy::Class`/`ClassList` já tipado na view (ADR 0002). Uma integração opcional
-  futura exige ADR, feature explícita e teste golden. Ver
+- Novo token/regra/folha CSS: muda `css-auy`; a template não depende dele, não reexporta
+  `CssIdent`/`TwClass` e usa `html_auy::Class`/`ClassList` (ADR 0002); integração futura exige ADR,
+  feature explícita e golden. Ver
   [`css-auy/docs/design/10-integracoes.md`](https://github.com/st-all-one/css-auy/blob/main/docs/design/10-integracoes.md).
 - Novo gate: preencher a matriz de [`docs/implementation/00-rigor-e-gates.md`](docs/implementation/00-rigor-e-gates.md) antes de entrar em `verify`.
 - Novo crate: são três (`macros-core`, `macros`, `template-auy`); release é ferramenta de build fora do workspace.
@@ -243,7 +248,9 @@ expressão no cliente. Reutilização é composição Rust. Exemplo:
 - Não reimplementar `html!`, escape, `Page`, `Markup`, `StyleSheet` ou `Composition`.
 - Não aceitar `askama`/`maud` como motor padrão: são referências/interop opcional; nenhum adaptador
   reintroduz emissor, parser de runtime ou escape hatch na API pública.
-- Não criar `SanitizedHtml` paralelo a `TrustedMarkup`: um único produtor auditado, um único tipo opaco.
+- Não criar `SanitizedHtml` paralelo a `TrustedMarkup`: um produtor auditado, um tipo opaco.
 - Não pôr nonce por requisição em HTML cacheável; CSP é estática por hash/allowlist.
+- Não minificar/comprimir em request: `minify_document` vive em `tools/template-auy-release`
+  (build, fora do workspace); entrada malformada falha explicitamente.
 - Não prometer LCP/INP/CLS, contraste ou resistência a ataque sem medição e evidência anexada.
 - Não adicionar gate por preferência: sinal → gate barato → erro acionável → medição → ADR → remoção.

@@ -2,6 +2,13 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
+## [0.2.0] — 2026-12-21
+
+### Alterado
+
+- A expansão de `view!` passa a preencher `View::h1_count` (via `template-auy-macros-core`), usado
+  por `TemplatePage` para validar a posse do `h1` sem perder a contagem literal da AST.
+
 ## [0.1.2] — 2026-12-21
 
 ### Adicionado

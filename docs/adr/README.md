@@ -10,6 +10,7 @@ Decisões operacionais e de contrato vigentes. O registro histórico do desenho 
 | [`0002-css-fora-da-superficie.md`](0002-css-fora-da-superficie.md) | `css-auy` fora da superfície; classes via `html_auy::Class` | aceito |
 | [`0003-release-e-pacotes.md`](0003-release-e-pacotes.md) | publicação ordenada e tarballs com licença/changelog | aceito |
 | [`0004-file-length-baseline.md`](0004-file-length-baseline.md) | dívida legada rastreada de arquivos > 500 linhas | aceito |
+| [`0005-composicao-tipada-de-pagina.md`](0005-composicao-tipada-de-pagina.md) | `TemplatePage` compõe regiões tipadas com assets e `h1` validados | aceito |
 
 ## Regras de ADR
 

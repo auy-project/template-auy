@@ -5,7 +5,7 @@ description: >
   typed HTML values from html-auy, deterministic meta for adapters, assets/cache/SEO,
   partials, third-party isolation, and MAIA gate verification.
 category: rust
-version: "0.1.2"
+version: "0.2.0"
 tags: [rust, ssr, template, html]
 license: "MIT OR Apache-2.0"
 ---
@@ -65,8 +65,13 @@ evidência executada; `not_verified`/`not_run` não são verde. Decisões vigent
 
 ### Página/documento
 
-Use `Page`/`ShellData` de `html-auy` no adaptador ou componente; a view `view!` monta a região
-de conteúdo e pode declarar `@asset` na raiz.
+Use `TemplatePage` para compor `main` + regiões (`header`, `before_main`, `after_main`, `footer`)
+como `View` e delegar o documento inteiro ao `html_auy::Page`; cada região só pode ser definida
+uma vez (a segunda chamada não compila) e `finish` recebe `AssetPlan<StrictPlan>` e valida plano
+estrito, posição de assets, conflito de região e posse do `h1` com `TemplatePageError`. Sem `h1`
+no `main`, o `h1` do shell é mantido; mais de um `h1` no `main` ou `h1` em região falha com
+`page.heading`. A view `view!` monta a região de conteúdo e pode declarar `@asset` na raiz; sem
+composição, use `Page`/`ShellData` de `html-auy` no adaptador.
 
 ### Fragmento/partial
 
@@ -81,7 +86,9 @@ root. Não coloque `on*`/JS inline na view.
 ### Assets, cache e SEO
 
 Declare `@asset("app.js", head);` na raiz; resolva `AssetPlan::strict()`/`AssetManifest` no root;
-entregue `Rendered` com `CachePlan`, `CspPlan` e `SeoData` ao adaptador.
+entregue `Rendered` com `CachePlan`, `CspPlan` e `SeoData` ao adaptador. Minificação é etapa de
+build fora do workspace (`tools/template-auy-release::minify_document`), nunca da view nem do
+request; o perfil `minified` ainda não é produzido nem medido.
 
 ### Conteúdo de terceiro ou JSON
 
@@ -102,4 +109,9 @@ para JSON em script. Nunca interpole markup cru.
 - `Img` não tem `render` público direto: use `Picture::new(img).render()`.
 - `Field::file` aceita `html_auy::Accept` (ex.: `Accept::IMAGES_AND_PDF`), não `Some(AttrVal)`.
 - `Class::of` recebe `&[T]` onde `T: html_auy::ClassToken`; para constante use `Class::new`.
+- Região de `TemplatePage` é `View`, não `Markup` nem `String`; o plano de assets precisa ser
+  `AssetPlan<StrictPlan>`. `h1_count` conta apenas `h1` literais da AST; componentes dinâmicos
+  ainda dependem do `audit` do documento final.
+- `minify_document` pertence a `tools/template-auy-release` (build, não publicável) e não pode ser
+  chamado em request nem usado para escolher perfil por requisição.
 - `docs/ref` não é contrato nem gate: sem `_ref/` o dossiê fica pendente.

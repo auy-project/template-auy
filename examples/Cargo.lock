@@ -139,7 +139,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "html-auy",
  "template-auy-macros",
@@ -157,7 +157,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy-macros"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "html-auy",
  "proc-macro2",
@@ -167,7 +167,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy-macros-core"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "proc-macro2",
  "quote",

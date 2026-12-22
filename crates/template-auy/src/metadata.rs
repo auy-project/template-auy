@@ -51,9 +51,21 @@ pub struct View {
     pub operations: &'static [OperationMeta],
     /// Assets declarados e deduplicados por chave.
     pub assets: &'static [AssetMeta],
+    /// Quantidade de elementos `h1` literais na AST da view.
+    ///
+    /// É um metadado de composição: `TemplatePage` recusa mais de um `h1` no `main`,
+    /// recusa `h1` em regiões e só transfere a posse do título ao shell quando o
+    /// `main` declara exatamente um. Componentes dinâmicos continuam sujeitos ao
+    /// `audit` do documento final.
+    pub h1_count: usize,
 }
 
 impl View {
+    /// `true` quando a view declara exatamente um `h1`.
+    #[must_use]
+    pub const fn has_single_h1(&self) -> bool {
+        self.h1_count == 1
+    }
     /// O HTML como texto.
     #[must_use]
     pub fn as_str(&self) -> &str {

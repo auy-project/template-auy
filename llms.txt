@@ -13,5 +13,8 @@ Comandos:
 
 Regras: sem `render(template, context)`, sem `Raw`/`|safe`, sem I/O/relógio na view; classes via
 `html_auy::Class` (sem dependência `css-auy`); terceiros via `ExternalFrame`/`RenderRegistry`;
-evidência humana (navegador/AT/contraste) é do consumidor. Release publica em ordem
+`TemplatePage` compõe documento único com regiões type-state; `finish` exige
+`AssetPlan<StrictPlan>`, valida assets/regiões/h1 e mantém o h1 do shell quando o main não declara
+h1; evidência humana (navegador/AT/contraste) é do consumidor. Minificação (`minify_document`) é
+ferramenta de build fora do workspace, nunca de request. Release publica em ordem
 `template-auy-macros-core → template-auy-macros → template-auy`.

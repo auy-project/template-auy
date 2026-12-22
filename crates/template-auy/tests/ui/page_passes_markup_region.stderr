@@ -1,0 +1,18 @@
+error[E0308]: mismatched types
+ --> tests/ui/page_passes_markup_region.rs:8:44
+  |
+8 |     let _ = TemplatePage::new(main).header(region.markup);
+  |                                     ------ ^^^^^^^^^^^^^ expected `View`, found `Markup`
+  |                                     |
+  |                                     arguments to this method are incorrect
+  |
+note: method defined here
+ --> src/page.rs
+  |
+  |     pub fn header(mut self, view: View) -> TemplatePage<true, BEFORE_MAIN, AFTER_MAIN, FOOTER> {
+  |            ^^^^^^
+help: consider removing the tuple struct field `markup`
+  |
+8 -     let _ = TemplatePage::new(main).header(region.markup);
+8 +     let _ = TemplatePage::new(main).header(region);
+  |

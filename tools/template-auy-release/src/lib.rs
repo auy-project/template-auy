@@ -8,6 +8,10 @@ use flate2::Compression;
 use flate2::write::GzEncoder;
 use sha2::{Digest, Sha256};
 
+mod minify;
+
+pub use minify::{MinifyError, minify_document};
+
 /// Artefato nomeado do release.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Artifact {
