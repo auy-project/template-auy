@@ -5,7 +5,7 @@ description: >
   typed HTML values from html-auy, deterministic meta for adapters, assets/cache/SEO,
   partials, third-party isolation, and MAIA gate verification.
 category: rust
-version: "0.4.0"
+version: "0.5.0"
 tags: [rust, ssr, template, html]
 license: "MIT OR Apache-2.0"
 ---
@@ -86,6 +86,9 @@ root. Não coloque `on*`/JS inline na view. Para login/OTP/passkey, `FieldState`
 `autofocus`; `Field::input(..., InputType::Password, ...)` nunca emite `value`; o prelude reexporta
 `InputMode`, `EnterKeyHint`, `Autocapitalize` e `Autocorrect`. O `view!` aceita os mesmos atributos
 globais da spec de `html-auy` 0.4 e `audit` exige no máximo um `autofocus` no documento final.
+`template_auy::html_auy` reexporta o crate acompanhante; o prelude inclui `ShellData`, `Regions`,
+`Id`, `LUrl`, `Src`, `WidthPx`, `Decoding` e `Integrity`. `href="/"`/`src="/a.png"` literais são
+validados em compilação; `data-file-id` e `data_file_id` são equivalentes.
 
 ### Assets, cache e SEO
 

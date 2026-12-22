@@ -397,13 +397,13 @@ de `script`/`style`/`pre`/`textarea`; o perfil `minified` ainda não foi produzi
 3. Rebaixar a candidato todo gate cuja remoção não muda diff, erro, custo ou uso.
 4. Registrar `browser.evidence`, foco, teclado, leitor de tela e contraste composto como
    `manual`/`pending` até evidência real.
-5. Atualizar `MODULE.md` com o estado implementado e publicar a versão vigente (`0.4.0`) apenas se os critérios
+5. Atualizar `MODULE.md` com o estado implementado e publicar a versão vigente (`0.5.0`) apenas se os critérios
    1–11 estiverem verdes.
 
 **Saída/gate:** `repo verify module=template-auy --strict` verde duas vezes; nenhuma promessa manual
 aprovada por gate interno.
 
-**Estado observado (2026-12-22, versão 0.4.0):** `./repo verify module=template-auy --strict`
+**Estado observado (2026-12-22, versão 0.5.0):** `./repo verify module=template-auy --strict`
 verde 2×, cobrindo workspace, clippy, docs, links, exemplos, ferramenta de release, `cargo deny`,
 `cargo machete` e pacote. A composição tipada `TemplatePage`/`TemplatePageError` (ADR 0005), o
 `minify_document` da ferramenta de build, o upload multipart com `UploadMethod`/`Accept::ALL` e

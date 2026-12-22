@@ -2,7 +2,7 @@
 
 ## Identidade
 
-- versão atual: `0.4.0`
+- versão atual: `0.5.0`
 - módulo: `template-auy`; token: `view`; owner: `st-all-one`; adoção: `critical`; waivers: `[]`
 - três crates publicáveis: `template-auy-macros-core`, `template-auy-macros`, `template-auy`
 - ferramenta não publicável: `template-auy-import`; ferramenta de build fora do workspace:
@@ -22,7 +22,10 @@ conferido por `tools/check_surface.py`. O prelude reexporta o vocabulário de `h
 de contrato, incluindo `TemplatePage`, `TemplatePageError` e `StrictPlan`. CSS não é reexportado:
 classes usam `html_auy::Class`/`ClassList`; folhas e tokens ficam em `css-auy` no composition root.
 Para autenticação/OTP/passkey, o prelude também reexporta `Autocapitalize`, `Autocorrect`,
-`EnterKeyHint` e `InputMode`; `FieldState` aplica os builders tipados de `html-auy` 0.4.
+`EnterKeyHint` e `InputMode`; `FieldState` aplica os builders tipados de `html-auy` 0.4. O
+`template_auy::html_auy` reexporta o crate acompanhante e o prelude inclui `ShellData`, `Regions`,
+`Id`, `LUrl`, `Src`, `WidthPx`, `Decoding` e `Integrity`; `href="/"`/`src="/a.png"` literais são
+validados em compilação e `data-file-id`/`data_file_id` são equivalentes (ADR 0008).
 
 ## Como escrever
 
@@ -106,6 +109,8 @@ determinísticos.
 - ADR 0007: integração com `html-auy` 0.4.0; `FieldState` de autenticação, `status_id` e os tipos
   `InputMode`/`EnterKeyHint`/`Autocapitalize`/`Autocorrect` entram no prelude; nenhum emissor de
   HTML novo.
+- ADR 0008: reexport `html_auy`, prelude ampliado, atributos literais preservados por `view!` e
+  nomes hifenizados aceitos pelo parser; erros de URL literal insegura falham em compilação.
 
 ## Qualidade, testes e comandos
 

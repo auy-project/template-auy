@@ -8,6 +8,7 @@
 
 extern crate alloc;
 
+pub use html_auy;
 pub use html_auy::JsonForScript;
 mod agent;
 mod asset;

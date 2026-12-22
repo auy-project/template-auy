@@ -2,6 +2,20 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
+## [0.5.0] — 2026-12-22
+
+### Adicionado
+
+- `template_auy::html_auy` reexporta o crate acompanhante; o prelude ganha `ShellData`,
+  `Regions`, `Id`, `LUrl`, `Src`, `WidthPx`, `Decoding` e `Integrity`.
+- `view!` preserva atributos de string literal e delega `href`/`src` ao `html!` tipado; nomes
+  hifenizados (`data-file-id`, `aria-labelledby`) são aceitos e normalizados.
+
+### Alterado
+
+- Versão alinhada ao workspace `template-auy 0.5.0`; `html-auy 0.4.0` continua a dependência de
+  runtime e a AST própria não muda.
+
 ## [0.4.0] — 2026-12-22
 
 ### Adicionado

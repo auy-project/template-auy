@@ -1,6 +1,6 @@
 {
   "format": "index/1",
-  "manifestsHash": "sha256:fc7fe04dd844d34ada582a631d6ce281a1847a725a63316d82e434498031ccbf",
+  "manifestsHash": "sha256:32a6c5faf8c45a4936a5f748b33bc9656161faf03f1f08e53600bad25a18b248",
   "modules": [
     {
       "commands": {
@@ -17,6 +17,7 @@
         "template.no_raw_html",
         "template.semantic_base",
         "template.compile_time",
+        "template.view.literal_attr",
         "template.no_client_state",
         "template.assets.declared",
         "template.canonical_bytes",
@@ -70,6 +71,7 @@
         "ExternalFrame",
         "ExternalHtml",
         "Form",
+        "html_auy",
         "JsonForScript",
         "MediaMode",
         "Method",

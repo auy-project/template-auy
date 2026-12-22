@@ -7,6 +7,7 @@
 //! `leave_children` emite a construção inteira, com delimitadores sempre como
 //! [`proc_macro2::Group`] (nunca `Punct`).
 
+use alloc::string::ToString;
 use alloc::vec;
 use alloc::vec::Vec;
 use core::str::FromStr;
@@ -228,7 +229,10 @@ impl<'a> CodegenProjector<'a> {
             }
             AttrValue::Expr(expr) => {
                 let tokens = self.expr_tokens(expr.span);
-                quote! { #name = ( #tokens ) }
+                string_literal(&tokens).map_or_else(
+                    || quote! { #name = ( #tokens ) },
+                    |literal| quote! { #name = #literal },
+                )
             }
         }
     }
@@ -296,6 +300,22 @@ impl<'a> CodegenProjector<'a> {
             parenthesized(quote! { <#path as ::template_auy::Component>::render(#path #init) });
         self.append_expr(output);
     }
+}
+
+/// Literal de string isolado, para que o `html!` aplique a mesma validação tipada do caminho literal.
+fn string_literal(tokens: &TokenStream) -> Option<PmLiteral> {
+    let mut iter = tokens.clone().into_iter();
+    let TokenTree::Literal(literal) = iter.next()? else {
+        return None;
+    };
+    if iter.next().is_some() {
+        return None;
+    }
+    let text = literal.to_string();
+    let raw = text
+        .strip_prefix('r')
+        .is_some_and(|rest| rest.starts_with('"') || rest.starts_with('#'));
+    (text.starts_with('"') || raw).then_some(literal)
 }
 
 fn operation_meta(operation: &Operation) -> TokenStream {

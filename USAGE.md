@@ -23,12 +23,15 @@ fn page(title: &str) -> View {
 
 - `view!` é a macro principal; ela expande para uma expressão Rust que produz `View`
   (`Markup` + operações + assets + `h1_count`).
-- O prelude reúne o vocabulário de `html-auy` (`Text`, `Href`, `Class`, `Field`, `Picture`…) e
-  os tipos de contrato (`TemplatePage`, `TemplatePageError`, `StrictPlan`, `AssetPlan`,
-  `CachePlan`, `Rendered`, `SeoData`, `PartialResponse`…). `FieldState` aceita os builders de
-  autenticação (`autocomplete`, `inputmode`, `enterkeyhint`, `spellcheck`, `autocapitalize`,
-  `autocorrect`, `autofocus`); `InputMode`, `EnterKeyHint`, `Autocapitalize` e `Autocorrect` estão
-  no prelude. O guia completo está em [`docs/usage/README.md`](docs/usage/README.md).
+- O prelude reúne o vocabulário de `html-auy` (`Text`, `Href`, `Class`, `Field`, `Picture`,
+  `ShellData`, `Regions`, `Id`, `LUrl`, `Src`, `WidthPx`, `Decoding`, `Integrity`…) e os tipos de
+  contrato (`TemplatePage`, `TemplatePageError`, `StrictPlan`, `AssetPlan`, `CachePlan`, `Rendered`,
+  `SeoData`, `PartialResponse`…). `template_auy::html_auy` reexporta o crate acompanhante.
+  `FieldState` aceita os builders de autenticação (`autocomplete`, `inputmode`, `enterkeyhint`,
+  `spellcheck`, `autocapitalize`, `autocorrect`, `autofocus`); `InputMode`, `EnterKeyHint`,
+  `Autocapitalize` e `Autocorrect` estão no prelude. `href="/"` e `data-file-id="42"` compilam
+  como literais validados; `javascript:`/`data:` falham em compilação. O guia completo está em
+  [`docs/usage/README.md`](docs/usage/README.md).
 - O contrato normativo fica em [`MODULE.md`](MODULE.md); o guia completo em
   [`docs/usage/README.md`](docs/usage/README.md) e a decisão da composição de página em
   [`docs/adr/0005-composicao-tipada-de-pagina.md`](docs/adr/0005-composicao-tipada-de-pagina.md).

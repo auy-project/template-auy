@@ -23,7 +23,7 @@ workspace = true
 
 [dependencies]
 html-auy = { version = "0.4.0" }
-template-auy-macros = { version = "0.4.0", path = "../template-auy-macros" }
+template-auy-macros = { version = "0.5.0", path = "../template-auy-macros" }
 
 [dev-dependencies]
 html-auy = { version = "0.4.0", features = ["audit"] }

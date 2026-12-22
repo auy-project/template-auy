@@ -2,7 +2,25 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
-## [Unreleased]
+## [0.5.0] — 2026-12-22
+
+### Adicionado
+
+- `pub use html_auy` na raiz e prelude ampliado com `ShellData`, `Regions`, `Id`, `LUrl`, `Src`,
+  `WidthPx`, `Decoding` e `Integrity`, reduzindo o consumidor a um único caminho normal.
+- `view!` preserva atributos de string literal e delega `href`/`src` ao validador tipado do
+  `html!`; valores inseguros falham em compilação (`tests/view_ui.rs`).
+- Nomes de atributo com hífen (`data-file-id`, `aria-labelledby`) são aceitos e normalizados como
+  sublinhado, sem segunda allowlist.
+- ADR 0008 e testes positivos/negativos de ergonomia em `tests/view.rs`.
+
+### Alterado
+
+- Versão do workspace e das três crates publicáveis elevada para `0.5.0`; dependência interna
+  `template-auy-macros-core`/`template-auy-macros` alinhada e importador atualizado.
+- README, `USAGE.md`, `docs/usage/README.md`, `SKILL.md`, `llms.txt` e `llms-full.txt`
+  sincronizados com a versão e a superfície de atributos literais/reexport.
+- Exemplos atualizados para `css-auy 0.2.3` (registry) no workspace separado de `examples/`.
 
 ## [0.4.0] — 2026-12-22
 

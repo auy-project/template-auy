@@ -14,7 +14,8 @@ pub use crate::{
 };
 pub use html_auy::{
     Accept, Alt, AttrVal, Audio, Autocapitalize, Autocomplete, Autocorrect, Class, Controls,
-    EnterKeyHint, ExternalUrl, Field, FieldName, FieldState, HeightPx, Href, Img, InputMode,
-    InputType, JsonForScript, Label, Lang, Loading, Markup, MediaSource, Mime, Msg, Picture,
-    ProjectionKind, Render, SemanticNode, Source, Text, Track, Video, html,
+    Decoding, EnterKeyHint, ExternalUrl, Field, FieldName, FieldState, HeightPx, Href, Id, Img,
+    InputMode, InputType, Integrity, JsonForScript, LUrl, Label, Lang, Loading, Markup,
+    MediaSource, Mime, Msg, Picture, ProjectionKind, Regions, Render, SemanticNode, ShellData,
+    Source, Src, Text, Track, Video, WidthPx, html,
 };

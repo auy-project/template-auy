@@ -124,7 +124,7 @@ pub fn parse(
     }
 }
 
-struct Cursor {
+pub(crate) struct Cursor {
     tokens: Vec<TokenTree>,
     index: usize,
 }
@@ -137,15 +137,15 @@ impl Cursor {
         }
     }
 
-    fn peek(&self) -> Option<&TokenTree> {
+    pub(crate) fn peek(&self) -> Option<&TokenTree> {
         self.tokens.get(self.index)
     }
 
-    fn peek_at(&self, offset: usize) -> Option<&TokenTree> {
+    pub(crate) fn peek_at(&self, offset: usize) -> Option<&TokenTree> {
         self.tokens.get(self.index.saturating_add(offset))
     }
 
-    fn bump(&mut self) -> Option<TokenTree> {
+    pub(crate) fn bump(&mut self) -> Option<TokenTree> {
         let token = self.tokens.get(self.index).cloned();
         if token.is_some() {
             self.index = self.index.saturating_add(1);
@@ -235,7 +235,8 @@ impl Parser<'_> {
         while let Some(TokenTree::Ident(attr_ident)) = cursor.peek() {
             let attr_ident = attr_ident.clone();
             cursor.bump();
-            attrs.push(self.parse_attr(cursor, &attr_ident, spec));
+            let attr_name = crate::attr_name::parse_attr_name(cursor, &attr_ident);
+            attrs.push(self.parse_attr(cursor, &attr_ident, attr_name, spec));
         }
         let children = match cursor.peek() {
             Some(TokenTree::Group(group)) if group.delimiter() == Delimiter::Brace => {
@@ -271,10 +272,11 @@ impl Parser<'_> {
         &mut self,
         cursor: &mut Cursor,
         ident: &Ident,
+        name: String,
         spec: Option<&'static crate::schema::ElementSpec>,
     ) -> Attr {
         let span = self.coord(ident.span());
-        let name = AttrName::owned(ident.to_string().replace('_', "-"));
+        let name = AttrName::owned(name);
         let position = spec
             .and_then(|spec| self.schema.attr(spec, name.text()))
             .map_or(Position::Attr, |attr| attr.position);

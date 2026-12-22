@@ -1,0 +1,19 @@
+error: `href="javascript:alert(1)"` não é um destino interno válido
+         = regra: contexto de escape (D1)
+         = ajuda: use `/caminho`, `#fragmento` ou a forma tipada `href=(Href::internal(…))` / `Href::external(…)`
+ --> tests/ui/view_literal_href.rs:4:28
+  |
+4 |     let _ = view! { a href="javascript:alert(1)" { Text::new("x") } };
+  |                            ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unreachable expression
+ --> tests/ui/view_literal_href.rs:4:13
+  |
+4 |     let _ = view! { a href="javascript:alert(1)" { Text::new("x") } };
+  |             ^^^^^^^^^^^^^^^---------------------^^^^^^^^^^^^^^^^^^^^^
+  |             |              |
+  |             |              any code following this expression is unreachable
+  |             unreachable expression
+  |
+  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+  = note: this warning originates in the macro `view` (in Nightly builds, run with -Z macro-backtrace for more info)

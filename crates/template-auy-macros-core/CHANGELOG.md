@@ -2,6 +2,20 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
+## [0.5.0] — 2026-12-22
+
+### Adicionado
+
+- O codegen detecta atributos de string literal e os emite como literal para o `html!`, mantendo
+  a validação tipada de `href`/`src` em compilação.
+- O parser aceita nomes de atributo hifenizados (`data-file-id`, `aria-labelledby`) e os
+  normaliza para sublinhado; a leitura do nome foi extraída para `attr_name.rs`.
+
+### Alterado
+
+- Versão alinhada ao workspace `template-auy 0.5.0`; AST `template-ast/1` e validadores mantêm o
+  contrato existente.
+
 ## [0.4.0] — 2026-12-22
 
 ### Alterado

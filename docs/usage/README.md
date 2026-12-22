@@ -23,9 +23,11 @@ O caminho normal é `template_auy::prelude::*`. O prelude reexporta `view!`, o c
 metadados (`AssetPlan`, `CachePlan`, `Rendered`, `SeoData`, `Partial`, `AgentFragment`…) e o
 vocabulário tipado de `html-auy` (`Markup`, `Text`, `Msg`, `Href`, `Class`, `Field`, `FieldState`,
 `InputMode`, `EnterKeyHint`, `Autocapitalize`, `Autocorrect`, `Img`, `Picture`, `Render`,
-`SemanticNode`…). A lista de contratos está em
-[`../../MODULE.md`](../../MODULE.md) e `public.contracts` é conferido contra `lib.rs` por
-`python3 tools/check_surface.py`.
+`SemanticNode`, `ShellData`, `Regions`, `Id`, `LUrl`, `Src`, `WidthPx`, `Decoding`, `Integrity`…).
+O crate `html_auy` acompanha o `template-auy` e também está reexportado em
+`template_auy::html_auy`; quem declara `html-auy` direto deve alinhar a versão. A lista de
+contratos está em [`../../MODULE.md`](../../MODULE.md) e `public.contracts` é conferido contra
+`lib.rs` por `python3 tools/check_surface.py`.
 
 ## Regras de autoria
 
@@ -33,8 +35,11 @@ vocabulário tipado de `html-auy` (`Markup`, `Text`, `Msg`, `Href`, `Class`, `Fi
   `html-auy`; um nome novo não entra por string.
 - Texto usa `Msg` (catálogo estático) ou `Text::new(&str)` (dado dinâmico). `String`/`&str` cru
   como filho falha.
-- URL usa `Href`/`LUrl`; classe usa `Class`/`ClassList`; mídia usa `Img`/`Picture`/`Video`/`Audio`
-  de `html-auy`.
+- URL usa `Href`/`LUrl`; literais seguros como `href="/"` e `src="/a.png"` também compilam e são
+  validados pelo `html!` (`javascript:`, `data:`, `//host` falham em compilação). Classe usa
+  `Class`/`ClassList`; mídia usa `Img`/`Picture`/`Video`/`Audio` de `html-auy`.
+- Atributos hifenizados (`aria-labelledby`, `data-file-id`) e com sublinhado (`aria_labelledby`,
+  `data_file_id`) são equivalentes.
 - Blocos Rust (`@if`, `@for`, `@match`) aceitam valores tipados; não há I/O, relógio, id aleatório,
   ambiente ou path escolhido pelo template.
 - Componentes são structs Rust chamadas com `Component` e props explícitas; filhos são `Markup`.
@@ -225,7 +230,7 @@ de 12.288 bytes e termina com o comando de verificação.
 ## Publicação e limites
 
 Os três crates são publicados em ordem `template-auy-macros-core → template-auy-macros →
-template-auy` pelo workflow de release a partir da tag `v0.4.0`. O importador legado
+template-auy` pelo workflow de release a partir da tag `v0.5.0`. O importador legado
 `template-auy-import` e a ferramenta de build `tools/template-auy-release` não são publicados.
 
 A ferramenta de build expõe `minify_document(&str) -> Result<String, MinifyError>` para o perfil

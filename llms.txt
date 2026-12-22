@@ -22,5 +22,8 @@ do workspace, nunca de request. Upload multipart usa `Form::upload`/`upload_with
 `CacheClass::NoStore` (`no-store`, sem `304`). Login/OTP/passkey usam `FieldState` tipado
 (`autocomplete`, `inputmode`, `enterkeyhint`, `spellcheck`, `autocapitalize`, `autocorrect`,
 `autofocus`); `password` nunca emite `value`; o prelude reexporta `InputMode`, `EnterKeyHint`,
-`Autocapitalize` e `Autocorrect`. Release publica em ordem
+`Autocapitalize`, `Autocorrect`, `ShellData`, `Regions`, `Id`, `LUrl`, `Src`, `WidthPx`,
+`Decoding` e `Integrity`; `template_auy::html_auy` reexporta o crate acompanhante. `href`/`src`
+literais seguros compilam e valores inseguros falham em compilação; `data-file-id` e
+`data_file_id` são equivalentes. Release publica em ordem
 `template-auy-macros-core → template-auy-macros → template-auy`.

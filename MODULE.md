@@ -60,6 +60,7 @@ public:
     - ExternalFrame
     - ExternalHtml
     - Form
+    - html_auy
     - JsonForScript
     - MediaMode
     - Method
@@ -129,6 +130,11 @@ invariants:
     test: crates/template-auy-macros/tests/ui/template_type_error.rs
     oracle: derived
     counterexample: "Tipo errado em atributo compila ou o binário aceita template por caminho em runtime."
+  - id: template.view.literal_attr
+    rule: "Literal string em view! chega ao html! como literal (href/src validados em compilação); atributos hifenizados são aceitos e o prelude reexporta html_auy."
+    test: crates/template-auy/tests/view_ui.rs
+    oracle: derived
+    counterexample: "href=\"javascript:alert(1)\" compila ou data-file-id=\"42\" falha."
   - id: template.no_client_state
     rule: "Sem VDOM, hidratação, ilhas com estado serializado ou avaliação de expressão no navegador; partial é projeção da mesma AST."
     test: crates/template-auy/tests/client.rs
@@ -188,17 +194,17 @@ invariants:
 
 # Composição SSR compilada
 
-> **Estado:** versão 0.4.0; publicação pelo release (tag `v0.4.0`), sem publicar importador nem
+> **Estado:** versão 0.5.0; release (tag `v0.5.0`), sem publicar importador nem
 > ferramenta de build. Sinal: `repo verify module=template-auy --strict`. Evidência de
-> navegador/leitor de tela/contraste é `manual`/`pending`. Sequência em
+> navegador/AT/contraste é `manual`/`pending`. Sequência em
 > [`docs/implementation/`](docs/implementation/README.md); este arquivo é o contrato; histórico em
 > `docs/design/20` e `21`.
 
 ## A frase de forma
 
-`template-auy` transforma uma descrição declarativa em uma expressão Rust tipada, valida-a em
-compilação e entrega `html_auy::Markup` mais metadados determinísticos ao adaptador HTTP. O
-template é código-fonte, não dado de runtime; o produto é um artefato, não uma árvore mutável.
+`template-auy` transforma descrição declarativa em expressão Rust tipada, validada em compilação,
+entregando `html_auy::Markup` e metadados determinísticos ao adaptador HTTP. Template é código-fonte,
+não dado de runtime; produto é artefato, não árvore mutável.
 
 ```text
 middleware/roteador decide → view!/AST renderiza → adaptador publica
@@ -206,7 +212,7 @@ middleware/roteador decide → view!/AST renderiza → adaptador publica
 
 ## Formas de autoria suportadas
 
-A sintaxe cobre uma página SSR real sem decidir autoridade, escape, URL, arquivo nem efeito.
+A sintaxe cobre SSR real sem decidir autoridade, escape, URL, arquivo nem efeito.
 
 | Forma | Contrato |
 |---|---|
@@ -216,8 +222,8 @@ A sintaxe cobre uma página SSR real sem decidir autoridade, escape, URL, arquiv
 | Componente `props(...)` e filhos | props explícitas; filhos são `Markup`, nunca `String` |
 | `Table`, `Operation`, `Partial`, `ExternalFrame`, `JsonForScript` | `Table` exige `caption`/`scope`; `Operation` é metadado; partial usa a mesma AST; terceiro é estrito; JSON escapa `<>&'` |
 
-Não existem `include`, `extends`, `import` por string, nome interpolado, spread livre, `on*` ou
-expressão no cliente. Reutilização é composição Rust. Exemplo:
+Não existem `include`, `extends`, import por string, nome interpolado, spread livre, `on*` ou
+expressão no cliente; reutilização é composição Rust. Exemplo:
 `view! { article(class=(Class::new("card"))) { h1 { M::Title } } }`.
 
 ## Fronteira de autoria
@@ -232,26 +238,25 @@ expressão no cliente. Reutilização é composição Rust. Exemplo:
 
 ## Como mudar
 
-- Novo elemento/atributo: muda `spec/elements.toml` de `html-auy`; a macro apenas consome a spec.
+- Novo elemento/atributo: muda `spec/elements.toml` de `html-auy`; a macro consome a spec.
 - Nova forma de autoria: ADR ligada ao diff, caso `trybuild`, golden e invariant em `invariants`.
 - Nova política de CSP/cache: muda `CachePlan`/metadados no root, com ADR e população afetada.
-- Novo tipo de link/mídia/campo/semântica: muda `html-auy`; a template só projeta o tipo da AST. Ver
-  [`html-auy/docs/design/20-fronteira-de-aplicacao.md`](https://github.com/auy-project/html-auy/blob/main/docs/design/20-fronteira-de-aplicacao.md).
-- Novo token/regra/folha CSS: muda `css-auy`; a template não depende dele, não reexporta
-  `CssIdent`/`TwClass` e usa `html_auy::Class`/`ClassList` (ADR 0002); integração futura exige ADR,
-  feature explícita e golden. Ver
-  [`css-auy/docs/design/10-integracoes.md`](https://github.com/auy-project/css-auy/blob/main/docs/design/10-integracoes.md).
+- Novo tipo de link/mídia/campo/semântica: muda `html-auy`; a template projeta o tipo da AST
+  ([fronteira](https://github.com/auy-project/html-auy/blob/main/docs/design/20-fronteira-de-aplicacao.md)).
+- Novo token/regra/folha CSS: muda `css-auy`; a template usa `html_auy::Class`/`ClassList` (ADR 0002);
+  integração futura exige ADR, feature e golden
+  ([integrações](https://github.com/auy-project/css-auy/blob/main/docs/design/10-integracoes.md)).
 - Novo gate: preencher a matriz de [`docs/implementation/00-rigor-e-gates.md`](docs/implementation/00-rigor-e-gates.md) antes de entrar em `verify`.
-- Novo crate: são três (`macros-core`, `macros`, `template-auy`); release é ferramenta de build fora do workspace.
+- Novo crate: são três (`macros-core`, `macros`, `template-auy`); release fica fora do workspace.
 
 ## Não fazer
 
 - Não reimplementar `html!`, escape, `Page`, `Markup`, `StyleSheet` ou `Composition`.
-- Não aceitar `askama`/`maud` como motor padrão: são referências/interop opcional; nenhum adaptador
-  reintroduz emissor, parser de runtime ou escape hatch na API pública.
+- Não usar `askama`/`maud` como motor padrão: são interop opcional; nenhum adaptador reintroduz
+  emissor, parser de runtime ou escape hatch.
 - Não criar `SanitizedHtml` paralelo a `TrustedMarkup`: um produtor auditado, um tipo opaco.
 - Não pôr nonce por requisição em HTML cacheável; CSP é estática por hash/allowlist.
-- Não minificar/comprimir em request: `minify_document` vive em `tools/template-auy-release`
-  (build, fora do workspace); entrada malformada falha explicitamente.
+- Não minificar em request: `minify_document` vive em `tools/template-auy-release`
+  (build, fora do workspace); entrada malformada falha.
 - Não prometer LCP/INP/CLS, contraste ou resistência a ataque sem medição e evidência anexada.
 - Não adicionar gate por preferência: sinal → gate barato → erro acionável → medição → ADR → remoção.

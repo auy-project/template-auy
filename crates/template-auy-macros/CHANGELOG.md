@@ -2,6 +2,13 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
+## [0.5.0] — 2026-12-22
+
+### Alterado
+
+- Versão alinhada ao workspace `template-auy 0.5.0` e à dependência
+  `template-auy-macros-core 0.5.0`; a ponte proc-macro continua sem regra de linguagem própria.
+
 ## [0.4.0] — 2026-12-22
 
 ### Alterado

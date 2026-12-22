@@ -27,6 +27,7 @@
 extern crate alloc;
 
 pub mod ast;
+pub(crate) mod attr_name;
 pub mod codegen;
 pub mod diag;
 pub mod order;
