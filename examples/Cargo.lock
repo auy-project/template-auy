@@ -39,6 +39,8 @@ dependencies = [
 [[package]]
 name = "css-auy"
 version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7c49581a001901db658f72f2a984829a14e878083eb74b3dd5286207e8a2fe90"
 dependencies = [
  "css-auy-macros",
 ]
@@ -46,6 +48,8 @@ dependencies = [
 [[package]]
 name = "css-auy-macros"
 version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b3d78208e812226158bfe4a01a3b481787cdf1fa578c2b27187c4b071ef2bed6"
 dependencies = [
  "css-auy-macros-core",
  "proc-macro2",
@@ -55,6 +59,8 @@ dependencies = [
 [[package]]
 name = "css-auy-macros-core"
 version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9f7718a0cd91c9f4432aae20f0a2e1d81b0f14662efd1622dfc2cf7720aec706"
 dependencies = [
  "proc-macro2",
  "quote",
