@@ -12,6 +12,7 @@ Decisões operacionais e de contrato vigentes. O registro histórico do desenho 
 | [`0004-file-length-baseline.md`](0004-file-length-baseline.md) | dívida legada rastreada de arquivos > 500 linhas | aceito |
 | [`0005-composicao-tipada-de-pagina.md`](0005-composicao-tipada-de-pagina.md) | `TemplatePage` compõe regiões tipadas com assets e `h1` validados | aceito |
 | [`0006-upload-nostore-e-reexports.md`](0006-upload-nostore-e-reexports.md) | Upload multipart, `CacheClass::NoStore` e reexports de `Accept`/`UploadMethod`/mídia | aceito |
+| [`0007-integracao-html-auy-0.4-autenticacao.md`](0007-integracao-html-auy-0.4-autenticacao.md) | Integração com `html-auy` 0.4.0: autenticação de campo, `status_id` e reexports do prelude | aceito |
 
 ## Regras de ADR
 

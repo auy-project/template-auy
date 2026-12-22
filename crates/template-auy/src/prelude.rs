@@ -13,8 +13,8 @@ pub use crate::{
     TrustedMarkup, UploadMethod, VaryKey, View, compare_bytes, compare_dom, confirmation_form,
 };
 pub use html_auy::{
-    Accept, Alt, AttrVal, Audio, Autocomplete, Class, Controls, ExternalUrl, Field, FieldName,
-    FieldState, HeightPx, Href, Img, InputType, JsonForScript, Label, Lang, Loading, Markup,
-    MediaSource, Mime, Msg, Picture, ProjectionKind, Render, SemanticNode, Source, Text, Track,
-    Video, html,
+    Accept, Alt, AttrVal, Audio, Autocapitalize, Autocomplete, Autocorrect, Class, Controls,
+    EnterKeyHint, ExternalUrl, Field, FieldName, FieldState, HeightPx, Href, Img, InputMode,
+    InputType, JsonForScript, Label, Lang, Loading, Markup, MediaSource, Mime, Msg, Picture,
+    ProjectionKind, Render, SemanticNode, Source, Text, Track, Video, html,
 };

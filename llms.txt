@@ -15,8 +15,12 @@ Regras: sem `render(template, context)`, sem `Raw`/`|safe`, sem I/O/relógio na 
 `html_auy::Class` (sem dependência `css-auy`); terceiros via `ExternalFrame`/`RenderRegistry`;
 `TemplatePage` compõe documento único com regiões type-state; `finish` exige
 `AssetPlan<StrictPlan>`, valida assets/regiões/h1 e mantém o h1 do shell quando o main não declara
-h1; evidência humana (navegador/AT/contraste) é do consumidor. Minificação (`minify_document`) é
-ferramenta de build fora do workspace, nunca de request. Upload multipart usa
-`Form::upload`/`upload_with_submit` com `UploadMethod` e `Accept` (reexportados no prelude);
-resposta de upload/segredo efêmero usa `CacheClass::NoStore` (`no-store`, sem `304`). Release publica em ordem
+h1; `ShellData::status_id(Id)` move o id da região viva (`status` padrão); evidência humana
+(navegador/AT/contraste) é do consumidor. Minificação (`minify_document`) é ferramenta de build fora
+do workspace, nunca de request. Upload multipart usa `Form::upload`/`upload_with_submit` com
+`UploadMethod` e `Accept` (reexportados no prelude); resposta de upload/segredo efêmero usa
+`CacheClass::NoStore` (`no-store`, sem `304`). Login/OTP/passkey usam `FieldState` tipado
+(`autocomplete`, `inputmode`, `enterkeyhint`, `spellcheck`, `autocapitalize`, `autocorrect`,
+`autofocus`); `password` nunca emite `value`; o prelude reexporta `InputMode`, `EnterKeyHint`,
+`Autocapitalize` e `Autocorrect`. Release publica em ordem
 `template-auy-macros-core → template-auy-macros → template-auy`.

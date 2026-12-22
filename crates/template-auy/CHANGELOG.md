@@ -2,6 +2,23 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
+## [0.4.0] — 2026-12-22
+
+### Adicionado
+
+- `template_auy::prelude` reexporta `Autocapitalize`, `Autocorrect`, `EnterKeyHint` e `InputMode`
+  de `html-auy 0.4.0`; `FieldState` ganha os builders de autenticação do upstream
+  (`inputmode`, `enterkeyhint`, `spellcheck`, `autocapitalize`, `autocorrect`, `autofocus`).
+- Testes `tests/auth.rs` (login/OTP/passkey, senha sem `value`, atributos globais no `view!`) e
+  `status_id` em `tests/page.rs` (ADR 0007).
+
+### Alterado
+
+- Requer `html-auy 0.4.0` (spec `2.3.0`); `Page` emite `id="status"` por padrão e
+  `ShellData::status_id(Id)` move o id; `Field::input(..., InputType::Password, ...)` nunca emite
+  `value`; `audit` cobra `autofocus_unique`.
+- Versão alinhada ao workspace `template-auy 0.4.0`; sem mudança de sintaxe da AST própria.
+
 ## [0.3.0] — 2026-12-22
 
 ### Alterado

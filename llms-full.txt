@@ -2,12 +2,12 @@
 
 ## Identidade
 
-- versão atual: `0.3.0`
+- versão atual: `0.4.0`
 - módulo: `template-auy`; token: `view`; owner: `st-all-one`; adoção: `critical`; waivers: `[]`
 - três crates publicáveis: `template-auy-macros-core`, `template-auy-macros`, `template-auy`
 - ferramenta não publicável: `template-auy-import`; ferramenta de build fora do workspace:
   `tools/template-auy-release`
-- dependência de runtime: `html-auy` (0.3.0); não depende de `css-auy` (ADR 0002)
+- dependência de runtime: `html-auy` (0.4.0); não depende de `css-auy` (ADR 0002)
 
 ## Contrato em uma página
 
@@ -21,6 +21,8 @@ A superfície pública é a de `crates/template-auy/src/lib.rs`; `public.contrac
 conferido por `tools/check_surface.py`. O prelude reexporta o vocabulário de `html-auy` e os tipos
 de contrato, incluindo `TemplatePage`, `TemplatePageError` e `StrictPlan`. CSS não é reexportado:
 classes usam `html_auy::Class`/`ClassList`; folhas e tokens ficam em `css-auy` no composition root.
+Para autenticação/OTP/passkey, o prelude também reexporta `Autocapitalize`, `Autocorrect`,
+`EnterKeyHint` e `InputMode`; `FieldState` aplica os builders tipados de `html-auy` 0.4.
 
 ## Como escrever
 
@@ -58,6 +60,12 @@ fn card(title: &str, href: Href<'static>) -> View {
   adaptador; `CspPlan::self_only()` é default sem nonce.
 - Terceiros: `ExternalFrame` com sandbox mínimo e `TrustedMarkup` só via `RenderRegistry` com
   `RenderPolicy` nomeada; JSON por `JsonForScript::try_graph`.
+- Autenticação/OTP/passkey: `FieldState` emite `autocomplete`, `inputmode`, `enterkeyhint`,
+  `spellcheck`, `autocapitalize`, `autocorrect` e `autofocus` tipados; `inputmode`/`enterkeyhint` só
+  em `<input>` de texto; `Field::input(..., InputType::Password, ...)` nunca emite `value`; o
+  `view!` aceita os mesmos atributos globais da spec de `html-auy` 0.4 e `audit` acusa
+  `autofocus_unique` quando há mais de um no documento final. `ShellData::status_id(Id)` move o id
+  da região viva (padrão `status`).
 - Operação/rota: `Operation`, `Path`, `Permission`, `ServerFn`, `PartialId` são metadados;
   `Request`/`Response`/`Session`/`Principal`/`Router` nunca entram na view.
 
@@ -95,13 +103,16 @@ determinísticos.
 - ADR 0006: upload multipart usa `UploadMethod`/`Form::upload`; `CacheClass::NoStore` é no-store
   sem 304 para respostas de upload/segredo efêmero; `Accept`, `UploadMethod`, `MediaSource` e
   `Mime` entram no prelude.
+- ADR 0007: integração com `html-auy` 0.4.0; `FieldState` de autenticação, `status_id` e os tipos
+  `InputMode`/`EnterKeyHint`/`Autocapitalize`/`Autocorrect` entram no prelude; nenhum emissor de
+  HTML novo.
 
 ## Qualidade, testes e comandos
 
 - Lints: `unsafe_code = forbid`; clippy nega `unwrap_used`, `expect_used`, `panic`, indexação,
   aritmética não verificada, casts, `HashMap`/`HashSet`, relógio, env e I/O no núcleo.
 - Provas: `crates/template-auy/tests/` (composição, canonical, cache, assets, partial, third_party,
-  page, e2e, client, config), `crates/template-auy-macros/tests/ui/` (diagnósticos `trybuild`),
+  page, auth, e2e, client, config), `crates/template-auy-macros/tests/ui/` (diagnósticos `trybuild`),
   `crates/template-auy-macros-core/tests/` (AST golden, escape, exaustão, parser),
   `crates/template-auy-import/tests/` (importador legado) e
   `tools/template-auy-release/tests/` (release e `minify_document`).

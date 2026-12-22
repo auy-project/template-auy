@@ -4,6 +4,28 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-22
+
+### Adicionado
+
+- Integração com `html-auy 0.4.0` (spec `2.3.0`): `view!` aceita os atributos globais tipados
+  `autocapitalize`, `autocorrect` e `autofocus` (além de `inputmode`, `enterkeyhint` e
+  `spellcheck` já herdados da spec) via `GLOBALS`; `FieldState` expõe os builders de autenticação.
+- O prelude reexporta `Autocapitalize`, `Autocorrect`, `EnterKeyHint` e `InputMode`; o prelude
+  mantém `FieldState` e `Autocomplete`.
+- Testes `tests/auth.rs` (OTP/senha, senha sem `value`, atributos globais literais) e
+  `tests/page.rs` (`ShellData::status_id` via `TemplatePage`).
+- Documentação de login/OTP/passkey em `docs/usage/README.md`, `USAGE.md`, `SKILL.md` e
+  `llms*.txt`; ADR 0007.
+
+### Alterado
+
+- Requer `html-auy 0.4.0`; `html_auy::Page` passa a emitir `id="status"` por padrão e
+  `ShellData::status_id(Id)` move o id. `Field::input(..., InputType::Password, ...)` não emite
+  `value`; `audit` acrescenta `autofocus_unique`.
+- Versão do workspace `template-auy 0.4.0`; três crates publicáveis acompanham o bump minor e os
+  exemplos usam `html-auy 0.4.0`.
+
 ## [0.3.0] — 2026-12-22
 
 ### Adicionado

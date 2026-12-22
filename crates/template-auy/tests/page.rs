@@ -75,6 +75,18 @@ fn single_document_with_typed_regions_and_assets() {
 }
 
 #[test]
+fn status_id_moves_the_live_region_id() {
+    let data = shell().status_id(Id::new("anuncios"));
+    let main = view! { h1 { Text::new("Título") } };
+    let rendered = TemplatePage::new(main)
+        .finish(&data, cache(), SeoData::new(), plan(&[]))
+        .expect("página válida");
+    let html = rendered.markup().as_str();
+    assert!(html.contains("<div id=\"anuncios\" role=\"status\" aria-atomic=\"true\"></div>"));
+    assert!(!html.contains("id=\"status\""));
+}
+
+#[test]
 fn main_without_h1_keeps_shell_heading() {
     let main = view! { p { Text::new("corpo") } };
     let rendered = TemplatePage::new(main)

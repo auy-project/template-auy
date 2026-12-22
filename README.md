@@ -1,6 +1,6 @@
 # template-auy
 
-> **Estado:** versão 0.3.0; o contrato está em [`MODULE.md`](MODULE.md) e o uso em
+> **Estado:** versão 0.4.0; o contrato está em [`MODULE.md`](MODULE.md) e o uso em
 > [`USAGE.md`](USAGE.md). A sequência de implementação e o aceite executável estão em
 > [`docs/implementation/`](docs/implementation/README.md).
 
@@ -21,8 +21,8 @@ adaptador HTTP. O template é código-fonte; não existe `render(template, conte
 
 ## Estado atual
 
-Versão 0.3.0 com aceite interno coberto por `./repo verify module=template-auy --strict`. A
-publicação dos três crates é feita em ordem pelo workflow de release a partir da tag `v0.3.0`,
+Versão 0.4.0 com aceite interno coberto por `./repo verify module=template-auy --strict`. A
+publicação dos três crates é feita em ordem pelo workflow de release a partir da tag `v0.4.0`,
 `template-auy-macros-core → template-auy-macros → template-auy`; o importador de legado e a
 ferramenta de build não são publicados. Evidência de navegador real, leitor de tela e contraste
 composto é manual e pertence ao consumidor.
@@ -35,6 +35,9 @@ middleware/roteador decide → view!/AST renderiza → adaptador publica
 
 - **Entra:** DTOs tipados, `Msg`/`Text`/`SemanticNode`, `Href`/`Alt`/`Class`, `Field`, `Operation`,
   `PartialId`, `AssetKey`, `View` de regiões e valores de configuração resolvidos no root.
+- **Autenticação/forms:** `FieldState` tipa `autocomplete`, `inputmode`, `enterkeyhint`,
+  `spellcheck`, `autocapitalize`, `autocorrect` e `autofocus`; `password` nunca emite `value`; o
+  prelude reexporta `InputMode`, `EnterKeyHint`, `Autocapitalize` e `Autocorrect`.
 - **Compõe:** `TemplatePage` monta `main` + `header`/`before_main`/`after_main`/`footer` como
   `View` com presença type-state e `finish` valida `AssetPlan<StrictPlan>`, posição de assets,
   conflito de região e posse do `h1`; `html_auy::Page` continua o único emissor do documento.
@@ -74,7 +77,7 @@ continua disponível: `cargo test --workspace --all-features --locked` mais
 
 ## Limites
 
-A versão 0.3.0 está implementada e verificada pelos gates internos; a publicação dos três crates
+A versão 0.4.0 está implementada e verificada pelos gates internos; a publicação dos três crates
 (`template-auy-macros-core → template-auy-macros → template-auy`) é feita pelo release quando a
 tag correspondente for criada. Comparações com outras engines descrevem mecanismos lidos no
 dossiê, não desempenho de campo. Conformidade de A11y, teclado, leitor de tela e resistência a

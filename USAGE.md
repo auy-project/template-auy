@@ -25,7 +25,10 @@ fn page(title: &str) -> View {
   (`Markup` + operações + assets + `h1_count`).
 - O prelude reúne o vocabulário de `html-auy` (`Text`, `Href`, `Class`, `Field`, `Picture`…) e
   os tipos de contrato (`TemplatePage`, `TemplatePageError`, `StrictPlan`, `AssetPlan`,
-  `CachePlan`, `Rendered`, `SeoData`, `PartialResponse`…).
+  `CachePlan`, `Rendered`, `SeoData`, `PartialResponse`…). `FieldState` aceita os builders de
+  autenticação (`autocomplete`, `inputmode`, `enterkeyhint`, `spellcheck`, `autocapitalize`,
+  `autocorrect`, `autofocus`); `InputMode`, `EnterKeyHint`, `Autocapitalize` e `Autocorrect` estão
+  no prelude. O guia completo está em [`docs/usage/README.md`](docs/usage/README.md).
 - O contrato normativo fica em [`MODULE.md`](MODULE.md); o guia completo em
   [`docs/usage/README.md`](docs/usage/README.md) e a decisão da composição de página em
   [`docs/adr/0005-composicao-tipada-de-pagina.md`](docs/adr/0005-composicao-tipada-de-pagina.md).
@@ -42,6 +45,7 @@ fn page(title: &str) -> View {
 | Cache/CSP/SEO | `CachePlan`, `CacheClass` (`NoStore` para upload), `CspPlan`, `Sha256`, `VaryKey`, `Rendered`, `SeoData` | metadados para headers do adaptador |
 | Terceiros/JSON | `ExternalFrame`, `RenderRegistry`, `TrustedMarkup`, `JsonForScript` | isolamento de conteúdo hostil |
 | Agente/forms | `AgentFragment`, `AgentStreamEvent`, `Form`, `CsrfField`, `UploadMethod` | partials, formulários e upload multipart tipados |
+| Autenticação | `FieldState` (`inputmode`, `enterkeyhint`, `autocapitalize`, `autocorrect`, `autofocus`), `Field::input(..., InputType::Password, ...)` | login, OTP e passkey tipados; senha nunca emite `value`; `autofocus` único no audit |
 
 ## Composição de página
 

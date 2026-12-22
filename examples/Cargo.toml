@@ -9,6 +9,6 @@ publish = false
 
 [dependencies]
 template-auy = { path = "../crates/template-auy" }
-html-auy = "0.3.0"
+html-auy = "0.4.0"
 css-auy = { version = "0.2.2", features = ["macros"] }
 sha2 = "0.10"

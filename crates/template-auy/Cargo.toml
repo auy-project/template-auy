@@ -22,11 +22,11 @@ name = "template_auy"
 workspace = true
 
 [dependencies]
-html-auy = { version = "0.3.0" }
-template-auy-macros = { version = "0.3.0", path = "../template-auy-macros" }
+html-auy = { version = "0.4.0" }
+template-auy-macros = { version = "0.4.0", path = "../template-auy-macros" }
 
 [dev-dependencies]
-html-auy = { version = "0.3.0", features = ["audit"] }
+html-auy = { version = "0.4.0", features = ["audit"] }
 sha2 = "0.10"
 trybuild = "1"
 criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }

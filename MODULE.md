@@ -188,7 +188,7 @@ invariants:
 
 # Composição SSR compilada
 
-> **Estado:** versão 0.3.0; publicação pelo release (tag `v0.3.0`), sem publicar importador nem
+> **Estado:** versão 0.4.0; publicação pelo release (tag `v0.4.0`), sem publicar importador nem
 > ferramenta de build. Sinal: `repo verify module=template-auy --strict`. Evidência de
 > navegador/leitor de tela/contraste é `manual`/`pending`. Sequência em
 > [`docs/implementation/`](docs/implementation/README.md); este arquivo é o contrato; histórico em

@@ -88,27 +88,27 @@ dependencies = [
 
 [[package]]
 name = "html-auy"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "058ebc998fd927e41c505dbd3a8d9cb96cd584ae94cc5f6dfe7ec7e90bdaf782"
+checksum = "cad7fd0b47c3a3a0bdbc1dddf8056757d56dbdb747286c23f7132bd55652bafb"
 dependencies = [
  "html-auy-macros",
 ]
 
 [[package]]
 name = "html-auy-macros"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eee85f7817b55dd9b7813427639c8b2d757dad39954f15c449090af4dad3490d"
+checksum = "18a09c52189afcbf1695a978d2486291803a6ac5fcf8321e80feec6739b3306c"
 dependencies = [
  "html-auy-macros-core",
 ]
 
 [[package]]
 name = "html-auy-macros-core"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "803e0fd6b8b69e447fcbd5c77bc6ed8ca2ebf02bbd995e11ddeb7aa59ff8650b"
+checksum = "22d139c9248faa05f39c3cab2ace1e7f8524ce0bc638cd5dd212817bef0702e0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -151,7 +151,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "html-auy",
  "template-auy-macros",
@@ -169,7 +169,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy-macros"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "html-auy",
  "proc-macro2",
@@ -179,7 +179,7 @@ dependencies = [
 
 [[package]]
 name = "template-auy-macros-core"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "proc-macro2",
  "quote",

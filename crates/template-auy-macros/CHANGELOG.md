@@ -2,6 +2,15 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
+## [0.4.0] — 2026-12-22
+
+### Alterado
+
+- Dependência `html-auy 0.4.0` (spec `2.3.0`): o `view!` passa a aceitar os atributos globais
+  `autocapitalize`, `autocorrect` e `autofocus` através de `GLOBALS` da spec, sem lista própria
+  no `template-auy-macros`. Golden de AST e diagnósticos permanecem determinísticos (ADR 0007).
+- Versão alinhada ao workspace `template-auy 0.4.0`.
+
 ## [0.3.0] — 2026-12-22
 
 ### Alterado

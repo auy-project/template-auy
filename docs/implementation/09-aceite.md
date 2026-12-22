@@ -58,7 +58,7 @@ real com pessoas e tecnologia assistiva.
 
 | Resultado | Ação |
 |---|---|
-| Todos os critérios 1–11 verdes e 12 com evidência real | publicar a versão vigente (`0.3.0`); marcar módulo como implementado em `MODULE.md` |
+| Todos os critérios 1–11 verdes e 12 com evidência real | publicar a versão vigente (`0.4.0`); marcar módulo como implementado em `MODULE.md` |
 | Critérios 1–11 verdes, 12 pendente | publicar protótipo com `manual`/`pending` explícito; não reivindicar A11y/desempenho de campo |
 | Algum gate ativo sem teste de remoção | rebaixar a candidato e reabrir a fase correspondente |
 | Custo de compilação ou monomorphização estourar o orçamento | ADR com medição; reavaliar D1 (três crates) e D18 (sintaxe), não relaxar escape/determinismo |

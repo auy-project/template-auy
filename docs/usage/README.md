@@ -21,8 +21,9 @@ fn card(title: &str, href: Href<'static>) -> View {
 
 O caminho normal é `template_auy::prelude::*`. O prelude reexporta `view!`, o contrato de
 metadados (`AssetPlan`, `CachePlan`, `Rendered`, `SeoData`, `Partial`, `AgentFragment`…) e o
-vocabulário tipado de `html-auy` (`Markup`, `Text`, `Msg`, `Href`, `Class`, `Field`, `Img`,
-`Picture`, `Render`, `SemanticNode`…). A lista completa está em
+vocabulário tipado de `html-auy` (`Markup`, `Text`, `Msg`, `Href`, `Class`, `Field`, `FieldState`,
+`InputMode`, `EnterKeyHint`, `Autocapitalize`, `Autocorrect`, `Img`, `Picture`, `Render`,
+`SemanticNode`…). A lista de contratos está em
 [`../../MODULE.md`](../../MODULE.md) e `public.contracts` é conferido contra `lib.rs` por
 `python3 tools/check_surface.py`.
 
@@ -95,9 +96,67 @@ plano estrito (`asset.missing`/`asset.plan.*`); posições divergentes da mesma 
 `page.asset_position`; `body_end` vai para o fim do `<body>` (depois de modais) e as demais para o
 `<head>`. Conflitos de região com o `ShellData` retornam `page.region_conflict`; o erro expõe
 `code`, `message`, `reproduce`, `hint` e `retryable`, sem repetir valores do chamador. Regiões
-definidas apenas no `ShellData` são preservadas.
+definidas apenas no `ShellData` são preservadas. Para mover o `id` da região viva persistente
+(`role="status"`), use `ShellData::status_id(Id)`: o padrão de `html-auy` 0.4 é `id="status"`.
 
-## Upload de arquivos e URL assinada
+## Login, OTP e passkey
+
+O formulário é composto no `view!`; a view não abre sessão, não valida credenciais e não decide
+MFA. O estado do campo usa `FieldState` e os builders tipados de `html-auy` 0.4:
+
+```rust
+use template_auy::prelude::*;
+use html_auy::{Action as FormAction, LUrl};
+
+let action = FormAction::new(LUrl::new("/entrar").expect("rota interna"));
+let token = CsrfToken::new(csrf).expect("csrf");
+let fields = view! {
+    (Field::input(
+        FieldName::new("usuario"),
+        "E-mail",
+        InputType::Email,
+        &FieldState::new(AttrVal::new(&state.email))
+            .required(true)
+            .autocomplete(Autocomplete::parse("username").expect("token"))
+            .inputmode(InputMode::Email)
+            .enterkeyhint(EnterKeyHint::Next),
+    ));
+    (Field::input(
+        FieldName::new("codigo"),
+        "Código",
+        InputType::Text,
+        &FieldState::new(AttrVal::new(""))
+            .required(true)
+            .autocomplete(Autocomplete::parse("one-time-code").expect("token"))
+            .inputmode(InputMode::Numeric)
+            .enterkeyhint(EnterKeyHint::Done)
+            .spellcheck(false)
+            .autocapitalize(Autocapitalize::None)
+            .autocorrect(Autocorrect::Off),
+    ));
+    (Field::input(
+        FieldName::new("senha"),
+        "Senha",
+        InputType::Password,
+        &FieldState::new(AttrVal::new(""))
+            .required(true)
+            .autocomplete(Autocomplete::parse("current-password").expect("token")),
+    ))
+    button type="submit" { Text::new("Entrar") }
+}
+.into_markup();
+let form = Form::open(&action, Method::Post(token), fields);
+```
+
+- `FieldState` emite `autocomplete`, `inputmode`, `enterkeyhint`, `spellcheck`, `autocapitalize`,
+  `autocorrect` e `autofocus` tipados; `inputmode`/`enterkeyhint` ficam restritos a `<input>` de
+  texto (`Text`, `Email`, `Tel`, `Url`, `Search`, `Password`).
+- `Field::input(..., InputType::Password, ...)` nunca emite `value`, mesmo que o estado carregue um
+  valor; use `Autocomplete` (`current-password`, `new-password`, `username webauthn`).
+- `view!` valida os mesmos atributos globais contra a spec de `html-auy` 0.4; `autofocus` é presença
+  e `html_auy::audit` acusa `autofocus_unique` quando há mais de um no documento final.
+- Passkey é `Autocomplete::parse("username webauthn")`; a cerimônia WebAuthn e a política de MFA
+  ficam no adaptador/composition root, não no template.
 
 A view não abre conexão, não escolhe bucket e não recebe `Request`. O formulário nativo é um
 `POST` multipart para uma rota interna; o composition root valida CSRF/sessão, grava o arquivo no
@@ -166,7 +225,7 @@ de 12.288 bytes e termina com o comando de verificação.
 ## Publicação e limites
 
 Os três crates são publicados em ordem `template-auy-macros-core → template-auy-macros →
-template-auy` pelo workflow de release a partir da tag `v0.3.0`. O importador legado
+template-auy` pelo workflow de release a partir da tag `v0.4.0`. O importador legado
 `template-auy-import` e a ferramenta de build `tools/template-auy-release` não são publicados.
 
 A ferramenta de build expõe `minify_document(&str) -> Result<String, MinifyError>` para o perfil

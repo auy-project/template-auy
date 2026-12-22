@@ -5,7 +5,7 @@ description: >
   typed HTML values from html-auy, deterministic meta for adapters, assets/cache/SEO,
   partials, third-party isolation, and MAIA gate verification.
 category: rust
-version: "0.3.0"
+version: "0.4.0"
 tags: [rust, ssr, template, html]
 license: "MIT OR Apache-2.0"
 ---
@@ -81,7 +81,11 @@ POST mutante responde 303 por padrão.
 ### Formulário e operação
 
 Use `Operation`, `Form`, `CsrfToken`/`CsrfField` como metadados; o token e a validação ficam no
-root. Não coloque `on*`/JS inline na view.
+root. Não coloque `on*`/JS inline na view. Para login/OTP/passkey, `FieldState` tipa
+`autocomplete`, `inputmode`, `enterkeyhint`, `spellcheck`, `autocapitalize`, `autocorrect` e
+`autofocus`; `Field::input(..., InputType::Password, ...)` nunca emite `value`; o prelude reexporta
+`InputMode`, `EnterKeyHint`, `Autocapitalize` e `Autocorrect`. O `view!` aceita os mesmos atributos
+globais da spec de `html-auy` 0.4 e `audit` exige no máximo um `autofocus` no documento final.
 
 ### Assets, cache e SEO
 
@@ -109,6 +113,7 @@ para JSON em script. Nunca interpole markup cru.
 - `Img` não tem `render` público direto: use `Picture::new(img).render()`.
 - `Field::file` aceita `Accept` (ex.: `Accept::ALL`, `Accept::IMAGES_AND_PDF`), não `Some(AttrVal)`.
 - Upload usa `Form::upload`/`upload_with_submit` com `UploadMethod::{Post, Put, Patch}(token)`; `GET`/`DELETE` não compilam. Resposta de upload/segredo efêmero usa `CacheClass::NoStore` (`no-store`, sem `304`).
+- `Field::input(..., InputType::Password, ...)` não reemite `value`; `FieldState` emite `inputmode`/`enterkeyhint` só em campos de texto e `autofocus` em grupo vai para a primeira opção habilitada. `ShellData::status_id(Id)` move o `id` da região viva (`status` por padrão).
 - `Class::of` recebe `&[T]` onde `T: html_auy::ClassToken`; para constante use `Class::new`.
 - Região de `TemplatePage` é `View`, não `Markup` nem `String`; o plano de assets precisa ser
   `AssetPlan<StrictPlan>`. `h1_count` conta apenas `h1` literais da AST; componentes dinâmicos

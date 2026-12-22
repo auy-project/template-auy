@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem SemVer.
 
+## [0.4.0] — 2026-12-22
+
+### Alterado
+
+- Versão alinhada ao workspace `template-auy 0.4.0`; sem mudança de parser, AST, validadores ou
+  codegen. O codegen continua emitindo `html!`/`Markup` e herda os atributos globais da spec de
+  `html-auy 0.4.0` quando usados no `view!` (ADR 0007).
+
 ## [0.3.0] — 2026-12-22
 
 ### Alterado

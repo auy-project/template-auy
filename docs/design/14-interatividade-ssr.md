@@ -33,7 +33,8 @@ O caminho normal é HTML nativo:
 |---|---|
 | `<form method="POST">` | operação nomeada no registro fechado; CSRF no corpo; página vira privada |
 | `<form method="GET">` | busca/filtro idempotente; query allowlisted; chave de FPC inclui apenas filtros declarados |
-| `Field`/`FieldState` | label, help, erro, `aria-*` e `autocomplete` derivados, nunca à mão |
+| `Field`/`FieldState` | label, help, erro, `aria-*` e `autocomplete` derivados; `FieldState` também tipa `inputmode`, `enterkeyhint`, `spellcheck`, `autocapitalize`, `autocorrect` e `autofocus`, nunca à mão |
+| `ShellData::status_id` | move o `id` da região viva persistente (`status` por padrão), sem colidir `id="status"` |
 | validação | nativa primeiro; erro do servidor volta com `aria-invalid` e resumo de erro |
 | submit | desabilitar apenas depois de submit válido para evitar duplo POST |
 
