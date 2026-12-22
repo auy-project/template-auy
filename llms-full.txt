@@ -7,7 +7,7 @@
 - três crates publicáveis: `template-auy-macros-core`, `template-auy-macros`, `template-auy`
 - ferramenta não publicável: `template-auy-import`; ferramenta de build fora do workspace:
   `tools/template-auy-release`
-- dependência de runtime: `html-auy` (0.2.3); não depende de `css-auy` (ADR 0002)
+- dependência de runtime: `html-auy` (0.2.4); não depende de `css-auy` (ADR 0002)
 
 ## Contrato em uma página
 

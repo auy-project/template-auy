@@ -19,6 +19,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 
 ### Alterado
 
+- Requer `html-auy` 0.2.4 (ADR 0030) para composição de página tipada.
 - `View` passou a expor o campo público `h1_count` e o método `has_single_h1()`; o codegen de
   `template-auy-macros-core` conta os `h1` literais da AST e o prelude exporta `TemplatePage`,
   `TemplatePageError` e `StrictPlan`.

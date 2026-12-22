@@ -23,7 +23,7 @@ proc-macro = true
 workspace = true
 
 [dependencies]
-html-auy = { version = "0.2.3", path = "../../../html-auy/crates/html-auy" }
+html-auy = { version = "0.2.4" }
 proc-macro2 = "1"
 quote = "1"
 template-auy-macros-core = { version = "0.2.0", path = "../template-auy-macros-core" }

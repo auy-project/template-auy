@@ -31,7 +31,7 @@ help: the trait `AttrValue` is not implemented for `Request`
             Href<'_>
           and $N others
 note: required by a bound in `html_auy::__private::Writer::attr`
- --> $HTML_AUY/src/__private.rs
+ --> $CARGO/html-auy-$VERSION/src/__private.rs
   |
   | impl Writer {
 ...
